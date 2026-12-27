@@ -4817,11 +4817,13 @@ function vPass(){const R=S.R,a=actor(R.order[R.cur]);
 let popKey="";const fillPop=k=>{if(k===popKey)return "";popKey=k;return k?" fillpop":""};
 function vHand(){const R=S.R,a=actor(R.order[R.cur]);const picks=ui.sel.map(i=>a.hand[i]);const ready=ui.sel.length===R.need;
   return `${top(esc(a.name))}${railBar(S.round,S.total)}${oneRail()}<div class="stage handstage${ready?" rdy":""}">${ui.t0?clockHTML(ui.t0+TURN_MS,TURN_MS):""}
-  <div class="table"><div class="card ${ui.sel.length?"combo":"chat"}${fillPop(ui.sel.join())}" data-qcard>${ui.sel.length?compose(R.chat,picks):chatHTML(R.chat)}<span class="tag">Chat</span>${R.need>1?'<span class="ico">Pick 2</span>':""}${rvAfford(R.chat,"Chat")}</div>${pileZone(R.subs.length,R.pile,subLands(R.subs))}</div>
+  <div class="table"><div class="card ${ui.sel.length?"combo":"chat"}${fillPop(ui.sel.join())}" data-qcard>${ui.sel.length?compose(R.chat,picks):chatHTML(R.chat)}<span class="tag">Chat</span>${R.need>1?'<span class="ico">Pick 2</span>':""}${rvAfford(R.chat,"Chat")}</div>${mineOn(pileZone(R.subs.length,R.pile,subLands(R.subs)),ui,thrOf(ui,oneThr()).length)}</div>
   <div class="hintgap">${SR(handHint(R.need,ui.sel.length,S.tie?"":esc(S.players[R.selector].name)))}</div>
   ${handHTML(a.hand.map(c=>c),ui.sel,R.need,"data-card",thrOf(ui,oneThr()))}</div>
   <div class="bar"><button class="btn${ready?" gold":""}" id="play" ${ready?"":"disabled"}>Play it</button></div>`}
 const handHint=(n,k,who)=>(who&&k===0?who+" is the Selecta. ":"")+(n>1?(k===0?`Pick ${n} in order.`:k<n?"Now the second one.":"Play it, or tap a card to change it."):k?"Play it, or flick it up to the pile.":who?"Tap a Reply.":"Tap a Reply, or flick it up to the pile.");
+/* your own thrown cards stay on the table where they hit, from the slam until the table has them (and the first of two after that) */
+const mineOn=(h,u,n)=>{const L=(u&&u.thrL||[]).slice(0,n).filter(Boolean);return L.length?h.replace(/^(<div class="pile"[^>]*>)/,(m,a)=>a+L.map(c=>`<div class="pcard mine" style="left:${c.x}%;top:${c.y}%;--pr:${c.r}deg;z-index:0" aria-hidden="true"><span class="pback">Weh Yuh<br>Seh?</span></div>`).join("")):h};
 /* thrown cards: which ones, for this hand only. A play the table refused brings them back, with "Play that again" on screen */
 const oneThr=()=>S?"o"+S.round+":"+(S.tie?"t":"")+S.R.cur:"",manyThr=(d,u)=>"m"+d.ep+":"+d.r+":"+(d.rs|0)+":"+(u.tries|0),thrOf=(u,k)=>u&&u.thrK===k?u.thr:[];
 /* the card in the hand is the card that flies: its place in the hand closes up while it is in the air */
@@ -4829,9 +4831,9 @@ function leaveHand(el){try{if(!el||el._gone||!el.parentElement||!el.closest(".ha
   const g=document.createElement("span");g.className="hgap";g.setAttribute("aria-hidden","true");g.style.cssText="flex:0 0 "+w+"px;margin:0 "+m+"px";h.insertBefore(g,el);el.style.cssText+=";position:absolute!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important";el.tabIndex=-1;
   if(dragRM()){g.remove();arc(h);return}
   const t0=performance.now(),D=340;const step=t=>{const e=Math.min(1,(t-t0)/D),k=1-Math.pow(1-e,3);if(!g.isConnected)return;g.style.flexBasis=(w*(1-k)).toFixed(1)+"px";g.style.margin="0 "+(m*(1-k)).toFixed(1)+"px";arc(h);if(e<1)requestAnimationFrame(step);else{g.remove();arc(h)}};requestAnimationFrame(step)}catch(e){}}
-function threw(u,k,i,b,r,attr,blank){if(blank)return;const was=thrOf(u,k);u.thr=was.includes(i)?was:was.concat(i);u.thrK=k;
+function threw(u,k,i,b,r,attr,blank){if(blank)return;const was=thrOf(u,k);u.thrL=(u.thrK===k&&u.thrL||[]).slice(0,was.length);if(!was.includes(i))u.thrL.push(dropXY||null);u.thr=was.includes(i)?was:was.concat(i);u.thrK=k;
   const ord=u.thr.concat(u.sel.filter(x=>!u.thr.includes(x)));u.sel.splice(0,u.sel.length,...ord);leaveHand(b);
-  if(r===2)app.querySelectorAll(".hand ["+attr+"].sel").forEach(e=>{const x=+e.getAttribute(attr);if(e!==b&&u.sel.includes(x)){const q=dropXY;tossCard(e,{x:0,y:0,vx:0,vy:-1.1,rot:0},null);dropXY=q;leaveHand(e)}})}
+  if(r===2)app.querySelectorAll(".hand ["+attr+"].sel").forEach(e=>{const x=+e.getAttribute(attr);if(e!==b&&u.sel.includes(x)){const q=dropXY;tossCard(e,{x:0,y:0,vx:0,vy:-1.1,rot:0},null);dropXY=q;leaveHand(e);if(!u.thr.includes(x))u.thrL.unshift(null)}})}
 function handHTML(texts,sel,need,attr,thr){thr=thr||[];return `<div class="hand deal" style="--n:${texts.length}">${texts.map((t,i)=>{if(thr.includes(i))return "";const k=sel.indexOf(i);return `<button class="card reply ${k>-1?"sel":""}" ${attr}="${i}" aria-pressed="${k>-1}" style="--i:${i};animation-delay:${140+i*62}ms"><span class="atext">${esc(rvDisp(t,"Reply"))}</span><span class="tag">Reply</span>${k>-1&&need>1?`<span class="num">${k+1}</span>`:""}${rvAfford(t,"Reply")}</button>`}).join("")}</div>`}
 function vToSel(){const R=S.R;const tb=S.tie||R.everybody;const name=tb?"Everybody":esc(S.players[R.selector].name);
   return `${top(S.tie?"Tiebreak":progress())}${railBar(S.round,S.total)}${oneRail()}<div class="handoff passer allhere"><div class="allin1">All in</div>${tb?"":passArt(R.order[R.order.length-1],R.selector,1)}<div class="who">${name}</div>${SR("Pass the phone. Read each Reply out.")}<div class="riffle">${pileHTML(R.subs.length,R.pile,subLands(R.subs))}</div>${tnoteHTML()}</div>
@@ -4925,7 +4927,7 @@ function vMPlay(d){
   const waiting=d.ex.filter(x=>!d.in.includes(x)),prog=`${d.t?`Round ${d.r+1} of ${d.t}`:`Round ${d.r+1}`}`;
   const rsNote=d.rs?SR("New Selecta"):"";
   const hostCtl=hostBar(`${d.in.length===0?'<button class="btn ghost small" id="hcard">New card</button>':""}${!d.duo&&d.in.length>0&&waiting.length?`<button class="btn ghost small" id="hgo">Go with ${d.in.length} in</button>`:""}`);
-  const pile=pileZone(d.in.length,d.po,d.lx),chatC=(cls,h,tag)=>`<div class="table big"><div class="card ${cls}" data-mq>${h}<span class="tag">${tag||"Chat"}</span>${d.n>1&&!tag?'<span class="ico">Pick 2</span>':""}</div>${pile}</div>`;
+  const pile=mineOn(pileZone(d.in.length,d.po,d.lx),M.ui,!inn?thrOf(M.ui,manyThr(d,M.ui)).length:d.in.includes(myPid)?d.n-1:d.n),chatC=(cls,h,tag)=>`<div class="table big"><div class="card ${cls}" data-mq>${h}<span class="tag">${tag||"Chat"}</span>${d.n>1&&!tag?'<span class="ico">Pick 2</span>':""}</div>${pile}</div>`;
   const quiet=hostSelPicker(d);
   if(sel&&!d.duo)return `${mTop(prog)}<div class="stage deal waits"><div class="whob rd"><span class="faces">${av(mFace(d,myPid),"big")}${CROWN}</span><div><div class="role">Selecta</div><div class="who">${esc(nameOf(d,myPid))}</div></div>${WAVES}${SR("Read it out loud.")}</div>${rsNote}${chatC("chat hero",words(chatHTML(chat)))}${waitLine(d)}</div><div class="bar">${hostCtl}${leaveCtl()}</div>`;
   if(!exp)return `${mTop(prog)}<div class="stage deal waits"><div class="role">In next round</div>${chatC("chat",chatHTML(chat))}${waitLine(d)}${rsNote}${quiet}</div><div class="bar">${hostCtl}${leaveCtl()}</div>`;
@@ -4974,7 +4976,7 @@ function flyPicks(q,go){const st=app.querySelector(".handstage");if(st){if(st.da
   flyPicks1(q,go)}
 function flyPicks1(q,go){const els=[...app.querySelectorAll(q)];if(dragRM()||!els.length||typeof els[0].getBoundingClientRect!=="function"){go();return}
   const pile=app.querySelector(".pile"),pr=pile&&pile.getBoundingClientRect(),W=pr&&pr.width;els.slice(0,2).forEach((el,k)=>{const r=el.getBoundingClientRect();if(!r.width)return;const side=(r.left+r.width/2)<window.innerWidth/2?-1:1;
-    const land=W?tossLand(pr,r.left+r.width/2,pr.top+pr.height*.52,side*.35,0,side*3,{hole:chatHole(),pw:pcW(pile)}):null;if(!k)dropXY=land;tossCard(el,{x:0,y:0,vx:side*.12,vy:-1.1,rot:0},land);leaveHand(el)});go()}
+    const land=W?tossLand(pr,r.left+r.width/2,pr.top+pr.height*.52,side*.35,0,side*3,{hole:chatHole(),pw:pcW(pile)}):null;if(!k)dropXY=land;{const u=M?M.ui:ui;if(!k)u.thrL=[];u.thrL.push(land)}tossCard(el,{x:0,y:0,vx:side*.12,vy:-1.1,rot:0},land);leaveHand(el)});go()}
 function landFx(x,y,pw){pw=pw||0;FX.dust(x,y+34,Math.round(14+14*pw),62);FX.ring(x,y+26,58+34*pw,"#ffe07a",.42);SCN.beat(.6+.4*pw);buzz(Math.round(14+16*pw));jolt(pw)}
 /* everything else on the table jumps when a card is slammed */
 function jolt(pw){try{const t=app.querySelector(".table");if(!t||dragRM())return;t.style.setProperty("--jy",(-4-7*(pw||0)).toFixed(1)+"px");t.classList.remove("jolt");void t.offsetWidth;t.classList.add("jolt");setTimeout(()=>t.classList.remove("jolt"),300)}catch(e){}}
@@ -5083,7 +5085,7 @@ function afterRender(fresh){afterRender0(fresh);try{
   {const k=curScene();if(SCK!==k){SCK=k;SCN.scene(k)}}
   {const q=app.querySelector('details.hsel');if(q&&q.addEventListener)q.addEventListener('toggle',()=>{hselOpen=q.open})}
   /* somebody else's card drops on the table */
-  if(d&&d.ph==="play"){const k=d.ep+":"+d.r+":"+(d.rs|0),n=d.in.length;if(PN.k===k&&n>PN.n){const mine=d.in[n-1]===myPid,p=app.querySelectorAll(".pile .pcard"),c=p[p.length-1];if(!mine&&c){c.classList.add("drop");SX("toss",{gain:.30});SX("land"+pick3(3),{gain:.6,t:dragRM()?0:.385});setTimeout(()=>{const m=midOf(c);if(m){FX.dust(m[0],m[1]+30,12,46);FX.ring(m[0],m[1]+24,60,"#ffe07a",.4)}jolt();SCN.beat(.6)},dragRM()?0:385)}const q=app.querySelector('.rail [data-seat="'+d.in[n-1]+'"]');if(q)q.classList.add("justin")}PN={k,n}}
+  if(d&&d.ph==="play"){const k=d.ep+":"+d.r+":"+(d.rs|0),n=d.in.length;if(PN.k===k&&n>PN.n){const mine=d.in[n-1]===myPid,p=app.querySelectorAll(".pile .pcard:not(.mine)"),c=p[p.length-1];if(!mine&&c){c.classList.add("drop");SX("toss",{gain:.30});SX("land"+pick3(3),{gain:.6,t:dragRM()?0:.385});setTimeout(()=>{const m=midOf(c);if(m){FX.dust(m[0],m[1]+30,12,46);FX.ring(m[0],m[1]+24,60,"#ffe07a",.4)}jolt();SCN.beat(.6)},dragRM()?0:385)}const q=app.querySelector('.rail [data-seat="'+d.in[n-1]+'"]');if(q)q.classList.add("justin")}PN={k,n}}
   /* everyone is in: one beat of noise before the cards come up */
   if(d&&d.ph==="judge"){const k=mKeyR(d);if(AK!==k){const was=AK;AK=k;if(PN.k===d.ep+":"+d.r+":"+(d.rs|0)&&!dragRM()){const o=document.createElement("div");o.className="allin";o.setAttribute("aria-hidden","true");o.innerHTML="<b>All in</b>";document.body.appendChild(o);setTimeout(()=>o.remove(),1250);SX("allin",{gain:.7*tableGain(),duck:.3,hold:.9});setTimeout(()=>SCN.beat(1),740)}}}
   if(fresh&&scr==="toSel"&&!M){SX("allin",{gain:.7,duck:.3,hold:.9});setTimeout(()=>SCN.beat(1),740)}
@@ -5303,7 +5305,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="d324b0567f14";
+const REL="79f2a2f07e69";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
