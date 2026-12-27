@@ -1449,6 +1449,8 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .facegrid button:focus-visible{outline:3px solid #fff;outline-offset:9px}@media (prefers-reduced-motion:reduce){.facegrid button,.facesheet,.facegrid .wait .av{animation:none}}
 @media (max-width:899px){body[data-ph=won] .bar{padding-top:10px;background:none}}
 .wonstage.tight.tiny .rlist .mini{font-size:12.5px;padding:5px 9px;gap:8px;line-height:1.16}
+/* which one goes first, on a Pick 2: in the empty corner, never on the words */
+.hand .reply .num{top:auto;bottom:10px;right:10px}.hand .reply:has(.rved) .num{right:46px}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(22.6*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -5496,7 +5498,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="624660cf028b";
+const REL="e7674c651c85";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
