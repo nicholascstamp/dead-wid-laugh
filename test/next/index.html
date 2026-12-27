@@ -948,7 +948,7 @@ input[type=text]:focus{border-color:var(--gold);outline:none}
 .rail .msc{display:block;position:static;max-width:100%;padding:0 3px;background:none!important;border:0;box-shadow:none!important;color:var(--cream)!important;font-size:12px;line-height:1.15;text-align:center;white-space:nowrap}
 .rail .msc b{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:750;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .rail .msc.sel b{color:var(--gold)}
-.rail .msc i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rail .msc i{display:block;font:400 10px/1 WysSign,Impact,sans-serif;font-style:normal;letter-spacing:.02em;color:var(--gold);text-transform:uppercase;text-shadow:0 1px 2px #000}
 .rail .pts{position:absolute;left:50%;top:31px;margin-left:8px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:#0b0d0b;color:var(--cream);font:800 13px/21px WysText,system-ui,sans-serif;box-shadow:0 0 0 1.5px rgba(246,239,220,.7);z-index:2}
 .rail .crn{position:absolute;top:-6px;left:50%;width:27px;margin-left:-13.5px;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .rail .issel .av{box-shadow:0 0 0 2.5px #0b0d0b,0 0 0 5px var(--gold),0 0 20px rgba(254,209,0,.5)}
@@ -1299,6 +1299,9 @@ body[data-scr=rules] #app>h1{font:400 38px/1 WysSign,Impact,sans-serif;text-shad
 .gset{display:flex;gap:8px;justify-content:center}.gset span{font:400 17px/1 WysSign,Impact,sans-serif;background:rgba(14,13,20,.7);border-radius:99px;padding:9px 14px}
 .lseat.empty .av{animation:emp 1.8s ease-in-out infinite}@keyframes emp{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.snd path,.dots3 i,.m3 rect,.m1 .mph,.eye .eo{animation:none}.snd path{opacity:1}.eye .eo{opacity:0}.eye .ec{animation:none;opacity:1}.gh .gfing{opacity:1}.thst *{animation-duration:.01s!important;animation-delay:0s!important}}
+.rail .msc.sel b{color:var(--cream)}.rail .crn{transform-origin:50% 60%}
+.rail.n7 .msc i,.rail.n8 .msc i,.rail.n9 .msc i,.rail.n10 .msc i{font-size:8px}@media (max-height:700px){.rail .msc i{font-size:8.5px}}@media (min-width:900px){.rail .msc i{font-size:12px}}
+.yours{font:400 15px/1 WysSign,Impact,sans-serif;color:#0b0d0b;background:var(--gold);border-radius:99px;padding:6px 11px 5px;letter-spacing:.02em}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4485,7 +4488,7 @@ const CROWN='<svg class="crn" viewBox="0 0 24 16" aria-hidden="true"><path d="M2
 const TICK='<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12c257"/><path d="M4.4 8.3l2.4 2.4 4.8-5" stroke="#04140a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const railWrap=(html,n)=>`<div class="rail n${n}"><div class="mscores" role="group" aria-label="Scores">${html}</div></div>`;
 function mScores(d){if(!d||!Array.isArray(d.pl)||!d.pl.length)return "";const f=faceMap(d.pl.map(p=>p[0])),pl=d.ph==="play";
-  return railWrap(d.pl.map(p=>{const inn=pl&&(d.in||[]).includes(p[0]),wt=pl&&(d.ex||[]).includes(p[0])&&!inn;return `<span class="seatc${inn?" isin":wt?" iswait":""}${p[0]===d.sel?" issel":""}" data-seat="${esc(p[0])}">${av(f[p[0]])}${p[0]===d.sel?CROWN:""}${inn?TICK:""}<span class="msc${p[0]===d.sel?" sel":""}${p[0]===myPid?" me":""}"><b>${esc(p[1])}${p[0]===myPid?" (you)":""}</b> <span class="pts">${p[2]|0}</span>${p[0]===d.sel?'<i>Selecta</i>':""}</span>${wt?'<span class="sronly">still choosing</span>':inn?'<span class="sronly">in</span>':""}</span>`}).join(""),d.pl.length)}
+  return railWrap(d.pl.map(p=>{const inn=pl&&(d.in||[]).includes(p[0]),wt=pl&&(d.ex||[]).includes(p[0])&&!inn;return `<span class="seatc${inn?" isin":wt?" iswait":""}${p[0]===d.sel?" issel":""}" data-seat="${esc(p[0])}">${av(f[p[0]])}${p[0]===d.sel?CROWN:""}${inn?TICK:""}<span class="msc${p[0]===d.sel?" sel":""}${p[0]===myPid?" me":""}"><b>${p[0]===myPid?"You":esc(p[1])}</b> <span class="pts">${p[2]|0}</span>${p[0]===d.sel?'<i>Selecta</i>':""}</span>${wt?'<span class="sronly">still choosing</span>':inn?'<span class="sronly">in</span>':""}</span>`}).join(""),d.pl.length)}
 function oneRail(){if(!S||!S.players)return "";const R=S.R||{},pl=/^(read|pass|hand|toSel)$/.test(S.screen);const inn=new Set((R.subs||[]).map(s=>s.p));
   return railWrap(S.players.map((p,i)=>{const on=pl&&inn.has(i),now=(S.screen==="pass"||S.screen==="hand")&&R.order&&R.order[R.cur]===i,sel=i===R.selector;return `<span class="seatc${on?" isin":""}${now?" isnow":""}${sel?" issel":""}" data-seat="${i}">${av(i)}${sel?CROWN:""}${on?TICK:""}<span class="msc${sel?" sel":""}"><b>${esc(p.name)}</b> <span class="pts">${p.score|0}</span>${sel?"<i>Selecta</i>":""}</span></span>`}).join(""),S.players.length)}
 function railBar(r,t){return t>0?`<div class="rbar" aria-hidden="true"><i style="width:${Math.min(100,100*(r+1)/t).toFixed(1)}%"></i></div>`:""}
@@ -4712,13 +4715,19 @@ function afterRender(fresh){afterRender0(fresh);try{
   if(fresh&&ph==="judge"){const n=app.querySelectorAll(".jcard").length;for(let i=0;i<Math.min(n,6);i++)SX("deal"+(i%4),{gain:.7,t:(M?.55:.1)+i*.07})}
   if(fresh&&ph==="won"){const k=d?mKeyR(d):oneKey();if(WK!==k){WK=k;winShow(d?d.wp:S.R.subs[S.R.win].p)}}
   if(fresh&&(scr==="read"||(d&&d.ph==="play")))SX("flip1",{gain:.55,t:.18});
-  guideSync();
+  crownGo();guideSync();
 }catch(e){try{console.warn("after",e.message)}catch(_){}}}
 /* arrow keys move, Enter or Space acts: a laptop at the table is a real player */
 if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener("keydown",e=>{try{if(e.metaKey||e.ctrlKey||e.altKey||/^(input|textarea)$/i.test((e.target||{}).tagName||""))return;const st=app.querySelector("[data-strip]"),dr=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
   if(st&&dr){e.preventDefault();const n=st.querySelectorAll("[data-jc]").length;stripGo(st,Math.max(0,Math.min(n-1,stripAt(st)+dr)),!dragRM());return}
   const h=app.querySelector(".hand");if(h&&dr){const c=[...h.children],at=c.indexOf(document.activeElement),k=Math.max(0,Math.min(c.length-1,at<0?(dr>0?0:c.length-1):at+dr));e.preventDefault();c[k].focus({preventScroll:true});c[k].scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});return}
   if((e.key==="Enter"||e.key===" ")&&(!document.activeElement||document.activeElement===document.body)){const b=app.querySelector("[data-flipbtn],[data-pickbtn],.bar .btn.gold:not(:disabled),#next,#hnext");if(b){e.preventDefault();b.click()}}}catch(_){}});
+
+/* the crown travels: when the Selecta changes, it lifts off one head and lands on the next */
+let CRS=null;
+function crownGo(){const r=app.querySelector(".rail"),el=r&&r.querySelector(".issel"),c=el&&el.querySelector(".crn");if(!c||!c.getBoundingClientRect)return;const id=el.dataset.seat,was=CRS;CRS=id;if(was==null||was===id||dragRM()||!c.animate)return;
+  const o=r.querySelector('[data-seat="'+was+'"]');if(!o)return;const a=o.getBoundingClientRect(),b=el.getBoundingClientRect(),dx=a.left+a.width/2-b.left-b.width/2;
+  c.animate([{transform:`translate(${dx}px,0) rotate(0)`},{transform:`translate(${dx*.5}px,-26px) rotate(${dx<0?200:-200}deg) scale(1.5)`,offset:.55},{transform:"translate(0,-9px) rotate("+(dx<0?360:-360)+"deg) scale(1.2)",offset:.82},{transform:"translate(0,0) rotate("+(dx<0?360:-360)+"deg)"}],{duration:900,delay:420,easing:"cubic-bezier(.45,0,.2,1)",fill:"backwards"});SX("point",{gain:.45*tableGain(),t:1.2})}
 
 /* ---- teach.js ---- */
 /* The game teaches by showing. A hand does the move on the real cards, then gets out of the way. Words stay on buttons, names and cards;
