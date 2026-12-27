@@ -900,8 +900,10 @@ html.sliding,html.sliding body{overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){#app.slidein>.bar{animation:none}}
 </style>
 <style id="session">
+/* the height a game can really use: the screen without the notch and the home bar */
+:root{--vh:calc(100dvh - max(0px,env(safe-area-inset-top) - 16px) - max(0px,env(safe-area-inset-bottom) - 16px))}
 /* ===== Session build. One stage from the first tap to the podium: a lit scene, a real table, faces round it. ===== */
-:root{--hw:min(41vw,172px,calc(30dvh*.714));--jw:min(80vw,350px,calc((100dvh - 268px)*.714));--ww:min(66vw,290px,max(160px,calc((100dvh - 430px)*.714)));--ease:cubic-bezier(.2,.9,.25,1);--back:cubic-bezier(.2,1.5,.35,1)}
+:root{--hw:min(41vw,172px,calc(.3*var(--vh)*.714));--jw:min(80vw,350px,calc((var(--vh) - 268px)*.714));--ww:min(66vw,290px,max(160px,calc((var(--vh) - 430px)*.714)));--ease:cubic-bezier(.2,.9,.25,1);--back:cubic-bezier(.2,1.5,.35,1)}
 #gl,#fg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #fg{transform-origin:50% 100%;will-change:transform,opacity;pointer-events:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
@@ -1004,8 +1006,8 @@ body[data-scr=home] #app{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .logo .l1{font-size:clamp(50px,min(16.5vw,10dvh),88px)}.logo .l2{font-size:clamp(62px,min(22vw,13dvh),122px)}
 .tagline{margin-top:14px;font-size:15px;animation:enter .5s .8s both}
 .fan{height:auto;flex:1 1 230px;min-height:200px;max-height:300px;margin:6px 0 8px;transition:opacity .35s,transform .35s}
-.fan .card{width:min(45%,176px,calc(26dvh*.72));font-size:15.5px;top:50%!important}
-.fan .chat{left:50%;margin-left:calc(min(45%,176px,26dvh*.72)/-2);transform:translateY(-52%) rotate(-1.5deg)}
+.fan .card{width:min(45%,176px,calc(.26*var(--vh)*.72));font-size:15.5px;top:50%!important}
+.fan .chat{left:50%;margin-left:calc(min(45%,176px,.26*var(--vh)*.72)/-2);transform:translateY(-52%) rotate(-1.5deg)}
 .fan .r1{left:3%;transform:translateY(-44%) rotate(-10deg)}.fan .r2{right:3%;transform:translateY(-44%) rotate(10deg)}
 .fan .dfill{animation:dfill .4s 1.9s both}
 .fan.again .card{animation:deal .5s var(--back) both}.fan.again .r1{animation-delay:.08s}.fan.again .r2{animation-delay:.16s}
@@ -1055,7 +1057,7 @@ body.inround[data-ph=play] .stage,body.inround[data-ph=judge] .stage{min-height:
 .whob .who{margin:2px 0 0;font-size:clamp(32px,9.4vw,46px);line-height:.95}.whob .note{margin:0}
 .who,.handoff .who{text-shadow:3px 3px 0 var(--green),5px 5px 0 var(--ink)}
 .reads{gap:22px}
-.stage>.card.hero{width:min(74vw,330px,calc((100dvh - 330px)*.714));font-size:clamp(22px,6.8vw,30px);line-height:1.2;padding:26px 24px 54px}
+.stage>.card.hero{width:min(74vw,330px,calc((var(--vh) - 330px)*.714));font-size:clamp(22px,6.8vw,30px);line-height:1.2;padding:26px 24px 54px}
 .hero .w{display:inline-block;animation:wordin .34s calc(var(--i)*70ms + 420ms) var(--ease) both}
 .hero .blank.w{min-width:3.4em}
 @keyframes wordin{from{opacity:0;transform:translateY(10px)}}
@@ -1181,7 +1183,7 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
 .ctip h3{font:400 25px/1 WysSign,Impact,sans-serif;color:#0b0d0b;margin:6px 0 8px}.ctip p{color:#2b281f}.ctip .hstep{color:#6b6350;opacity:1}
 .ctip .btn.ghost{color:#2b281f;background:none;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25);-webkit-backdrop-filter:none;backdrop-filter:none}
 /* short phones: Safari with its bars showing */
-@media (max-height:700px){.rail .av{width:33px;height:33px}.rail .pts{top:26px}.rail{margin-bottom:4px}.reads{gap:14px}.passer .av.huge{width:88px;height:88px}.wonstage{gap:8px}.top{margin-bottom:0}.rbar{margin-bottom:4px}:root{--jw:min(78vw,350px,calc((100dvh - 272px)*.714))}.fan{min-height:140px}.fan .card{font-size:13.5px}.tagline{margin-top:10px;font-size:14px}.modes{gap:9px}.homebar{padding-top:8px}.homebar .btn{min-height:42px;padding:8px 14px}.handstage .table{min-height:158px}.table>.card{max-width:128px}.hand{padding-top:44px;margin-top:-22px;padding-bottom:18px}.mode{min-height:68px}}
+@media (max-height:700px){.rail .av{width:33px;height:33px}.rail .pts{top:26px}.rail{margin-bottom:4px}.reads{gap:14px}.passer .av.huge{width:88px;height:88px}.wonstage{gap:8px}.top{margin-bottom:0}.rbar{margin-bottom:4px}:root{--jw:min(78vw,350px,calc((var(--vh) - 272px)*.714))}.fan{min-height:140px}.fan .card{font-size:13.5px}.tagline{margin-top:10px;font-size:14px}.modes{gap:9px}.homebar{padding-top:8px}.homebar .btn{min-height:42px;padding:8px 14px}.handstage .table{min-height:158px}.table>.card{max-width:128px}.hand{padding-top:44px;margin-top:-22px;padding-bottom:18px}.mode{min-height:68px}}
 /* a laptop or a TV: the whole table, the whole hand */
 @media (min-width:900px){
  #app{max-width:640px}
@@ -1196,18 +1198,18 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
  .logo .l1{font-size:92px}.logo .l2{font-size:128px}
  body.inround .bar{justify-content:center}body.inround .bar .btn:not(.small){flex:0 1 340px}
  .rail .seatc{max-width:118px}.rail .av{width:50px;height:50px}.rail .pts{top:42px;margin-left:12px}.rail .msc{font-size:14px}.rail .crn{width:34px;margin-left:-17px;top:-9px}.rail .tick{margin-left:-34px;width:22px;height:22px}
- .table>.card{flex-basis:min(230px,calc((100dvh - 560px)*.68));max-width:none;font-size:clamp(14px,2.2dvh,20px);padding:15px 16px 32px}
+ .table>.card{flex-basis:min(230px,calc((var(--vh) - 560px)*.68));max-width:none;font-size:clamp(14px,calc(.022*var(--vh)),20px);padding:15px 16px 32px}
  
  .table>.card.hero,.table.big>.card{flex-basis:260px;max-width:260px;font-size:24px}
  .waits .table.big{min-height:390px}.waitl{width:460px}
  .table>.pile{--pw:128px}.table>.pile .pcard{width:128px;height:179px;margin:-89.5px 0 0 -64px}.table .pback{font-size:21px}
  .handstage .table{max-height:none;min-height:0;width:min(100%,900px);margin:0 auto}
- .hand{--hw:min(172px,calc(27dvh*.714));justify-content:center;padding:34px 0 40px;margin:0;overflow:visible;pointer-events:auto}
+ .hand{--hw:min(172px,calc(.27*var(--vh)*.714));justify-content:center;padding:34px 0 40px;margin:0;overflow:visible;pointer-events:auto}
  .hand>.reply{margin-inline:min(0px,calc((min(1330px,100vw - 130px) - 10*var(--hw))/20));font-size:16.5px}
  .hand>.reply:hover{z-index:6;transform:translateY(-22px) scale(1.08)}.hand>.reply.sel{transform:translateY(-34px) scale(1.1)}
  .stage .jud .jstrip{width:100%;margin:0;padding-inline:calc((100% - var(--jw))/2)}
- :root{--jw:min(400px,calc((100dvh - 330px)*.714));--ww:min(330px,calc((100dvh - 540px)*.714))}
- .stage>.card.hero{width:min(340px,calc((100dvh - 400px)*.714));font-size:32px}
+ :root{--jw:min(400px,calc((var(--vh) - 330px)*.714));--ww:min(330px,calc((var(--vh) - 540px)*.714))}
+ .stage>.card.hero{width:min(340px,calc((var(--vh) - 400px)*.714));font-size:32px}
  .wonstage .rlist{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));width:min(100%,860px);margin:6px auto 0}
  .stage .wcard .card.win{font-size:26px}
  body[data-ph=end] #app{max-width:760px}.pc{max-width:180px}.tcards .tc{flex-basis:200px}
@@ -1332,7 +1334,7 @@ body.inround:not([data-ph=end],[data-ph=review]) #app>.stage{flex-shrink:1;min-h
 body.long .top{position:sticky;top:calc(-1*max(16px,env(safe-area-inset-top)));z-index:30;margin-inline:-16px;padding:14px 16px 12px;background:linear-gradient(rgba(12,11,18,.96) 72%,rgba(12,11,18,0))!important}
 body.long .bar,body.long[data-ph=end] .bar{position:sticky;bottom:calc(-1*max(16px,env(safe-area-inset-bottom)));z-index:30;margin-inline:-16px;margin-bottom:calc(-1*max(16px,env(safe-area-inset-bottom)));padding:22px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(rgba(12,11,18,0),rgb(12,11,18) 22px)}
 body[data-ph=end] .rays{position:fixed;top:36dvh}
-@media (max-width:899px){.table>.card:not(.hero):not(.pile){flex:0 0 clamp(126px,calc((100dvh - 550px)*.714),min(44vw,180px));max-width:none}}
+@media (max-width:899px){.table>.card:not(.hero):not(.pile){flex:0 0 clamp(126px,calc((var(--vh) - 550px)*.714),min(44vw,180px));max-width:none}}
 /* the winner's name takes one line and never climbs over the players */
 .wonstage{justify-content:flex-start;gap:8px}.wonstage .burst{width:100%;flex:none}.wonstage .burst .who{white-space:nowrap;width:max-content}
 .wonstage .rlist{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.wonstage>.wcard,.wonstage>.sharebtn{flex:none}
@@ -4982,7 +4984,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="585b157eac67";
+const REL="ee6c0b8dd73b";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
