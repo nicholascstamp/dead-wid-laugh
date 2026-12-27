@@ -1451,6 +1451,8 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .wonstage.tight.tiny .rlist .mini{font-size:12.5px;padding:5px 9px;gap:8px;line-height:1.16}
 /* which one goes first, on a Pick 2: in the empty corner, never on the words */
 .hand .reply .num{top:auto;bottom:10px;right:10px}.hand .reply:has(.rved) .num{right:46px}
+/* the host reads too: the card leaves room for the button under it, so End game is never cut off */
+@media (max-width:899px){.jstage:has(#hend){--jw:min(80vw,350px,calc((var(--vh) - 300px)*.714))}}@media (max-width:899px) and (max-height:700px){.jstage:has(#hend){--jw:min(78vw,350px,calc((var(--vh) - 324px)*.714))}}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(22.6*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -5074,8 +5076,8 @@ function vMPlay(d){halfBack(d);
   ${handHTML(hand.map(c=>RP[c]||""),u.sel,d.n,"data-mcard",thrOf(u,manyThr(d,u)))}${quiet}</div>
   <div class="bar">${leaveCtl()}${hostCtl}<button class="btn${ready?" gold":""}" id="mplay" ${ready?"":"disabled"}>Play it</button></div>`}
 function selRev(d){const n=d.sb.length;if(d.sel===myPid)return {i:M.ui.rev|0,ko:[],pd:-1,fl:M.ui.fl||[]};
-  const p=(M.peers||[]).find(x=>x.presence&&x.presence.pid===d.sel&&x.presence.code===M.code),v=p&&p.presence.rev;if(!(v&&v.r===d.r&&v.ep===d.ep))return {i:0,ko:[],pd:-1,fl:[],none:1};
-  const ok=k=>Number.isInteger(k)&&k>=0&&k<n;return {i:ok(v.i)?v.i:0,ko:[],pd:-1,fl:Array.isArray(v.fl)?v.fl.filter(ok).slice(0,20):d.sb.map((_,k)=>k)}}
+  const p=(M.peers||[]).find(x=>x.presence&&x.presence.pid===d.sel&&x.presence.code===M.code),v=p&&p.presence.rev,kk=mKeyR(d);/* cards that have been turned stay turned: the Selecta's phone clears its note as the round is decided, or drops off for a moment, and nobody's table may flip back */if(!(v&&v.r===d.r&&v.ep===d.ep))return M.rvS&&M.rvS.k===kk?M.rvS.v:{i:0,ko:[],pd:-1,fl:[],none:1};
+  const ok=k=>Number.isInteger(k)&&k>=0&&k<n,o={i:ok(v.i)?v.i:0,ko:[],pd:-1,fl:Array.isArray(v.fl)?v.fl.filter(ok).slice(0,20):d.sb.map((_,k)=>k)};M.rvS={k:kk,v:o};return o}
 const mKeyR=d=>"m:"+d.ep+":"+d.r+":"+(d.rs|0);
 function flSave0(d){store.set("wys-fl",{k:mKeyR(d),c:M.code,fl:M.ui.fl,i:M.ui.rev|0})}
 function vMJudge(d){const chat=(d.q||CH[d.c]),sel=d.sel===myPid,n=d.sb.length,list=d.sb.map(subTexts),key=mKeyR(d),prog=d.t?`Round ${d.r+1} of ${d.t}`:`Round ${d.r+1}`;
@@ -5498,7 +5500,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="e7674c651c85";
+const REL="cbe2a220e856";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
