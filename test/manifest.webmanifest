@@ -1,0 +1,44 @@
+{
+ "id": "/weh-yuh-seh/test/",
+ "name": "Weh Yuh Seh Card Editor",
+ "short_name": "WYS Editor",
+ "start_url": "/weh-yuh-seh/test/",
+ "scope": "/weh-yuh-seh/test/",
+ "display": "standalone",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "background_color": "#04301f",
+ "theme_color": "#04301f",
+ "lang": "en",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
