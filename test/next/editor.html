@@ -1404,6 +1404,8 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 @media (min-width:900px){:root{--ww:min(340px,max(200px,calc((var(--vh) - 330px)*.714)))}
  .wonstage{display:grid!important;grid-template:minmax(0,1fr) auto minmax(0,1fr)/auto minmax(300px,420px);justify-content:center;align-content:center;align-items:center;column-gap:clamp(48px,6vw,96px);row-gap:18px}
  .wonstage>.wcard{grid-area:1/1/4/2}.wonstage>.burst{grid-area:1/2;align-self:end;justify-self:start;margin:0;text-align:left}.wonstage>.sharebtn{grid-area:2/2;justify-self:start;margin:0}.wonstage>.rlist{grid-area:3/2;align-self:start;width:100%;margin:0;max-height:100%}}
+@media (min-width:900px){.wonstage>.burst{align-items:flex-start!important}.wonstage>.sharebtn{margin:0!important}}
+@media (max-width:899px){.wcard:has(.rvrow) .wav{bottom:auto;top:-22px;translate:8px 0}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -5083,7 +5085,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="937baeccb337";
+const REL="1d2b1cfb3e34";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
