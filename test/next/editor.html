@@ -1465,7 +1465,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 /* the reader's face never stands on the beer */
 @media (max-width:899px){body:has(.whob) #props .pbeer{opacity:0}#props .pbeer{transition:opacity .4s}}
 /* the clock strip down the right side of the screen */
-.strip .top,.strip body.long .top{padding-right:var(--sr)!important}.strip body:not(.long) .top{padding-right:calc(var(--sr) - 16px)!important}.strip .rbar{margin-right:calc(var(--sr) - 16px)!important}.strip .rail{padding-right:calc(var(--sr) - 14px)!important}
+.strip .top{padding-right:var(--sr)!important}.strip .rbar{margin-right:calc(var(--sr) - 16px)!important}.strip .rail{padding-right:calc(var(--sr) - 14px)!important}
 .strip #props .ppat{right:var(--sr)}.strip #props .pdom{right:calc(var(--sr) + 8px);top:calc(35.4dvh - var(--dw)*.6)}
 .strip .wonstage .burst{box-sizing:border-box;padding-inline:calc(var(--sr) - 16px)}.strip:root{--jw:min(calc(100vw - 2*var(--sr) + 24px),350px,calc((var(--vh) - 272px)*.714))}.strip .hostwait{width:calc(100vw - 2*var(--sr))}
 .strip .whob .snd{display:none}
@@ -5524,7 +5524,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="0cf47ff41ae9";
+const REL="25f4c30eb733";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
