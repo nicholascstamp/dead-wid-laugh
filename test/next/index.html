@@ -1403,7 +1403,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .flyer .flyback{inset:-4px;z-index:5;opacity:0;background-color:#0b0d0b;box-shadow:inset 0 0 0 4px #0b0d0b,inset 0 0 0 6px rgba(254,209,0,.85)}
 /* waiting on a phone: the Chat sits low, so the island lies open on the table above it */
 @media (max-width:899px) and (min-height:690px){body[data-ph=play] .stage.waits{justify-content:flex-start}.stage.waits .table.big{margin-top:auto!important;flex:none}.stage.waits .waitl2{margin-bottom:6px}}
-.nw{display:none}@media (max-width:479px){.top:has(.tvsw) .lw{display:none}.top:has(.tvsw) .nw{display:inline}}
+.pgn{display:none}@media (max-width:479px){.top:has(.tvsw) .pgw{display:none}.top:has(.tvsw) .pgn{display:inline}}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(24*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -4912,7 +4912,7 @@ function vEnd(){const list=S.players,hi=Math.max(...list.map(p=>p.score)),tops=l
   <div class="bar endbar">${canTie?'<button class="btn gold" id="tie">Tiebreak</button>':""}<button class="btn ghost small" id="again">New game</button><button class="btn ${canTie?"ghost small":""}" id="rematch">Rematch</button></div>`}
 
 /* ---- phones ---- */
-function mTop(right){const d=M.st;return `<div class="top">${homeBtn()}${callBtn(d)}<span class="tright"><span class="pill"><i class="live ${M.conn?"":"off"}" aria-hidden="true"></i>${right?`${String(right).replace(/^Round (\d+) of (\d+)$/,'<span class="lw">Round </span>$1<span class="lw"> of </span><span class="nw">/</span>$2')} · `:""}<b class="rc">${esc((M.code||"").toUpperCase())}</b></span>${tvBtn(d)}${helpBtn()}${soundBtn()}</span></div>${d&&d.t&&/^(play|judge|won|write)$/.test(d.ph)?railBar(d.r,d.t):""}`}
+function mTop(right){const d=M.st;return `<div class="top">${homeBtn()}${callBtn(d)}<span class="tright"><span class="pill"><i class="live ${M.conn?"":"off"}" aria-hidden="true"></i>${right?`${String(right).replace(/^Round (\d+) of (\d+)$/,'<span class="pgw">Round </span>$1<span class="pgw"> of </span><span class="pgn">/</span>$2')} · `:""}<b class="rc">${esc((M.code||"").toUpperCase())}</b></span>${tvBtn(d)}${helpBtn()}${soundBtn()}</span></div>${d&&d.t&&/^(play|judge|won|write)$/.test(d.ph)?railBar(d.r,d.t):""}`}
 const qrBox=u=>{try{return `<div class="qr" role="img" aria-label="Scan to join">${qrSVG(u)}</div>`}catch(e){return ""}};
 let lobN=0;
 function vMLobby(d,inGame){const host=M.role==="host",code=String(d.code).toUpperCase(),url=location.origin+location.pathname+"?room="+String(d.code).toLowerCase(),f=faceMap(d.pl.map(p=>p[0])),nw=d.pl.length>lobN?lobN:99;lobN=d.pl.length;
@@ -5309,7 +5309,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="f1c4064880ab";
+const REL="bd5fd4043544";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
