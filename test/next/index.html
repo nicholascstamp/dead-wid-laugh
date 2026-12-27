@@ -1488,7 +1488,7 @@ body.tv .jdots i{width:calc(1.1*var(--u));height:calc(1.1*var(--u))}
 /* the win */
 body.tv .wonstage{display:grid!important;grid-template-columns:minmax(0,1fr) calc(22.6*var(--u)) minmax(0,1fr);grid-template-rows:1fr;column-gap:calc(3.4*var(--u));align-items:center;justify-items:center}
 body.tv .wonstage>.rays{grid-area:1/1/2/4}
-body.tv .wonstage>.burst{grid-area:1/1;align-self:center;align-items:center!important;justify-content:center}body.tv .wonstage .burst .who{font-size:calc(7.4*var(--u))}
+body.tv .wonstage>.burst{grid-area:1/1;align-self:center;align-items:center!important;justify-content:center}body.tv .wonstage>.burst{width:100%;min-width:0}body.tv .wonstage .burst .who{font-size:calc(7.4*var(--u));width:100%;max-width:100%;line-height:1.02;text-align:center;text-wrap:balance;overflow-wrap:normal;margin:0}
 body.tv .wonstage>.wcard{grid-area:1/2;--ww:calc(22.6*var(--u));width:calc(22.6*var(--u))}body.tv .wonstage .card.win{width:calc(22.6*var(--u))!important;font-size:calc(2.45*var(--u));line-height:1.2;padding:calc(2*var(--u)) calc(1.9*var(--u)) calc(3*var(--u));border-radius:calc(2.2*var(--u))}
 body.tv .wav .av.big{width:calc(7.6*var(--u));height:calc(7.6*var(--u))}body.tv .wav .crn{width:calc(5*var(--u))}
 body.tv .wonstage>.rlist{grid-area:1/3;display:flex!important;flex-direction:column;gap:calc(.9*var(--u));width:100%;margin:0!important;max-height:100%;overflow:hidden}
@@ -1519,6 +1519,8 @@ body.honly .handstage{justify-content:center;gap:10px}body.honly .handstage .hin
 body.nearflip .stage{animation:nearin .5s var(--back) both}@keyframes nearin{0%{transform:translateY(46px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.tvsnd,.tvsw.on,.tvrow .tvst.on,body.nearflip .stage{animation:none}}
 body.tv .rlist:is(.n7,.n8,.n9){gap:calc(.42*var(--u))}body.tv .rlist:is(.n7,.n8,.n9) .mini{font-size:calc(1.38*var(--u));line-height:1.12;padding:calc(.3*var(--u)) calc(1*var(--u))}body.tv .rlist:is(.n7,.n8,.n9) .av.sm{width:calc(2.9*var(--u));height:calc(2.9*var(--u))}
+/* a TV window that is taller than it is wide: the name on top, the card under it, the rest below */
+@media (max-aspect-ratio:1/1){body.tv .wonstage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);row-gap:calc(3.6*var(--u));align-content:center;align-items:start;padding-top:calc(4*var(--u))}body.tv .wonstage>.rays{grid-area:1/1/4/2}body.tv .wonstage>.burst{grid-area:1/1}body.tv .wonstage>.wcard{grid-area:2/1;--ww:calc(48*var(--u));width:calc(48*var(--u))}body.tv .wonstage .card.win{width:calc(48*var(--u))!important;font-size:calc(5*var(--u));padding:calc(4*var(--u)) calc(3.8*var(--u)) calc(6*var(--u))}body.tv .wonstage>.rlist{grid-area:3/1}body.tv .wonstage .burst .who{font-size:calc(13*var(--u))}body.tv .wonstage .rlist .mini{font-size:calc(3.4*var(--u))!important}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -5031,10 +5033,10 @@ function flyLand(fc,from,xy,go){const cl=fc.cl,r=fc.r;tossN++;if(fc.el&&fc.el.st
   const x0=+go.x||0,y0=+go.y||0,vx=+go.vx||0,vy=+go.vy||0,r0=+go.rot||0,spin=Math.max(-14,Math.min(14,vx*9)),run=(fr,ms)=>{fc.frames=fr;fc.ms=ms;const an=typeof cl.animate==="function"&&cl.animate(fr,{duration:ms,easing:"linear",fill:"forwards"});let over=0;const end=()=>{if(!over){over=1;done()}};if(an&&an.finished&&an.finished.then)an.finished.then(end,end);/* a phone that locks or a tab that goes to the back mid-throw never finishes the animation: the table must not wait for it */setTimeout(end,ms+(an?320:40))};sfxFlick(1);
   if(!pr||!pr.width){const Y=-(r.top+r.height*1.3),fr=[];for(let k=0;k<=8;k++){const e=k/8,q=e*(.55+.45*e);fr.push({transform:T(x0+vx*90*e,y0+(Y-y0)*q,r0+spin*e,1-.12*e),offset:e})}run(fr,300);return}
   const ord=String(pile.dataset.ord||"").split(",").map(Number),L=xy||LANDINGS[pileSlot(ord,pile.querySelectorAll(".pcard").length)],dx=pr.left+L.x/100*pr.width-(r.left+r.width/2),dy=pr.top+L.y/100*pr.height-(r.top+r.height/2),sc=pcW(pile)/r.width,rot=L.r;
-  const pw=Math.min(1,Math.max(0,(Math.hypot(vx,vy)-.5)/2)),far=Math.hypot(dx-x0,dy-y0),D=Math.round(Math.max(110,Math.min(320,330-pw*100,90+far*.8))),HG=70,SL=90,hitAt=D+HG+SL,ALL=hitAt+190,hi=Math.max(sc*1.6,.98),/* the whole card stays under the top edge of the screen all the way */roof=12+r.height*hi*.54-(r.top+r.height/2),lift=Math.max(14,Math.min(110,window.innerHeight*.12,dy-roof-7)),ra=rot+(spin>=0?9:-9),fr=[],at=(t,tr,o)=>fr.push({transform:tr,opacity:o==null?1:o,offset:Math.min(1,+(t/ALL).toFixed(4))});
+  const pw=Math.min(1,Math.max(0,(Math.hypot(vx,vy)-.5)/2)),far=Math.hypot(dx-x0,dy-y0),D=Math.round(Math.max(110,Math.min(320,330-pw*100,90+far*.8))),HG=70,SL=90,hitAt=D+HG+SL,ALL=hitAt+190,hi=Math.max(sc*1.6,.98),ra=rot+(spin>=0?9:-9),/* the whole card stays under the top edge of the screen all the way: its height grows with its tilt, its size and how far it has turned toward you */tall=(a,s,f)=>{const t=Math.abs(a)*Math.PI/180;return (r.height*Math.cos(t)/Math.max(.7,1-r.width/1800*Math.abs(Math.sin((f||0)*Math.PI/180)))+r.width*Math.sin(t))/2*s},roof=(a,s,f)=>10+tall(a,s,f)-(r.top+r.height/2),room=dy-7-roof(ra,hi*1.02),lift=Math.min(110,window.innerHeight*.12,room),fr=[],at=(t,tr,o)=>fr.push({transform:tr,opacity:o==null?1:o,offset:Math.min(1,+(t/ALL).toFixed(4))});
   /* it turns over in the air, so it slams face down and nobody across the table reads it */
-  const SW=.62,dir=spin>=0?1:-1,turn=e=>e<.2?0:e<SW?90*(e-.2)/(SW-.2)*dir:-90*(1-(e-SW)/(1-SW))*dir,P=tossPath({x:x0,y:y0},{x:dx,y:dy-lift},{x:vx,y:vy},D,12);P.forEach(p=>{if(p.y<roof)p.y=roof});let pe=-1;
-  const fly=(p,e,f)=>{const o=1-(1-e)*(1-e);at(D*e,T(p.x,p.y,r0+(ra-r0)*e+spin*Math.sin(Math.PI*e),1+(hi-1)*o,f))};P.forEach(p=>{const e=p.s;if(pe<SW&&e>=SW){const q=P[P.indexOf(p)-1],m=(SW-pe)/(e-pe),w={x:q.x+(p.x-q.x)*m,y:q.y+(p.y-q.y)*m};fly(w,SW-.001,90*dir);fly(w,SW+.001,-90*dir)}pe=e;fly(p,e,turn(e))});
+  const SW=.62,dir=spin>=0?1:-1,turn=e=>e<.2?0:e<SW?90*(e-.2)/(SW-.2)*dir:-90*(1-(e-SW)/(1-SW))*dir,P=tossPath({x:x0,y:y0},{x:dx,y:dy-lift},{x:vx,y:vy},D,12);let pe=-1;
+  const fly=(p,e,f)=>{const o=1-(1-e)*(1-e);const a=r0+(ra-r0)*e+spin*Math.sin(Math.PI*e),s=1+(hi-1)*o,top=roof(a,s,f);/* let go above the edge, it eases in under it */at(D*e,T(p.x,Math.max(p.y,top+Math.min(0,y0-top)*Math.max(0,1-e/.3)),a,s,f))};P.forEach(p=>{const e=p.s;if(pe<SW&&e>=SW){const q=P[P.indexOf(p)-1],m=(SW-pe)/(e-pe),w={x:q.x+(p.x-q.x)*m,y:q.y+(p.y-q.y)*m};fly(w,SW-.001,90*dir);fly(w,SW+.001,-90*dir)}pe=e;fly(p,e,turn(e))});
   try{const b=document.createElement("span");b.className="pback flyback";b.innerHTML="<span>Dead Wid<br>Laugh</span>";b.style.fontSize=(r.width*.163).toFixed(1)+"px";cl.appendChild(b);b.animate([{opacity:0},{opacity:0,offset:SW*D/ALL-.0005},{opacity:1,offset:SW*D/ALL+.0005},{opacity:1}],{duration:ALL,fill:"both"})}catch(e){}
   at(D+HG,T(dx,dy-lift-7,ra,hi*1.02));for(const e of [.4,.7,1]){const q=e*e*e;at(D+HG+SL*e,T(dx,dy-(lift+7)*(1-q),ra+(rot-ra)*q,hi*1.02+(sc*.93-hi*1.02)*q))}
   at(hitAt+65,T(dx,dy,rot+.8,sc*1.03));at(hitAt+130,T(dx,dy,rot,sc));at(ALL-8,T(dx,dy,rot,sc));at(ALL,T(dx,dy,rot,sc),0);
@@ -5071,8 +5073,8 @@ function wordBroke(c){try{const w=document.createTreeWalker(c,4),r=document.crea
 const FITC=new Map(),FITQ=".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard,.stage>.card.hero,.fan .card,.tcards .tc,.tvreel .tc";
 /* Winner screen: the other Replies always show as whole rows. The card gives up some of its size first, on a short phone Share moves beside the card,
    and if a big table still has more than fits, the rows stop at a clean edge with a small arrow under them. */
-const fitWho=()=>app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w&&w>0?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
-function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector(".rlist"),c=st&&st.querySelector(".wcard");if(!st||!c||isTV())return;
+const fitWho=()=>app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;/* the TV has a side of the screen for the name: a long one takes two lines before it gets smaller */if(isTV()){b.style.whiteSpace="normal";for(let i=0;i<14&&w>0;i++){const z=parseFloat(getComputedStyle(b).fontSize),n=b.scrollWidth;if(n<=w+1&&b.offsetHeight<z*2.5)break;b.style.fontSize=(n>w+1?Math.min(z*.96,z*w/n):z*.9).toFixed(1)+"px"}return}b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w&&w>0?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
+function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector(".rlist"),c=st&&st.querySelector(".wcard");if(isTV()){fitWho();return}if(!st||!c)return;
   st.style.removeProperty("--ww");st.classList.remove("more","tight","short","tiny");fitWho();if(!l)return;l.style.maxHeight="";const top=l.scrollTop,rows=[...l.children],wide=window.innerWidth>=900,px=v=>parseFloat(v)||0,ARW=18;rows.forEach(r=>r.style.minHeight="");
   st.classList.toggle("tight",rows.length>(wide?4:2));const g=px(getComputedStyle(st).rowGap),lg=px(getComputedStyle(l).rowGap),pad=l.offsetHeight-l.clientHeight;let h,room;
   const read=()=>h=rows.map(r=>r.offsetHeight),sum=k=>h.slice(0,k).reduce((a,b)=>a+b,0)+lg*Math.max(0,k-1);read();
@@ -5409,7 +5411,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="719ce5a53021";
+const REL="275b8fc581ea";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;

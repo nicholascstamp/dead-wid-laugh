@@ -1,6 +1,6 @@
 /* Paste first in the page at /weh-yuh-seh/test/?seat=z (muted), then eval browser_table.js. */
 window.WB={f:{},err:[],SL:ms=>new Promise(r=>setTimeout(r,ms)),
- load:async sha=>{if(WB.sha!==sha){WB.raw=await (await fetch('https://raw.githubusercontent.com/nicholascstamp/weh-yuh-seh/'+sha+'/test/next/index.html')).text();WB.sha=sha}WB.html=WB.raw;return WB.raw.length},
+ load:async sha=>{if(WB.sha!==sha){WB.raw=await (await fetch('https://raw.githubusercontent.com/nicholascstamp/dead-wid-laugh/'+sha+'/test/next/index.html')).text();WB.sha=sha}WB.html=WB.raw;return WB.raw.length},
  wipe:()=>{for(const k of Object.keys(localStorage))if(/^[a-y]:/.test(k))localStorage.removeItem(k)},
  q:(s,x)=>WB.f[s].contentDocument.querySelector(x),
  c:(s,x)=>{const e=WB.q(s,x);if(e)e.click();return !!e},
