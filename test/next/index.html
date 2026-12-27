@@ -1222,6 +1222,15 @@ body.gl.inround #scene .scrim{background:linear-gradient(rgba(9,8,14,.5),rgba(9,
 body[data-ph=won] .bar,body[data-ph=end] .bar{background:linear-gradient(rgba(9,8,14,0),rgba(9,8,14,.94) 34%)}
 @media (max-width:389px){.mode small{font-size:12.5px}}
 @media (max-height:600px){.wonstage .stamp{font-size:34px;padding:6px 13px 2px}.wonstage .burst .who{font-size:30px;margin-top:6px}.wonstage{gap:4px}.fan{min-height:116px;margin:2px 0 6px}.fan .card{width:min(38%,104px);font-size:12px;padding:9px 9px 24px}.fan .chat{margin-left:-52px}.fan .r1{left:9%}.fan .r2{right:9%}.mode{min-height:58px;padding:8px 16px}.homebar{padding-top:6px}.homebar .btn{min-height:38px;padding:6px 12px}body[data-scr=home] .top{position:absolute;right:0}.table>.card{flex-basis:30%;max-width:104px;font-size:12px;padding:9px 9px 22px}.handstage .table{min-height:138px}.hint{margin-top:2px}.hand{padding-top:40px;margin-top:-20px;padding-bottom:12px}.passer .av.huge{width:70px;height:70px}.passer .who{font-size:40px}.allin1{font-size:44px;margin-bottom:4px}.passer>.pile,.riffle .pile{height:112px}.btn{min-height:50px;padding:12px 18px 8px}.stage>.card.hero{width:min(60vw,190px);font-size:18px;padding:16px 16px 36px}.whob .av.big{width:46px;height:46px}.whob .who{font-size:28px}.reads{gap:8px}}
+body[data-scr=home] #app{height:100dvh;min-height:470px}
+.stage>.card.hero.fit1{font-size:clamp(19px,5.6vw,25px)}.stage>.card.hero.fit2{font-size:clamp(16px,4.8vw,21px)}
+.fan .card.fit1{font-size:13.5px}.fan .card.fit2,.fan .card.fitgrow{font-size:11.5px}
+.tcards .tc.fit1{font-size:13.5px}.tcards .tc.fit2{font-size:12px}
+.fitgrow{aspect-ratio:auto!important}.fan .fitgrow{aspect-ratio:5/7!important}
+@media (max-height:700px),(min-width:900px){.handstage:has(.sel) .hint{visibility:hidden}}
+@media (max-height:700px){.table>.card.fitwide{aspect-ratio:auto;flex-basis:50%;max-width:196px;font-size:12px}}
+@media (max-height:600px){.stage .wcard .card.win{padding:14px 14px 30px}.stage .wcard .card.win.fit1{font-size:16px}.stage .wcard .card.win.fit2{font-size:13.5px}.wav .av.big{width:42px;height:42px}.clock{margin:0}}
+@media (min-width:900px){.fan .card.fit1{font-size:19px}.fan .card.fit2{font-size:16px}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -2586,8 +2595,8 @@ let SCO={},LPL=-1;
    (scrollHeight past clientHeight), so text clipped inside a card that
    still holds its shape counts as too long. After two type steps a card
    that still doesn't fit grows (fitgrow) rather than clip its words. */
-const cardOver=c=>{const w=c.offsetWidth;if(c.classList.contains("jcard")){if(c.classList.contains("down"))return false;const s=c.querySelector(".jsent");if(s&&s.offsetHeight){const g=getComputedStyle(c);return s.offsetHeight+parseFloat(g.paddingTop)+parseFloat(g.paddingBottom)+12>w*1.4+2}}const lim=w*1.42+2;return c.offsetHeight>lim||(c.scrollHeight||0)>(c.clientHeight||0)+1};
-function fitCards(){try{if(!app.querySelectorAll)return;app.querySelectorAll(".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard").forEach(c=>{c.classList.remove("fit1","fit2","fitgrow");const w=c.offsetWidth;if(!w)return;
+const cardOver=c=>{const w=c.offsetWidth,lim=w*1.42+2;return c.offsetHeight>lim||(c.scrollHeight||0)>(c.clientHeight||0)+1};
+function fitCards0(){try{if(!app.querySelectorAll)return;app.querySelectorAll(".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard").forEach(c=>{c.classList.remove("fit1","fit2","fitgrow");const w=c.offsetWidth;if(!w)return;
   c.classList.remove("fitwide");if(cardOver(c)){c.classList.add("fit1");if(cardOver(c)){c.classList.remove("fit1");c.classList.add("fit2");if(cardOver(c)&&c.matches&&c.matches(".table>.card")){c.classList.add("fitwide");}if(cardOver(c))c.classList.add("fitgrow")}}})}catch(e){}}
 /* fixed42: leave at any time (with a Sure? step mid-game), keep the phone
    awake during a game, and tell guests when the host's phone goes quiet. */
@@ -4612,6 +4621,10 @@ function hostSelPicker(d){if(!M||M.role!=="host"||d.sel===myPid||["write","play"
   return `<details class="panel hsel"${hselOpen?" open":""}><summary>Selecta gone quiet?</summary><p class="note">Hand the reading to someone else. The round starts over with the same Chat.</p><div class="chips">${o.map(p=>`<button class="chip" data-hsel="${esc(p[0])}">${esc(p[1])}</button>`).join("")}</div></details>`}
 TOURS.judge=[{s:"[data-strip]",h:"Turn them over",t:"Every Reply comes up face down. Turn one, read it out loud, let the table laugh, then go to the next."},{s:".jpickrow",h:"Then pick",t:"Once they’re all up, swipe back to the funniest one and tap Pick."}];
 TOURS.hand[1].t="Swipe through your hand. Tap the one you want and Play it, or flick it straight up to the pile.";
+/* every card keeps its 5:7 shape and its words clear of the label: measure the natural height, then step the type down before it is ever allowed to grow */
+function fitCards(){try{if(!app.querySelectorAll)return;app.querySelectorAll(".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard,.stage>.card.hero,.fan .card,.tcards .tc").forEach(c=>{c.classList.remove("fit1","fit2","fitwide","fitgrow");if(c.classList.contains("down")||!c.offsetWidth)return;
+  const over=()=>{const a=c.style.aspectRatio,b=c.style.alignSelf;c.style.aspectRatio="auto";c.style.alignSelf="flex-start";const h=c.offsetHeight;c.style.aspectRatio=a;c.style.alignSelf=b;return h>c.offsetWidth*1.4+2};
+  if(!over())return;c.classList.add("fit1");if(!over())return;c.classList.replace("fit1","fit2");if(!over())return;if(c.parentElement.classList.contains("table")){c.classList.add("fitwide");if(!over())return}c.classList.add("fitgrow")})}catch(e){}}
 let SCK="",HSK="";
 let PN={k:"",n:0},WK="",AK="";
 function afterRender(fresh){afterRender0(fresh);try{
