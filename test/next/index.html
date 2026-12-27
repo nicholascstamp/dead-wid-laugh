@@ -1237,6 +1237,8 @@ body[data-scr=home] #app{height:100dvh;min-height:470px}
 @supports not (height:1dvh){:root{--hw:min(38vw,150px);--jw:min(74vw,320px);--ww:min(60vw,250px)}#app{min-height:100vh}body.inround[data-ph=play] #app,body.inround[data-ph=judge] #app,body[data-scr=home] #app{height:auto;min-height:100vh}.stage>.card.hero{width:min(64vw,260px)}.fan .card{width:min(42%,150px)}.fan .chat{margin-left:-75px}}
 body[data-scr=rules] #app>h1{font:400 38px/1 WysSign,Impact,sans-serif;text-shadow:3px 3px 0 var(--green),5px 5px 0 var(--ink);margin:8px 0 16px}
 @media (min-width:900px){body[data-ph=won] .bar,body[data-ph=end] .bar{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);justify-content:center}}
+.endbar{flex-wrap:wrap}.endbar .btn:first-child:nth-last-child(n+3).gold{flex:1 0 100%}.endbar .gold~.btn{flex:1 1 40%}
+@media (min-width:900px){.endbar .btn:first-child:nth-last-child(n+3).gold{flex:0 1 340px}.endbar .gold~.btn{flex:0 0 auto}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4534,7 +4536,7 @@ function podium(list,face){const hi=list.length?list[0][1]:0;const top3=list.sli
 const restOf=l=>l.length>3?`<div class="score">${l.slice(3).map(p=>`<div><span>${esc(p[0])}</span><span>${p[1]}</span></div>`).join("")}</div>`:"";
 const lineCards=rc=>rc.w.length?`<h2>Tonight’s cards</h2><div class="tcards">${rc.w.map((x,i)=>`<div class="card win tc" style="--i:${i}">${esc(x)}<span class="tag">Round ${i+1}</span></div>`).join("")}</div>`:"";
 function vEnd(){const list=S.players,hi=Math.max(...list.map(p=>p.score)),tops=list.filter(p=>p.score===hi);
-  const head=S.shared?`Shared win: ${S.shared.map(esc).join(" and ")}`:tops.length===1?`${esc(tops[0].name)} takes it`:"It's a tie",canTie=tops.length>1&&!S.shared&&!S.tieDone;
+  const head=S.shared?`Shared win: ${S.shared.map(esc).join(" and ")}`:tops.length===1?`${esc(tops[0].name)} takes it`:"It’s a tie",canTie=tops.length>1&&!S.shared&&!S.tieDone;
   const sorted=list.map((p,i)=>[p.name,p.score,i]).sort((a,b)=>b[1]-a[1]),rc=oneRecap();
   return `${top("Final")}<div class="fin">${RAYS}<h1>${head}</h1>${podium(sorted,p=>p[2])}</div>${restOf(sorted)}
   ${canTie?'<p class="muted tieline">Tied at the top. Settle it with one fresh card.</p>':""}<div class="extra">${recapShare(oneRecapItem())}<button class="btn ghost small" id="copy">Copy notes</button></div>${lineCards(rc)}
