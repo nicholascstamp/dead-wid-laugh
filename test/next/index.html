@@ -5085,6 +5085,17 @@ function crownGo(){const r=app.querySelector(".rail"),el=r&&r.querySelector(".is
   c.animate([{transform:`translate(${dx}px,0) rotate(0)`},{transform:`translate(${dx*.5}px,-26px) rotate(${dx<0?200:-200}deg) scale(1.5)`,offset:.55},{transform:"translate(0,-9px) rotate("+(dx<0?360:-360)+"deg) scale(1.2)",offset:.82},{transform:"translate(0,0) rotate("+(dx<0?360:-360)+"deg)"}],{duration:900,delay:420,easing:"cubic-bezier(.45,0,.2,1)",fill:"backwards"});SX("point",{gain:.45*tableGain(),t:1.2})}
 function vReview(...a){try{document.body.dataset.ph=document.body.dataset.scr="review";document.body.classList.remove("long");SCN.set({C:0,P:0,G:0})}catch(e){}return vReview0(...a)}
 
+/* The old screen slides away as a copy. Every part of the copy keeps the exact size and place it had, so nothing on it can shrink out from under its words. */
+function ghostOut(){try{const r=app.getBoundingClientRect();if(!r||!r.width)return;const g=document.createElement("div");g.className="slideghost";g.setAttribute("aria-hidden","true");g.setAttribute("inert","");
+  const Q=".top,.rbar,.rail,.stage,.table,.table>*,.pcard,.hand,.hand>*,.jud,.jstrip,.jcard,.wcard,.wcard .card,.burst,.bar,.bar>*,.handoff,.hintgap,.clock,.whob,.stage>*,.tv,.tvtop",from=[...app.querySelectorAll(Q)].map(e=>[e.offsetWidth,e.offsetHeight,e.getBoundingClientRect()]);
+  g.innerHTML=app.innerHTML;g.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));const cs=getComputedStyle(app);
+  g.style.cssText=`left:${r.left.toFixed(1)}px;top:${r.top.toFixed(1)}px;width:${r.width.toFixed(1)}px;height:${r.height.toFixed(1)}px;box-sizing:border-box;padding:${cs.padding};display:${cs.display};flex-direction:${cs.flexDirection};overflow:hidden`;document.body.appendChild(g);
+  const to=[...g.querySelectorAll(Q)];to.forEach((e,i)=>{const f=from[i];if(!f||!f[0])return;for(const [k,v] of [["width",f[0]+"px"],["height",f[1]+"px"],["flex","none"],["min-width","0"],["max-width","none"],["min-height","0"],["max-height","none"],["box-sizing","border-box"],["aspect-ratio","auto"],["container-type","normal"],["animation","none"]])e.style.setProperty(k,v,"important")});
+  const ss=app.querySelector("[data-strip]"),gs=g.querySelector("[data-strip]");if(ss&&gs)gs.scrollLeft=ss.scrollLeft;const hh=app.querySelector(".hand"),gh=g.querySelector(".hand");if(hh&&gh)gh.scrollLeft=hh.scrollLeft;
+  /* anything that still landed a little off is nudged back */
+  to.forEach((e,i)=>{const f=from[i];if(!f||!f[0]||!e.matches(".stage,.table,.table>*,.hand,.jstrip,.wcard,.burst,.bar,.rail,.top"))return;const b=e.getBoundingClientRect(),x=f[2].left-b.left+(f[2].width-b.width)/2,y=f[2].top-b.top+(f[2].height-b.height)/2;if(Math.abs(x)>1||Math.abs(y)>1)e.style.setProperty("translate",x.toFixed(1)+"px "+y.toFixed(1)+"px","important")});
+  const h=document.documentElement;h.classList.add("sliding");slideUntil=Date.now()+420;setTimeout(()=>{try{g.remove()}catch(e){}if(Date.now()>=slideUntil-10)h.classList.remove("sliding")},440)}catch(e){}}
+
 /* ---- teach.js ---- */
 /* The game teaches by showing. A hand does the move on the real cards, then gets out of the way. Words stay on buttons, names and cards;
    everything a screen reader needs is still there, just not drawn. */
@@ -5255,7 +5266,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="95fc7d0e0be1";
+const REL="208d4aea5f28";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
