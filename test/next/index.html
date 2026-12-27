@@ -1605,7 +1605,7 @@ if(window.addEventListener){
   window.addEventListener("click",e=>{if(tapSwallowUntil&&Date.now()<tapSwallowUntil){tapSwallowUntil=0;if(e.stopImmediatePropagation)e.stopImmediatePropagation();e.stopPropagation();e.preventDefault()}},true);
 }
 let ptrBusy=0,needR=false;
-const ptrDone=()=>{ptrBusy=0;if(needR){needR=false;setTimeout(()=>render(),0)}};
+const ptrDone=()=>{ptrBusy=0;if(stripTouch&&!stripMv)stripTouch=0;if(needR){needR=false;setTimeout(()=>render(),0)}};
 if(window.addEventListener){window.addEventListener("pointerup",()=>setTimeout(ptrDone,0));window.addEventListener("pointercancel",()=>setTimeout(ptrDone,0))}
 /* Haptics for the finale: Android (and anything with navigator.vibrate) gets the vibration
    pattern as-is via buzz(). iPhone Safari has no vibrate API, so where the platform allows we
@@ -5314,7 +5314,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="568574604fa2";
+const REL="650545838279";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
