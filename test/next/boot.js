@@ -1,0 +1,8 @@
+/* one line to set the test tab up: fetch and eval this file, then await BOOT(sha) */
+window.BOOT=async sha=>{document.title='wb';window.SHA=sha;window.rawOf=(s,p)=>'https://raw.githubusercontent.com/nicholascstamp/dead-wid-laugh/'+s+'/'+p;window.RAW=rawOf(SHA,'test/next/');window.LIVEB=rawOf('7a143c79375e094858a20ebd34968fe5ed624211','test/');window.STRIP=[391,18,446,242];
+ for(const f of ['workbench.js','browser_table.js','tv_table.js','audit.js'])(0,eval)(await (await fetch(RAW+f)).text());window.JOB={};window.go=(n,f)=>{JOB[n]='run';f().then(r=>JOB[n]=r===undefined?'done':r,e=>JOB[n]='ERR '+e+(e.stack||'').slice(0,300))};
+ window.SUM=(k=0)=>{const s=AUD.sum();return JSON.stringify([JOB,s.places,s.checks,s.failed,s.cards,...s.bad.slice(k).map(x=>x.slice(0,150))]).replace(/[?&=]/g,'~').slice(0,985)};
+ /* one table on people's own phones, stopped at a moment to look at */
+ window.VIEW=async(size,ph,o={})=>{WB.html=WB.inst(await (await fetch(o.url||RAW+'editor.html')).text());await LK(Array.from({length:3},()=>size),o.names||AUD.NAMES,'keep',0);if(o.sr){AUD.sr=o.sr;for(const s of WB.L)AUD.css(s,' ');AUD.sr=0}
+  WB.c('a','#hstart');await WB.until(()=>WB.L.every(s=>WB.t(s).M.st.ph==='play'));const sel=WB.seat(WB.t('a').H.sel),ot=WB.L.filter(s=>s!==sel);await WB.SL(700);if(ph==='play')return sel;await WB.throwIn(ot[0],1);await WB.SL(1300);if(ph==='wait')return ot[0];await WB.throwIn(ot[1],1);await WB.until(()=>WB.t('a').H.phase==='judge');await WB.SL(1000);
+  for(let i=0;i<2;i++){WB.c(sel,'[data-flipbtn]');await WB.SL(850)}if(ph==='judge')return sel;WB.c(sel,'[data-pickbtn]');await WB.until(()=>WB.t('a').H.phase==='won');await WB.SL(1900);return sel};return 'ready '+sha.slice(0,7)};

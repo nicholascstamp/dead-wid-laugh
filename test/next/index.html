@@ -1025,7 +1025,7 @@ body[data-scr=home] #app{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .homebar{justify-content:center;padding-top:12px}
 .playpick[hidden]{display:none}
 .mepanel{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
-.mepanel label{font:400 20px/1 WysSign,Impact,sans-serif;color:var(--gold);margin-bottom:8px}.mepanel .av{grid-row:1/3}
+.mepanel label{font:400 20px/1 WysSign,Impact,sans-serif;color:var(--gold);margin-bottom:8px}.mepanel .av{grid-row:1/3}.mepanel>:first-child{grid-row:1/3;grid-column:1}.mepanel>label,.mepanel>input{grid-column:2;min-width:0}
 .join input{font:400 28px/1 WysSign,Impact,sans-serif;text-align:center;letter-spacing:.24em;padding-top:15px}
 .join .btn{min-width:104px}
 .floatbar #go,.floatbar #host{flex:1 1 180px}
@@ -1545,7 +1545,7 @@ body.tv .rlist:is(.n7,.n8,.n9){gap:calc(.42*var(--u))}body.tv .rlist:is(.n7,.n8,
 /* the way in */
 .mtv{width:50px}.tvc3{opacity:.9}.modes:has([data-hs=tv]) .mode{min-height:64px}
 .tvset{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding-bottom:9vh}
-.tvframe{position:relative;width:min(100%,620px);border-radius:26px;background:#0d0b14;border:10px solid #2a2638;box-shadow:0 0 0 2px rgba(246,239,220,.3),0 26px 60px rgba(0,0,0,.6);padding:clamp(26px,7vw,64px) clamp(12px,4vw,40px);box-sizing:border-box}.tvframe::after{content:"";position:absolute;left:32%;right:32%;bottom:-30px;height:8px;border-radius:8px;background:#2a2638;box-shadow:0 0 0 2px rgba(246,239,220,.3)}
+.tvframe{position:relative;width:min(100%,620px,92vh);border-radius:26px;background:#0d0b14;border:10px solid #2a2638;box-shadow:0 0 0 2px rgba(246,239,220,.3),0 26px 60px rgba(0,0,0,.6);padding:clamp(26px,7vw,64px) clamp(12px,4vw,40px);box-sizing:border-box}.tvframe::after{content:"";position:absolute;left:32%;right:32%;bottom:-30px;height:8px;border-radius:8px;background:#2a2638;box-shadow:0 0 0 2px rgba(246,239,220,.3)}
 .tvframe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:20px;border:0;z-index:2;cursor:text}
 .tvslots{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2.4vw,18px);font-style:normal}.tvslots b{aspect-ratio:.82;border-radius:16px;background:rgba(246,239,220,.1);box-shadow:inset 0 0 0 2px rgba(246,239,220,.28);display:grid;place-items:center;font:400 clamp(44px,13vw,96px)/1 WysSign,Impact,sans-serif;color:var(--gold)}
 .tvframe:focus-within .tvslots b.cur{box-shadow:inset 0 0 0 4px var(--gold);animation:tvcur 1.1s ease-in-out infinite}@keyframes tvcur{50%{box-shadow:inset 0 0 0 4px rgba(254,209,0,.25)}}.tvframe.no{animation:tvno .36s}@keyframes tvno{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
@@ -1554,7 +1554,7 @@ body.tv .rlist:is(.n7,.n8,.n9){gap:calc(.42*var(--u))}body.tv .rlist:is(.n7,.n8,
 /* found it */
 .tvhi{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:radial-gradient(circle,#8c285c,#2b1042 72%);animation:tvhi 2.6s both;pointer-events:none}@keyframes tvhi{0%{opacity:0}8%,86%{opacity:1}100%{opacity:0}}.tvhi>div{position:relative;animation:tvhp .5s .1s var(--back) both}@keyframes tvhp{0%{transform:scale(.4)}100%{transform:none}}.tvhi .av.huge{width:32vh;height:32vh}.tvhi .tk3{position:absolute;right:-3vh;bottom:-2vh;width:13vh;height:13vh;animation:tvhp .45s .5s var(--back) both}.tvhi b{font:400 11vh/1 WysSign,Impact,sans-serif;color:var(--cream);text-shadow:.4vh .4vh 0 var(--green),.7vh .7vh 0 var(--ink)}
 .tvnew{position:fixed;inset:0;z-index:92;display:grid;place-items:center;padding:20px;background:rgba(6,4,10,.74);animation:fsin .18s both}
-.tvcard{width:min(100%,350px);border-radius:28px;background:#1b1626;box-shadow:0 0 0 2px rgba(246,239,220,.2),0 30px 70px rgba(0,0,0,.7);padding:26px 20px 20px;text-align:center;box-sizing:border-box;animation:tvhp .42s var(--back) both}.tvcard h2{margin:16px 0 18px;font:400 30px/1.05 WysSign,Impact,sans-serif;color:var(--cream)}
+.tvcard{width:min(100%,350px);border-radius:28px;background:#1b1626;box-shadow:0 0 0 2px rgba(246,239,220,.2),0 30px 70px rgba(0,0,0,.7);padding:26px 20px 20px;text-align:center;box-sizing:border-box;animation:tvhp .42s var(--back) both}.tvcard h2{text-wrap:balance;margin:16px 0 18px;font:400 30px/1.05 WysSign,Impact,sans-serif;color:var(--cream)}
 .tvbigi{position:relative;display:inline-block;color:var(--gold)}.tvcard .tvbigi .mi{width:150px;height:auto;display:block}.tvcard .tk3{position:absolute;right:-8px;bottom:2px;width:46px;height:46px;animation:tvhp .45s .35s var(--back) both}
 .tvyn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tvyn .btn{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%}.tvyn svg{width:28px;height:28px}
 body.tv .tvc .tvbigi svg{width:calc(16*var(--u));height:auto;opacity:.6}body.tv .tvc .btn{font-size:calc(2.6*var(--u));padding:calc(1.4*var(--u)) calc(3*var(--u));cursor:pointer}body.tv .tvc .who{max-width:90%;line-height:1.05}
@@ -5477,7 +5477,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="0e5b9fbe8520";
+const REL="4b43a6626d5c";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
