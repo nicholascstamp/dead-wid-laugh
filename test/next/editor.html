@@ -913,7 +913,7 @@ html.sliding,html.sliding body{overflow-x:hidden}
 :root{--vh:calc(100vh - max(0px,env(safe-area-inset-top) - 16px) - max(0px,env(safe-area-inset-bottom) - 16px))}
 @supports (height:1dvh){:root{--vh:calc(100dvh - max(0px,env(safe-area-inset-top) - 16px) - max(0px,env(safe-area-inset-bottom) - 16px))}}
 /* ===== Session build. One stage from the first tap to the podium: a lit scene, a real table, faces round it. ===== */
-:root{--hw:min(41vw,172px,calc(.3*var(--vh)*.714));--jw:min(80vw,350px,calc((var(--vh) - 268px)*.714));--ww:min(66vw,290px,max(160px,calc((var(--vh) - 430px)*.714)));--ease:cubic-bezier(.2,.9,.25,1);--back:cubic-bezier(.2,1.5,.35,1)}
+:root{--hw:min(41vw,172px,calc(.3*var(--vh)*.714));--jw:min(80vw,350px,calc((var(--vh) - 268px)*.714));--ww:min(66vw,290px,max(160px,calc((var(--vh) - 340px)*.714)));--ease:cubic-bezier(.2,.9,.25,1);--back:cubic-bezier(.2,1.5,.35,1)}
 #gl,#fg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #fg{transform-origin:50% 100%;will-change:transform,opacity;pointer-events:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
@@ -5563,7 +5563,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="9b9faccc55a0";
+const REL="2ff73dda7c85";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
