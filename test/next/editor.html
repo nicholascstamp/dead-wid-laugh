@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Card Editor, Weh Yuh Seh?</title>
+<title>Card Editor, Nuff Chat</title>
 <!-- CARD EDITOR (test link). Auto-save of game results is off here. Built from the same source as the live game. -->
-<meta name="description" content="Weh Yuh Seh? Play on one phone or everyone’s phones.">
-<meta property="og:title" content="Weh Yuh Seh?">
+<meta name="description" content="Nuff Chat Play on one phone or everyone’s phones.">
+<meta property="og:title" content="Nuff Chat">
 <meta property="og:description" content="Play on one phone or everyone’s phones.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#04301f">
@@ -16,7 +16,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="WYS Editor">
+<meta name="apple-mobile-web-app-title" content="Nuff Chat Editor">
 <style>
 /* VOICE occasion: a loud yard party game, played on one phone passed round the table
    IDEA a hand-painted sound system sign: flag saltire on deep green, gold Chat cards, white Reply cards
@@ -105,7 +105,7 @@ p{margin:0 0 10px}
 @keyframes deal{from{opacity:0;translate:0 40px;rotate:6deg;scale:.92}to{opacity:1;translate:none;rotate:none;scale:none}}
 .reply:not(.sel):active{scale:.97;transition:scale .08s}
 .flip{animation:flip .72s cubic-bezier(.25,.7,.3,1) both;transform-style:preserve-3d}
-.flip::before{content:"Weh Yuh Seh?";position:absolute;inset:0;z-index:3;border-radius:inherit;display:grid;place-items:center;font:28px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;color:var(--gold);background:linear-gradient(33deg,transparent 45%,rgba(255,199,44,.35) 45%,rgba(255,199,44,.35) 55%,transparent 55%),linear-gradient(-33deg,transparent 45%,rgba(255,199,44,.35) 45%,rgba(255,199,44,.35) 55%,transparent 55%),var(--green);box-shadow:inset 0 0 0 6px var(--paper);opacity:0;animation:cardback .72s both;pointer-events:none}
+.flip::before{content:"Nuff Chat";position:absolute;inset:0;z-index:3;border-radius:inherit;display:grid;place-items:center;font:28px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;color:var(--gold);background:linear-gradient(33deg,transparent 45%,rgba(255,199,44,.35) 45%,rgba(255,199,44,.35) 55%,transparent 55%),linear-gradient(-33deg,transparent 45%,rgba(255,199,44,.35) 45%,rgba(255,199,44,.35) 55%,transparent 55%),var(--green);box-shadow:inset 0 0 0 6px var(--paper);opacity:0;animation:cardback .72s both;pointer-events:none}
 @keyframes flip{0%{transform:perspective(1000px) rotateY(180deg) scale(.94)}40%{transform:perspective(1000px) rotateY(90deg) scale(.97)}75%{transform:perspective(1000px) rotateY(-7deg) scale(1.02)}100%{transform:none}}
 @keyframes cardback{0%,40%{opacity:1;transform:scaleX(-1)}40.1%,100%{opacity:0}}
 .combo{background:var(--gold);color:var(--ink)}
@@ -2131,10 +2131,10 @@ function ghostOut(){try{const r=app.getBoundingClientRect();if(!r||!r.width)retu
   g.style.cssText="left:"+r.left.toFixed(1)+"px;top:"+r.top.toFixed(1)+"px;width:"+r.width.toFixed(1)+"px";document.body.appendChild(g);
   const h=document.documentElement;h.classList.add("sliding");slideUntil=Date.now()+420;
   setTimeout(()=>{try{g.remove()}catch(e){}if(Date.now()>=slideUntil-10)h.classList.remove("sliding")},440)}catch(e){}}
-function top(right){return `<div class="top">${M||(S&&S.R)?homeBtn():`<span class="brand">Weh Yuh Seh?</span>`}<span class="tright">${right?`<span class="pill">${right}</span>`:""}${helpBtn()}${soundBtn()}</span></div>`}
+function top(right){return `<div class="top">${M||(S&&S.R)?homeBtn():`<span class="brand">Nuff Chat</span>`}<span class="tright">${right?`<span class="pill">${right}</span>`:""}${helpBtn()}${soundBtn()}</span></div>`}
 function vSetup(){
   return `<div class="top home"><span></span><span class="tright">${soundBtn()}</span></div>
-  <div class="logo-wrap"><h1 class="logo" aria-label="Weh Yuh Seh?"><span class="l1">Weh Yuh</span><span class="l2">Seh?</span></h1><p class="tagline">The Jamaican party card game</p>${REVIEW_TOOLS?`<p class="note buildtag">Test build ${BUILD}</p>`:""}</div>
+  <div class="logo-wrap"><h1 class="logo" aria-label="Nuff Chat"><span class="l1">Nuff</span><span class="l2">Chat</span></h1><p class="tagline">The Jamaican party card game</p>${REVIEW_TOOLS?`<p class="note buildtag">Test build ${BUILD}</p>`:""}</div>
   <div class="fan deal" aria-hidden="true">
     <div class="card chat">Granny cure fi every sickness: <span class="blank"></span><span class="tag">Chat</span></div>
     <div class="card reply r1">Vicks fi fever, heartbreak an exam<span class="tag">Reply</span></div>
@@ -2570,7 +2570,7 @@ function bind0(){
    then also drop anything matching a private card from the whole game, not only the last 40 written cards. */
 function oneNotes(){
       const rc=oneRecap();
-      const lines=["Weh Yuh Seh? game notes","Mode: "+("Yaad Style")+", heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[S.heat||"mixed"])+", hand "+S.hand+", "+S.log.length+" rounds","Replies read aloud: "+(S.read?`${S.read.clean} clean, ${S.read.cheeky} cheeky, ${S.read.raw} raw, ${S.read.own} written`:"none"),"","Winners:"].concat(S.log.filter(l=>!l.ns).map(l=>{const cr=(l.crowd||[]).filter((_,j)=>!(l.cns||[])[j]);return "- "+fillWith(rvDisp(l.chat,"Chat"),(k,before)=>"[ "+(l.reply==null?"Duppy":adj(before,rvDisp((l.t&&l.t[k])||l.reply,"Reply")))+" ]")+(cr.length?"  (table laughed: "+cr.join("; ")+")":"")}),recapLines(rc),["","Big up / bun it so far:"],Object.entries(fb).filter(([k,v])=>v.up||v.bun).map(([k,v])=>"- ["+tier(k)+"] "+k+": "+v.up+" up, "+v.bun+" bun"));
+      const lines=["Nuff Chat game notes","Mode: "+("Yaad Style")+", heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[S.heat||"mixed"])+", hand "+S.hand+", "+S.log.length+" rounds","Replies read aloud: "+(S.read?`${S.read.clean} clean, ${S.read.cheeky} cheeky, ${S.read.raw} raw, ${S.read.own} written`:"none"),"","Winners:"].concat(S.log.filter(l=>!l.ns).map(l=>{const cr=(l.crowd||[]).filter((_,j)=>!(l.cns||[])[j]);return "- "+fillWith(rvDisp(l.chat,"Chat"),(k,before)=>"[ "+(l.reply==null?"Duppy":adj(before,rvDisp((l.t&&l.t[k])||l.reply,"Reply")))+" ]")+(cr.length?"  (table laughed: "+cr.join("; ")+")":"")}),recapLines(rc),["","Big up / bun it so far:"],Object.entries(fb).filter(([k,v])=>v.up||v.bun).map(([k,v])=>"- ["+tier(k)+"] "+k+": "+v.up+" up, "+v.bun+" bun"));
       const sec=nsMatch(rc);return lines.filter(l=>!sec(l)).join("\n");
 }
 function alertNote(t){let n=document.getElementById("warn");if(!n){app.querySelector(".bar").insertAdjacentHTML("beforebegin",'<p class="note" id="warn" role="alert"></p>');n=document.getElementById("warn")}n.textContent=t}
@@ -2660,8 +2660,8 @@ async function shDraw(item){
   else{const g=ctx.createLinearGradient(0,0,0,Hh);g.addColorStop(0,"#009B3A");g.addColorStop(.55,"#0b0d0b");g.addColorStop(1,"#0b0d0b");ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh)}
   const sh=ctx.createLinearGradient(0,0,0,Hh);sh.addColorStop(0,"rgba(11,13,11,.35)");sh.addColorStop(.5,"rgba(11,13,11,.55)");sh.addColorStop(1,"rgba(11,13,11,.85)");ctx.fillStyle=sh;ctx.fillRect(0,0,W,Hh);
   // logo
-  ctx.textAlign="center";ctx.textBaseline="alphabetic";let lf=150;ctx.font=lf+"px WysSign, Impact, sans-serif";while(lf>70&&ctx.measureText("Weh Yuh Seh?").width>W-220){lf-=6;ctx.font=lf+"px WysSign, Impact, sans-serif"}ctx.lineJoin="round";
-  ctx.save();ctx.translate(W/2,300);ctx.rotate(-.05);ctx.fillStyle="#009B3A";ctx.fillText("Weh Yuh Seh?",8,10);ctx.lineWidth=14;ctx.strokeStyle="#0b0d0b";ctx.strokeText("Weh Yuh Seh?",0,0);ctx.fillStyle="#FED100";ctx.fillText("Weh Yuh Seh?",0,0);ctx.restore();
+  ctx.textAlign="center";ctx.textBaseline="alphabetic";let lf=150;ctx.font=lf+"px WysSign, Impact, sans-serif";while(lf>70&&ctx.measureText("Nuff Chat").width>W-220){lf-=6;ctx.font=lf+"px WysSign, Impact, sans-serif"}ctx.lineJoin="round";
+  ctx.save();ctx.translate(W/2,300);ctx.rotate(-.05);ctx.fillStyle="#009B3A";ctx.fillText("Nuff Chat",8,10);ctx.lineWidth=14;ctx.strokeStyle="#0b0d0b";ctx.strokeText("Nuff Chat",0,0);ctx.fillStyle="#FED100";ctx.fillText("Nuff Chat",0,0);ctx.restore();
   if(item.o&&item.o.recap)shRecapBody(ctx,W,Hh,item.o.recap);else{
   // card: black, thick green edge, text sized to fit
   const cx=90,cw=W-180,pad=70,maxW=cw-pad*2,maxH=900;let size=86,L;
@@ -2681,7 +2681,7 @@ async function shDraw(item){
   ctx.save();ctx.translate(W/2,ty+45);ctx.rotate(-.04);ctx.translate(-W/2,-(ty+45));ctx.fillStyle="#0b0d0b";shRound(ctx,tx+8,ty+8,tw,90,18);ctx.fill();ctx.fillStyle="#FED100";shRound(ctx,tx,ty,tw,90,18);ctx.fill();
   ctx.fillStyle="#0b0d0b";ctx.textAlign="center";ctx.fillText(tag,W/2,ty+66);ctx.restore();}
   // footer
-  ctx.textAlign="center";ctx.fillStyle="#FED100";ctx.font="70px WysSign, Impact, sans-serif";ctx.fillText("Weh Yuh Seh?",W/2,Hh-190);
+  ctx.textAlign="center";ctx.fillStyle="#FED100";ctx.font="70px WysSign, Impact, sans-serif";ctx.fillText("Nuff Chat",W/2,Hh-190);
   ctx.fillStyle="rgba(246,239,220,.6)";ctx.font="500 30px WysText, -apple-system, system-ui, sans-serif";ctx.fillText("© 2026 Nicholas Stamp",W/2,Hh-90);
   return await new Promise(r=>{try{cv.toBlob(b=>r(b),"image/png")}catch(e){r(null)}});
 }
@@ -2697,20 +2697,20 @@ async function shareCard(item){
     const note=sheet.querySelector("[data-shnote]"),go=sheet.querySelector("[data-shgo]");
     if(!blob){sheet.querySelector(".shwait").textContent="This phone couldn't make the image. Take a screenshot instead.";return}
     const url=URL.createObjectURL(blob),img=new Image();img.alt="Share card";img.src=url;sheet.querySelector(".shwait").replaceWith(img);
-    const file=typeof File==="function"?new File([blob],"weh-yuh-seh.png",{type:"image/png"}):null;
+    const file=typeof File==="function"?new File([blob],"nuff-chat.png",{type:"image/png"}):null;
     const canFiles=!!(file&&navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]})));
     go.disabled=false;go.textContent=canFiles?"Share":"Save image";
     note.textContent=canFiles?"Send it to the group chat or your story.":"Saving the picture. On iPhone you can also press and hold the image to save it.";
     go.onclick=()=>{
-      if(canFiles){navigator.share({files:[file],title:"Weh Yuh Seh?"}).then(()=>{note.textContent="Shared. Big up!";},e=>{if(e&&e.name!=="AbortError")note.textContent="Sharing didn't work here. Press and hold the image to save it."})}
-      else{const a=document.createElement("a");a.href=url;a.download="weh-yuh-seh.png";document.body.appendChild(a);a.click();a.remove();note.textContent="Saved. Check your downloads or photos."}
+      if(canFiles){navigator.share({files:[file],title:"Nuff Chat"}).then(()=>{note.textContent="Shared. Big up!";},e=>{if(e&&e.name!=="AbortError")note.textContent="Sharing didn't work here. Press and hold the image to save it."})}
+      else{const a=document.createElement("a");a.href=url;a.download="nuff-chat.png";document.body.appendChild(a);a.click();a.remove();note.textContent="Saved. Check your downloads or photos."}
     };
   }catch(e){}
 }
 if(window.addEventListener){window.addEventListener("click",e=>{const t=e.target&&e.target.closest;if(!t)return;
   const b=e.target.closest("[data-share]");if(b){e.preventDefault();e.stopPropagation();const it=SH[+b.dataset.share];if(it)shareCard(it);return}
   if(e.target.closest("[data-shclose]")||e.target.classList&&e.target.classList.contains("shsheet")){e.preventDefault();shClose()}},true)}
-/* ===== Weh Yuh Seh? v2: scenes, sound, swipe judging, winner stamps ===== */
+/* ===== Nuff Chat v2: scenes, sound, swipe judging, winner stamps ===== */
 const STAMPS=["Big up","Jah know","No sah this serious","Dat you pick?","Yah gwan man","Soup Soup","Pressure Pressure"];
 const stampFor=(r,again)=>again?"Again?":STAMPS[(((r|0)%STAMPS.length)+STAMPS.length)%STAMPS.length];
 /* Round clock (Dec 5, Nick: "some kind of time limit"). 60 seconds to play a Reply (fixed51: blank cards are gone, so no 90-second case).
@@ -3352,7 +3352,7 @@ function pileHTML(n,ord,lands){
   if(!(n>0))return "";
   const o=Array.isArray(ord)&&ord.length===5?ord:[0,1,2,3,4];
   let out=`<div class="pile" data-ord="${o.join(",")}" aria-label="${n} ${n===1?"Reply":"Replies"} in the pile">`;
-  for(let k=0;k<n;k++){const c=lands&&lands[k];const L=c?(Array.isArray(c)?{x:c[0],y:c[1],r:c[2]||0}:c):LANDINGS[pileSlot(o,k)];out+=`<div class="pcard" style="left:${L.x}%;top:${L.y}%;--pr:${L.r}deg;z-index:${k+1}" aria-hidden="true"><span class="pback">Weh Yuh<br>Seh?</span></div>`}
+  for(let k=0;k<n;k++){const c=lands&&lands[k];const L=c?(Array.isArray(c)?{x:c[0],y:c[1],r:c[2]||0}:c):LANDINGS[pileSlot(o,k)];out+=`<div class="pcard" style="left:${L.x}%;top:${L.y}%;--pr:${L.r}deg;z-index:${k+1}" aria-hidden="true"><span class="pback">Nuff<br>Chat</span></div>`}
   return out+"</div>";
 }
 /* fixed27: the pile area is on screen from the start of the round, before
@@ -3766,7 +3766,7 @@ function hLike(pid,lk){
   return ch;
 }
 /* Dec 5 fix (dot): phone-play Copy notes, built from each line's own Don't save flag first. */
-function hNotes(){const rc=hRecap(),sec=nsMatch(rc);const r=H.read;const txt=["Weh Yuh Seh? game notes (phone play)","Heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[H.heat])+", "+H.players.length+" players, "+H.log.length+" rounds","Replies read aloud: "+`${r.clean} clean, ${r.cheeky} cheeky, ${r.raw} raw, ${r.own} written`,"","Winners:"].concat(H.log.filter(l=>!l.ns).map(l=>"- "+fillWith(rvDisp(l.chat,"Chat"),(k,before)=>"[ "+(l.reply==null?"Duppy":adj(before,rvDisp((l.t&&l.t[k])||l.reply,"Reply")))+" ]")),recapLines(rc)).filter(l=>!sec(l)).join("\n");return txt;}
+function hNotes(){const rc=hRecap(),sec=nsMatch(rc);const r=H.read;const txt=["Nuff Chat game notes (phone play)","Heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[H.heat])+", "+H.players.length+" players, "+H.log.length+" rounds","Replies read aloud: "+`${r.clean} clean, ${r.cheeky} cheeky, ${r.raw} raw, ${r.own} written`,"","Winners:"].concat(H.log.filter(l=>!l.ns).map(l=>"- "+fillWith(rvDisp(l.chat,"Chat"),(k,before)=>"[ "+(l.reply==null?"Duppy":adj(before,rvDisp((l.t&&l.t[k])||l.reply,"Reply")))+" ]")),recapLines(rc)).filter(l=>!sec(l)).join("\n");return txt;}
 function hRecap(){
   const w=(H.log||[]).slice(-40).map(l=>plain(l.chat,l.t||[l.reply||"(written)"]));
   const wr=(H.wr||[]).slice(-40).map(x=>x.k==="a"?Object.assign({},x,{l:0}):x);
@@ -4333,10 +4333,10 @@ function bindM0(){
   on("mleave",askLeave);
   on("mrvbring",()=>{rvBring();buzz(8);render()});
     on("minvite",()=>{const code=(M.code||"").toUpperCase(),url=location.origin+location.pathname+(code?"?room="+code.toLowerCase():"");
-      const text=`Come play Weh Yuh Seh? with us. Open the link and you land straight in our room.`;
+      const text=`Come play Nuff Chat with us. Open the link and you land straight in our room.`;
       const note=t=>{const n=document.getElementById("minvnote");if(n)n.textContent=t};
       const copy=()=>navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text+(code?" Room code "+code+".":"")+"\n"+url).then(()=>note("Invite copied. Paste it in your group chat."),()=>note(`Send this: ${url} · room ${code}`)):note(`Send this: ${url} · room ${code}`);
-      if(navigator.share)navigator.share({title:"Weh Yuh Seh?",text:text+(code?" Room code "+code+".":"")+"\n"+url}).catch(e=>{if(!e||e.name!=="AbortError")copy()});else copy()});
+      if(navigator.share)navigator.share({title:"Nuff Chat",text:text+(code?" Room code "+code+".":"")+"\n"+url}).catch(e=>{if(!e||e.name!=="AbortError")copy()});else copy()});
       const d=M.st;if(!d)return;
   if(M.role==="host"){
     on("hstart",()=>{buzz(10);hStart()});app.querySelectorAll("[data-htimer]").forEach(b=>b.onclick=()=>{H.timer=H.timer===false;setup.timer=H.timer;store.set('cg-setup',setup);send()});app.querySelectorAll("[data-hround]").forEach(b=>b.onclick=()=>{H.rounds=Math.min(phoneMax(),Math.max(1,Math.min(H.rounds||10,phoneMax())+(+b.dataset.hround)));setup.rounds=H.rounds;store.set('cg-setup',setup);send()});app.querySelectorAll("[data-hrinf]").forEach(b=>b.onclick=()=>{H.roundsInf=!H.roundsInf;setup.roundsInf=H.roundsInf;store.set('cg-setup',setup);send()});{const hs=document.getElementById("hslider");if(hs){hs.oninput=()=>{H.rounds=+hs.value;const hb=document.getElementById("hrcount");if(hb)hb.textContent=hs.value};hs.onchange=()=>{H.rounds=+hs.value;setup.rounds=H.rounds;store.set('cg-setup',setup);send()}}}
@@ -4906,7 +4906,7 @@ function demoDeck(){if(DEMO.x)return DEMO;DEMO.x=1;try{const one=shuffle(DECK.ch
 let demoI=0,demoT=0;
 function demoHTML(i){const [c,a,b,n]=DEMO[i%DEMO.length];return `<div class="card chat" data-demo="${i}">${compose(c,[a]).replace('class="fill"','class="fill dfill"')}<span class="tag">Chat</span></div><div class="card reply r1 dnew"><span class="atext">${esc(n||b)}</span><span class="tag">Reply</span></div><div class="card reply r1 dplay"><span class="atext">${esc(a)}</span><span class="tag">Reply</span></div><div class="card reply r2"><span class="atext">${esc(b)}</span><span class="tag">Reply</span></div>`}
 if(typeof setInterval==="function"&&typeof window!=="undefined"&&!window.__noClock)setInterval(()=>{try{if(S||M||homeStep!=="home"||document.hidden||reduceMo())return;const f=app.querySelector(".fan");if(!f||Date.now()-demoT<5600)return;demoT=Date.now();demoI++;demoDeck();f.classList.add("swapout");setTimeout(()=>{const g=app.querySelector(".fan");if(g){g.classList.remove("swapout","deal");g.innerHTML=demoHTML(demoI);g.classList.add("again")}},420)}catch(e){}},300);
-const logoHTML=()=>{let k=0;const w=t=>[...t].map(c=>c===" "?" ":`<i style="--i:${k++}">${c}</i>`).join("");return `<div class="logo-wrap"><h1 class="logo" aria-label="Weh Yuh Seh?"><span class="l1" aria-hidden="true">${w("Weh Yuh")}</span><span class="l2" aria-hidden="true">${w("Seh?")}</span></h1>${REVIEW_TOOLS?`<p class="note buildtag">Test build ${BUILD}</p>`:""}</div>`};
+const logoHTML=()=>{let k=0;const w=t=>[...t].map(c=>c===" "?" ":`<i style="--i:${k++}">${c}</i>`).join("");return `<div class="logo-wrap"><h1 class="logo" aria-label="Nuff Chat"><span class="l1" aria-hidden="true">${w("Nuff")}</span><span class="l2" aria-hidden="true">${w("Chat")}</span></h1>${REVIEW_TOOLS?`<p class="note buildtag">Test build ${BUILD}</p>`:""}</div>`};
 function vSetup(){
   if(ROOM&&!roomUsed)homeStep="many";
   if(homeStep==="home"){const h=store.get("cg-host",null),resume=h&&h.code&&h.phase!=="end";
@@ -4943,7 +4943,7 @@ function vHand(){const R=S.R,a=actor(R.order[R.cur]);const picks=ui.sel.map(i=>a
   <div class="bar"><button class="btn${ready?" gold":""}" id="play" ${ready?"":"disabled"}>Play it</button></div>`}
 const handHint=(n,k,who)=>(who&&k===0?who+" is the Selecta. ":"")+(n>1?(k===0?`Pick ${n} in order.`:k<n?"Now the second one.":"Play it, or tap a card to change it."):k?"Play it, or flick it up to the pile.":who?"Tap a Reply.":"Tap a Reply, or flick it up to the pile.");
 /* your own thrown cards stay on the table where they hit, from the slam until the table has them (and the first of two after that) */
-const mineOn=(h,u,n)=>{const L=(u&&u.thrL||[]).slice(0,n).filter(Boolean);return L.length?h.replace(/^(<div class="pile"[^>]*>)/,(m,a)=>a+L.map(c=>`<div class="pcard mine" style="left:${c.x}%;top:${c.y}%;--pr:${c.r}deg;z-index:0" aria-hidden="true"><span class="pback">Weh Yuh<br>Seh?</span></div>`).join("")):h};
+const mineOn=(h,u,n)=>{const L=(u&&u.thrL||[]).slice(0,n).filter(Boolean);return L.length?h.replace(/^(<div class="pile"[^>]*>)/,(m,a)=>a+L.map(c=>`<div class="pcard mine" style="left:${c.x}%;top:${c.y}%;--pr:${c.r}deg;z-index:0" aria-hidden="true"><span class="pback">Nuff<br>Chat</span></div>`).join("")):h};
 /* thrown cards: which ones, for this hand only. A play the table refused brings them back, with "Play that again" on screen */
 const oneThr=()=>S?"o"+S.round+":"+(S.tie?"t":"")+S.R.cur:"",manyThr=(d,u)=>"m"+d.ep+":"+d.r+":"+(d.rs|0)+":"+(u.tries|0),thrOf=(u,k)=>u&&u.thrK===k?u.thr:[];
 /* the card in the hand is the card that flies: its place in the hand closes up while it is in the air */
@@ -4977,7 +4977,7 @@ const slotWords=h=>{let q=0;const F=(x,q,c)=>{let w=c||0;return x.split(/(\s+)/)
   return h.replace(/<b class="fill">([\s\S]*?)<\/b>(?:(<span class="jq">)([.,!?;:”"’)…]+|&quot;|&#39;)+)?/g,(m,x,jq)=>{const k=q++,st=`style="--q:${k}"`;if(!jq)return `<b class="fill" ${st}>${F(x)}</b>`;
     const pu=m.slice(m.lastIndexOf('<span class="jq">')+17),i=x.search(/\S+\s*$/),a=x.slice(0,i),z=x.slice(i);
     return (a?`<b class="fill" ${st}>${F(a)}</b>`:"")+`<span class="nb"><b class="fill${a?" f2":""}" ${st}>${F(z,k,a?a.trim().split(/\s+/).length:0)}</b><span class="jq">${pu}</span></span><span class="jq">`})};
-const BACK='<span class="cback" aria-hidden="true"><span>Weh Yuh<br>Seh?</span></span>';
+const BACK='<span class="cback" aria-hidden="true"><span>Nuff<br>Chat</span></span>';
 function judgeHTML(o){
   const n=o.list.length,i=Math.max(0,Math.min(n-1,o.i)),fl=o.fl||o.list.map((_,k)=>k),up=k=>fl.includes(k),all=o.list.every((_,k)=>up(k)),left=n-o.list.filter((_,k)=>up(k)).length;
   const dots=o.list.map((_,k)=>`<i class="${k===i?"on ":""}${up(k)?"up ":""}${o.ko.includes(k)?"ko ":""}${o.pend===k?"pd":""}"></i>`).join("");
@@ -5117,7 +5117,7 @@ function flyLand(fc,from,xy,go){const cl=fc.cl,r=fc.r;tossN++;if(fc.el&&fc.el.st
   /* it turns over in the air, so it slams face down and nobody across the table reads it */
   const SW=.62,dir=spin>=0?1:-1,turn=e=>e<.2?0:e<SW?90*(e-.2)/(SW-.2)*dir:-90*(1-(e-SW)/(1-SW))*dir,P=tossPath({x:x0,y:y0},{x:dx,y:dy-lift},{x:vx,y:vy},D,12);P.forEach(p=>{if(p.y<roof)p.y=roof});let pe=-1;
   const fly=(p,e,f)=>{const o=1-(1-e)*(1-e);at(D*e,T(p.x,p.y,r0+(ra-r0)*e+spin*Math.sin(Math.PI*e),1+(hi-1)*o,f))};P.forEach(p=>{const e=p.s;if(pe<SW&&e>=SW){const q=P[P.indexOf(p)-1],m=(SW-pe)/(e-pe),w={x:q.x+(p.x-q.x)*m,y:q.y+(p.y-q.y)*m};fly(w,SW-.001,90*dir);fly(w,SW+.001,-90*dir)}pe=e;fly(p,e,turn(e))});
-  try{const b=document.createElement("span");b.className="pback flyback";b.innerHTML="<span>Weh Yuh<br>Seh?</span>";b.style.fontSize=(r.width*.163).toFixed(1)+"px";cl.appendChild(b);b.animate([{opacity:0},{opacity:0,offset:SW*D/ALL-.0005},{opacity:1,offset:SW*D/ALL+.0005},{opacity:1}],{duration:ALL,fill:"both"})}catch(e){}
+  try{const b=document.createElement("span");b.className="pback flyback";b.innerHTML="<span>Nuff<br>Chat</span>";b.style.fontSize=(r.width*.163).toFixed(1)+"px";cl.appendChild(b);b.animate([{opacity:0},{opacity:0,offset:SW*D/ALL-.0005},{opacity:1,offset:SW*D/ALL+.0005},{opacity:1}],{duration:ALL,fill:"both"})}catch(e){}
   at(D+HG,T(dx,dy-lift-7,ra,hi*1.02));for(const e of [.4,.7,1]){const q=e*e*e;at(D+HG+SL*e,T(dx,dy-(lift+7)*(1-q),ra+(rot-ra)*q,hi*1.02+(sc*.93-hi*1.02)*q))}
   at(hitAt+65,T(dx,dy,rot+.8,sc*1.03));at(hitAt+130,T(dx,dy,rot,sc));at(ALL-8,T(dx,dy,rot,sc));at(ALL,T(dx,dy,rot,sc),0);
   /* its shadow waits on the table and closes in as the card comes down */
@@ -5445,7 +5445,7 @@ async function connectTV(code){if(!TVON)return;code=String(code||"").toLowerCase
   rm.onConnection(c=>{if(!M)return;M.conn=c;const el=document.querySelector(".live");if(el)el.classList.toggle("off",!c)},()=>{});
   rm.presence({tv:1,code}).catch(()=>{});render()}
 function tvLeave(){try{sessionStorage.removeItem(SEAT+"wys-tv")}catch(e){}clearInterval(tvSl);if(hwT){clearInterval(hwT);hwT=null}try{const e=document.getElementById("hostwait");if(e)e.remove()}catch(e){}if(M&&M.rm&&M.rm.leave)M.rm.leave().catch(()=>{});M=null;H=null;myPid=realPid;render()}
-const tvLogo='<div class="tvlogo" aria-label="Weh Yuh Seh?"><span class="l1">Weh Yuh</span><span class="l2">Seh?</span></div>';
+const tvLogo='<div class="tvlogo" aria-label="Nuff Chat"><span class="l1">Nuff</span><span class="l2">Chat</span></div>';
 /* the browser needs one tap before it lets a page make sound */
 const tvMute=()=>typeof AC==="undefined"||!AC||AC.state!=="running";
 function tvTop(d){return `<div class="tvtop">${tvLogo}<span class="tvr">${d&&/^(play|judge|won)$/.test(d.ph)&&d.t?`<b class="tvn">${d.r+1}<i>/${d.t}</i></b>`:""}<span class="tvcode"><i class="live ${M.conn?"":"off"}" aria-hidden="true"></i>${esc(M.code.toUpperCase())}</span></span></div>${d&&d.t&&/^(play|judge|won)$/.test(d.ph)?railBar(d.r,d.t):""}`}
@@ -5487,7 +5487,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="93a6d0dff4b5";
+const REL="5b03442a47d7";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
