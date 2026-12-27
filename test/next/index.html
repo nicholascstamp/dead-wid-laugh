@@ -1335,6 +1335,8 @@ body[data-ph=end] .rays{position:fixed;top:36dvh}
 .wonstage .rlist{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.wonstage>.wcard,.wonstage>.sharebtn{flex:none}
 @media (max-height:520px){.wonstage .rlist{overflow:visible}}
 .pc b{white-space:normal;line-height:1.1;overflow:visible}
+/* the Chat on the table is as big as the table has room for, whatever its words */
+@supports (container-type:size){@media (max-width:899px){.handstage .table{container-type:size;min-height:150px}.handstage .table>.card:not(.pile){flex:0 0 clamp(96px,calc((100cqh - 6px)*.714),min(44vw,180px))!important;max-width:none}}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
