@@ -1948,7 +1948,7 @@ function rvExport(){const st=rvLoad(),q=s=>'"'+String(s==null?"":s).replace(/"/g
   for(const c of rvDeck()){const r=st.cards[c.id];if(!r||(!r.v.length&&!r.ev.length))continue;rows.push([c.id,c.type,0,"original","","",c.text,"",r.star?"yes":""].map(q).join(","));
     r.v.forEach((v,i)=>rows.push([c.id,c.type,i+1,v.k||"rewrite",v.by,new Date(v.at).toISOString(),v.text,v.note||"",r.star?"yes":""].map(q).join(",")));
     r.ev.forEach(e=>rows.push([c.id,c.type,"",e.k,e.by,new Date(e.at).toISOString(),"",e.note||"",r.star?"yes":""].map(q).join(",")))}
-  return rvSaveCSV(rows.join("\n"),"weh-yuh-seh-review-history.csv")}
+  return rvSaveCSV(rows.join("\n"),"dead-wid-laugh-review-history.csv")}
 /* fixed45: quicker deck editing (Nick: "make editing deck efficiently easy as possible").
    A pencil on a dealt card opens straight into the rewrite box with the
    keyboard up; Save, Cancel, Cut and Star all return to the game. In Review
@@ -2000,7 +2000,7 @@ function bindReview(){const on=(sel,f)=>{app.querySelectorAll(sel).forEach(b=>b.
   {const bb=document.getElementById("rvbring");if(bb)bb.onclick=()=>{rvBring();buzz(8);render()}}
   on("[data-rvuse]",e=>{const i=+e.target.dataset.rvuse,r=rvRec(rvCur);const txt=i<0?rvCard(rvCur).text:r.v[i].text;rvApplyEdit(txt,"restored v"+(i+1),"restore");buzz(8);render()});
   on("[data-rvexport]",()=>{rvExport()});
-  on("[data-rvchanges]",()=>{rvSaveCSV(rvChangesCSV(),"weh-yuh-seh-deck-changes.csv")});
+  on("[data-rvchanges]",()=>{rvSaveCSV(rvChangesCSV(),"dead-wid-laugh-deck-changes.csv")});
   const bindHits=()=>app.querySelectorAll("[data-rvgo]").forEach(b=>b.onclick=()=>{rvQ="";rvEdit=false;rvHist=false;rvArm=false;rvSaved="";rvShow(b.dataset.rvgo);render()});
   {const fi=document.getElementById("rvfind"),hi=document.getElementById("rvhits");if(fi&&hi){fi.oninput=()=>{rvQ=fi.value;hi.innerHTML=rvHitsHTML(rvQ);bindHits()};fi.onkeydown=e=>{if(e.key==="Enter"){const h=app.querySelector("[data-rvgo]");if(h)h.click()}}}bindHits()}
   on("[data-rvreset]",()=>{if(!rvArm){rvArm=true;render();return}rvState={by:rvLoad().by,seen:{},cards:{},order:null};rvSave();for(const k in rvDraft)delete rvDraft[k];for(const k in rvLive)delete rvLive[k];rvArm=false;rvEdit=false;rvHist=false;rvShow(rvNext());render()});
@@ -5409,7 +5409,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="66728b710497";
+const REL="719ce5a53021";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
