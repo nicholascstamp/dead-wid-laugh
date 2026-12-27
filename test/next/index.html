@@ -1488,6 +1488,7 @@ body.honly .handstage{justify-content:center;gap:10px}body.honly .handstage .hin
 .hwin{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}.hwin .who{font-size:clamp(46px,14vw,80px);animation:namein .5s .42s cubic-bezier(.4,0,.5,1) both}.hwin .rays{opacity:.35}.hwin.mine .rays{opacity:1}
 body.nearflip .stage{animation:nearin .5s var(--back) both}@keyframes nearin{0%{transform:translateY(46px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.tvsnd,.tvsw.on,.tvrow .tvst.on,body.nearflip .stage{animation:none}}
+body.tv .rlist:is(.n7,.n8,.n9){gap:calc(.42*var(--u))}body.tv .rlist:is(.n7,.n8,.n9) .mini{font-size:calc(1.38*var(--u));line-height:1.12;padding:calc(.3*var(--u)) calc(1*var(--u))}body.tv .rlist:is(.n7,.n8,.n9) .av.sm{width:calc(2.9*var(--u));height:calc(2.9*var(--u))}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -5316,7 +5317,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="d94e8b3098f7";
+const REL="10b2a859a6e3";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
