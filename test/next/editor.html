@@ -910,7 +910,7 @@ html.sliding,html.sliding body{overflow-x:hidden}
 </style>
 <style id="session">
 /* the height a game can really use: the screen without the notch and the home bar */
-:root{--vh:calc(100vh - max(0px,env(safe-area-inset-top) - 16px) - max(0px,env(safe-area-inset-bottom) - 16px))}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}:root{--vh:calc(100vh - max(0px,env(safe-area-inset-top) - 16px) - max(0px,env(safe-area-inset-bottom) - 16px))}
 @supports (height:1dvh){:root{--vh:calc(100dvh - max(0px,env(safe-area-inset-top) - 16px) - max(0px,env(safe-area-inset-bottom) - 16px))}}
 /* ===== Session build. One stage from the first tap to the podium: a lit scene, a real table, faces round it. ===== */
 :root{--hw:min(41vw,172px,calc(.3*var(--vh)*.714));--jw:min(80vw,350px,calc((var(--vh) - 268px)*.714));--ww:min(66vw,290px,max(160px,calc((var(--vh) - 340px)*.714)));--ease:cubic-bezier(.2,.9,.25,1);--back:cubic-bezier(.2,1.5,.35,1)}
@@ -1454,7 +1454,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 /* the reveal on people's own phones: the sound waves sit beside the dots and the card leaves room for the small button under it, so that button is never cut off */
 @media (max-width:899px){.jstage:has(#hend) .jud{position:relative}.jstage:has(#hend) .jud>.snd{position:absolute;right:10px;bottom:0;margin:0}.jstage:has(.mini-ctl button){--jw:min(80vw,350px,calc((var(--vh) - 336px)*.714))}}@media (max-width:899px) and (max-height:700px){.jstage:has(.mini-ctl button){--jw:min(78vw,350px,calc((var(--vh) - 308px)*.714))}}
 /* waiting: your own play is big enough to read, whatever the height of the phone */
-@media (max-width:899px){.waits .table.big>.card:not(.pile){flex:0 0 clamp(146px,calc((var(--vh) - 400px)*.714),min(54vw,224px))!important;max-width:none}}
+@media (max-width:899px){.waits .table.big>.card:not(.pile){flex:0 0 clamp(146px,calc((var(--vh) - 388px)*.714),min(54vw,224px))!important;max-width:none}}
 /* the editor's pencil: a small round button on the corner of the card, off the words and off the labels. Black for the Chat, cream for a Reply, like the cards */
 .rved,.wk .rved,.mini .rvrow .rved{display:inline-grid;place-items:center;width:28px;min-width:28px;height:28px;padding:0;line-height:1;font-size:14px;border-radius:50%;background:#14131b;color:#f6efdc;border:2px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.5);box-sizing:border-box}.rved .rvl{display:none!important}.rved.rvr{background:#f6efdc;color:#14131b}
 .card>.rved{position:absolute;left:auto!important;right:-13px;top:-13px;bottom:auto;margin:0!important;transform:none!important;z-index:7}
@@ -1465,6 +1465,8 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 /* the reader's face never stands on the beer */
 @media (max-width:899px){body:has(.whob) #props .pbeer{opacity:0}#props .pbeer{transition:opacity .4s}}
 @media (max-width:899px) and (max-height:780px){.stage .wcard .card.win{padding:18px 15px 32px}}@media (max-width:899px) and (max-height:600px){.stage .wcard .card.win{padding:13px 12px 26px}}
+/* the shortest phones, and small ones inside a browser: the little Chat over your hand gives its label up for bigger words, and your locked in play starts from a bigger size */
+@media (max-width:899px) and (max-height:620px){.handstage .table{min-height:158px!important}.handstage .table>.card:not(.pile){padding:8px 8px 9px;font-size:14px}.handstage .table>.card:not(.pile)>.tag{display:none}.handstage .table>.card:not(.pile):has(>.ico){padding-bottom:22px}.hand{padding-top:30px}.waits .table.big>.card:not(.pile){font-size:20px;padding:12px 12px 28px;flex-basis:clamp(150px,calc((var(--vh) - 372px)*.714),200px)!important}}
 /* the clock strip down the right side of the screen */
 .strip .top{padding-right:var(--sr)!important}.strip .rbar{margin-right:calc(var(--sr) - 16px)!important}.strip .rail{padding-right:calc(var(--sr) - 14px)!important}
 .strip #props .ppat{right:var(--sr)}.strip #props .pdom{right:calc(var(--sr) + 8px);top:calc(35.4dvh - var(--dw)*.6)}
@@ -5563,7 +5565,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="b90d6bfc02d9";
+const REL="2a04352c8d7c";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
