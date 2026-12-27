@@ -1353,6 +1353,7 @@ body[data-ph=end] .rays{position:fixed;top:36dvh}
 body[data-ph=review] #app{background:rgba(12,11,18,.78)}body[data-ph=review] .bar,body[data-ph=review] .top{position:static!important;margin:0!important;background:none!important;padding:8px 0 0!important}
 body[data-ph=review] #app .stage{flex:none;gap:8px;padding:6px 0}body[data-ph=review] .stage>.card{width:min(46vw,190px)!important;aspect-ratio:5/7;min-height:0!important;margin:0 auto;font-size:15px;padding:14px 13px 30px}
 body[data-ph=review] .rvcardcut{opacity:.5}
+.table>.card>.rved,.hand .card>.rved,.stage>.card>.rved,.jcard>.rved{left:auto!important;right:9px;margin:0!important;transform:none!important;bottom:9px}.wcard .rvrow{left:12px!important;transform:none!important}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -1855,7 +1856,7 @@ function rvChangesCSV(){const st=rvLoad(),q=s=>'"'+String(s==null?"":s).replace(
   return rows.join("\n")}
 function rvSaveCSV(csv,name){try{if(typeof File!=="undefined"&&navigator.canShare){const f=new File([csv],name,{type:"text/csv"});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return "share"}}}catch(e){}
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=name;document.body.appendChild(a);a.click();a.remove();return "download"}
-function vReview(){const st=rvLoad(),cn=rvCounts();
+function vReview0(){const st=rvLoad(),cn=rvCounts();
   const head=`<div class="rvbanner">REVIEW BUILD — NOT THE LIVE GAME</div>`;
   if(!st.by)return `${head}<div class="stage"><h1>Review the deck</h1><p class="note">Who is reviewing? Type your name. Every save is stamped with it, and the phone remembers it.</p><div class="rvfind rvname"><input id="rvname" type="text" enterkeyhint="go" autocomplete="name" autocapitalize="words" maxlength="30" placeholder="Your name" aria-label="Your name" value="${esc(st.lastBy||"")}"></div>${rvNameMsg?`<p class="note rvsaved" role="alert">${esc(rvNameMsg)}</p>`:""}<div class="bar"><button class="btn" data-rvstart>${Object.keys(st.cards).length?"Continue":"Start"}</button></div><div class="chips"><span class="note">Quick pick:</span> <button class="chip" data-rvby="Nick">Nick</button></div><div class="bar"><button class="btn ghost small" data-rvback>Back</button></div></div>`;
   const filt=rvFromGame?"":`<div class="chips rvfilt" role="group" aria-label="Which cards">${RV_FILTERS.map(([k,l])=>`<button class="chip${rvFilt()===k?" rvon":""}" data-rvf="${k}" aria-pressed="${rvFilt()===k}">${l} <small>${rvList(k).length}</small></button>`).join("")}</div>`;
@@ -4899,6 +4900,7 @@ let CRS=null;
 function crownGo(){const r=app.querySelector(".rail"),el=r&&r.querySelector(".issel"),c=el&&el.querySelector(".crn");if(!c||!c.getBoundingClientRect)return;const id=el.dataset.seat,was=CRS;CRS=id;if(was==null||was===id||dragRM()||!c.animate)return;
   const o=r.querySelector('[data-seat="'+was+'"]');if(!o)return;const a=o.getBoundingClientRect(),b=el.getBoundingClientRect(),dx=a.left+a.width/2-b.left-b.width/2;
   c.animate([{transform:`translate(${dx}px,0) rotate(0)`},{transform:`translate(${dx*.5}px,-26px) rotate(${dx<0?200:-200}deg) scale(1.5)`,offset:.55},{transform:"translate(0,-9px) rotate("+(dx<0?360:-360)+"deg) scale(1.2)",offset:.82},{transform:"translate(0,0) rotate("+(dx<0?360:-360)+"deg)"}],{duration:900,delay:420,easing:"cubic-bezier(.45,0,.2,1)",fill:"backwards"});SX("point",{gain:.45*tableGain(),t:1.2})}
+function vReview(...a){try{document.body.dataset.ph=document.body.dataset.scr="review";document.body.classList.remove("long");SCN.set({C:0,P:0,G:0})}catch(e){}return vReview0(...a)}
 
 /* ---- teach.js ---- */
 /* The game teaches by showing. A hand does the move on the real cards, then gets out of the way. Words stay on buttons, names and cards;
