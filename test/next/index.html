@@ -1232,6 +1232,7 @@ body[data-scr=home] #app{height:100dvh;min-height:470px}
 @media (max-height:600px){.stage .wcard .card.win{padding:14px 14px 30px}.stage .wcard .card.win.fit1{font-size:16px}.stage .wcard .card.win.fit2{font-size:13.5px}.wav .av.big{width:42px;height:42px}.clock{margin:0}}
 @media (min-width:900px){.fan .card.fit1{font-size:19px}.fan .card.fit2{font-size:16px}}
 .hint{position:relative;z-index:32;pointer-events:none}
+@media (max-width:389px){.top .homebtn{font-size:0;width:42px;padding:0}.top .homebtn::before{content:"\2039";font-size:24px;line-height:1}.top .pill{padding:9px 10px;font-size:12px}.top{gap:6px}.tright{gap:6px}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -2754,7 +2755,7 @@ function bindStrip(st,cur,onSettle,onCross){
     // the swipe sound fires HERE, the moment the centred card changes under the finger. onSettle is
     // debounced 70ms past the last scroll event, so a sound played there lands well after the snap.
     {const k=stripAt(st);if(k!==lastK){lastK=k;paintDots(k);if(user&&onCross)onCross(k)}}
-    clearTimeout(stripT);stripT=setTimeout(()=>{stripMv=0;const k=stripAt(st);lastK=k;paintDots(k);const u=!!(user&&(stripTouch||Date.now()-upAt<1500));if(!stripTouch)user=0;
+    clearTimeout(stripT);stripT=setTimeout(()=>{stripMv=0;if(st.isConnected===false){if(needR&&!stripTouch&&!ptrBusy){needR=false;render()}return}const k=stripAt(st);lastK=k;paintDots(k);const u=!!(user&&(stripTouch||Date.now()-upAt<1500));if(!stripTouch)user=0;
     if(k!==cur())onSettle(k,u);else if(needR&&!stripTouch&&!ptrBusy){needR=false;render()}},70)},{passive:true});
   st.querySelectorAll("[data-jc]").forEach(c=>c.addEventListener("click",()=>{const k=+c.dataset.jc;if(k!==stripAt(st)){user=1;upAt=Date.now();stripGo(st,k,true)}}));
 }
@@ -4024,7 +4025,7 @@ function bindM0(){
     const n=d.sb.length,st=app.querySelector("[data-strip]"),at=()=>st?stripAt(st):null;
     if(d.sel===myPid){
       M.ui.ko=M.ui.ko||[];
-      const pubRev=()=>M.rm&&M.rm.presence({rev:{ep:d.ep,r:d.r,i:M.ui.rev|0,ko:M.ui.ko.slice(0,20),pd:-1,fl:(M.ui.fl||[]).slice(0,20)}}).catch(()=>{});
+      const pubRev=()=>M.rm&&M.rm.presence({rev:{ep:d.ep,r:d.r,i:M.ui.rev|0,ko:(M.ui.ko||[]).slice(0,20),pd:-1,fl:(M.ui.fl||[]).slice(0,20)}}).catch(()=>{});
       const knock=i=>{M.ui.rev=i;const k=M.ui.ko.indexOf(i);if(k>-1){M.ui.ko.splice(k,1);pubRev();render();return}
         if(M.ui.ko.length>=n-1){render();return}M.ui.ko.push(i);buzz(10);
         M.ui.rev=lastIn(M.ui.ko,n)>-1?lastIn(M.ui.ko,n):nextIn(M.ui.ko,n,i);pubRev();render();app.querySelector('[data-jc="'+i+'"]')?.classList.add("outin")};
