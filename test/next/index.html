@@ -5339,7 +5339,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
    It listens to one feed only, made for it by the host's phone: no hands, no face-down words, and nobody's name on a Reply until the pick.
    Each phone chooses for itself: the whole table as always, or just the hand while the TV carries the table and the sound.
    If the TV drops out, every phone gets its table back by itself. ===== */
-const TVON=REVIEW_TOOLS;
+const TVON=false;
 const TVI='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2.6"/><path d="M8 21h8"/></g></svg>';
 /* the switch on each phone: a table with cards, or a hand of cards */
 const TBLI='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><rect x="6" y="2.2" width="12" height="19.6" rx="2.6"/><path d="M6 9.6h12"/><rect x="9.6" y="4.4" width="4.8" height="0.6" rx=".3" fill="currentColor" stroke="none"/><g fill="currentColor" stroke="none"><rect x="8" y="12" width="3.4" height="6" rx=".8"/><rect x="12.6" y="12" width="3.4" height="6" rx=".8"/></g></g></svg>',
@@ -5480,7 +5480,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="24dcbe4007b5";
+const REL="60e642c0424b";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
