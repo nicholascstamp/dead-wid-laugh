@@ -1416,9 +1416,10 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 /* waiting on a phone: the Chat sits low, so the island lies open on the table above it */
 @media (max-width:899px) and (min-height:690px){body[data-ph=play] .stage.waits{justify-content:flex-start}.stage.waits .table.big{margin-top:auto!important;flex:none}.stage.waits .waitl2{margin-bottom:6px}}
 .pgn{display:none}@media (max-width:479px){.top:has(.tvsw) .pgw{display:none}.top:has(.tvsw) .pgn{display:inline}}
+.pc b{text-shadow:0 1px 2px #000,0 2px 10px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.6)}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
-body.tv{--u:min(1vw,1.7778vh);--jw:calc(24*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
+body.tv{--u:min(1vw,1.7778vh);--jw:calc(22.6*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
 body.tv #app{--mw:none!important;max-width:none!important;padding:calc(2.7*var(--u)) calc(4.6*var(--u))!important;height:100vh!important;overflow:hidden!important;display:block!important}
 body.tv .tv{display:flex;flex-direction:column;height:100%;min-height:0;position:relative}
 .tvtop{display:flex;align-items:center;justify-content:space-between;flex:none;height:calc(4.6*var(--u));z-index:4}
@@ -1435,7 +1436,7 @@ body.tv .rbar{height:calc(.45*var(--u));margin:calc(.5*var(--u)) 0 0}
 .tvlob{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(6*var(--u));align-items:center}
 .tvjoin{display:flex;flex-direction:column;align-items:center;gap:calc(1.8*var(--u))}
 body.tv .qr{width:calc(29*var(--u));height:calc(29*var(--u));padding:calc(1.5*var(--u));border-radius:calc(2.6*var(--u));box-sizing:border-box}body.tv .qr svg{width:100%;height:100%}
-.tvjoin .who.code{font-size:calc(9.4*var(--u));line-height:.9;letter-spacing:.08em;margin:0}
+.tvjoin .who.code{font-size:calc(5.4*var(--u));margin:0;gap:calc(.7*var(--u));display:flex}.tvjoin .who.code i{width:calc(6.4*var(--u));height:calc(7.6*var(--u));border-radius:calc(1.2*var(--u));display:grid;place-items:center;font-size:calc(5*var(--u));line-height:1;margin:0;padding:0}
 .tvseats{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(12*var(--u)),1fr));gap:calc(3.4*var(--u)) calc(1.4*var(--u));align-content:center}
 body.tv .lseat .av{width:calc(9.6*var(--u));height:calc(9.6*var(--u));margin-bottom:calc(1.1*var(--u))}body.tv .lseat b{font-size:calc(2.3*var(--u))}
 .tvseats:has(.lseat:nth-child(7)) .av{width:calc(7.4*var(--u));height:calc(7.4*var(--u))}
@@ -1450,11 +1451,13 @@ body.tv .rail .crn{width:calc(4*var(--u));margin-left:calc(-2*var(--u));top:calc
 body.tv .stage{flex:1;min-height:0;padding:0;margin:0;gap:0;max-width:none;width:100%}
 body.tv .tvplay{display:flex;align-items:center;justify-content:center;position:relative}
 body.tv .tvplay .table.big{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:calc(5*var(--u));width:100%;height:100%;min-height:0;max-height:none;margin:0}
-body.tv .table.big>.card.hero{flex:0 0 calc(24*var(--u));width:calc(24*var(--u));max-width:none!important;font-size:calc(2.55*var(--u));line-height:1.2;padding:calc(2*var(--u)) calc(1.9*var(--u)) calc(4*var(--u));border-radius:calc(2.2*var(--u))}
+body.tv .table.big>.card.hero{flex:0 0 calc(22.6*var(--u));width:calc(22.6*var(--u));max-width:none!important;font-size:calc(2.45*var(--u));line-height:1.2;padding:calc(2*var(--u)) calc(1.9*var(--u)) calc(4*var(--u));border-radius:calc(2.2*var(--u))}
 body.tv .card .tag{font-size:calc(1.5*var(--u));left:calc(1.9*var(--u));bottom:calc(1.4*var(--u))}body.tv .card .ico{font-size:calc(1.5*var(--u))}
 body.tv .table>.pile{--pw:calc(12*var(--u));flex:0 0 calc(40*var(--u));width:calc(40*var(--u));height:calc(30*var(--u));position:relative;margin:0}
 body.tv .table>.pile .pcard{width:calc(12*var(--u));height:calc(16.8*var(--u));margin:calc(-8.4*var(--u)) 0 0 calc(-6*var(--u));border-radius:calc(1.4*var(--u))}body.tv .table .pback{font-size:calc(2*var(--u));border-radius:calc(1.4*var(--u))}
 body.tv .clock{position:absolute;left:0;right:0;top:calc(.4*var(--u));width:auto;margin:0;z-index:3;font-size:calc(2.2*var(--u))}body.tv .clock .tbar{height:calc(.8*var(--u))}body.tv .clock .tsec{font-size:calc(2.4*var(--u))}
+body.tv .rvrow,body.tv .rved{display:none!important}
+.tvtalk{position:absolute;left:calc(50% + 3.6*var(--u));top:calc(.9*var(--u));display:inline-flex}.tvtalk .snd{height:calc(4.4*var(--u));width:auto}.tvtalk .dots3{scale:1.7;transform-origin:0 50%;margin-top:calc(1.6*var(--u))}
 /* the reveal */
 body.tv .jstage{display:flex;flex-direction:column;justify-content:center;position:relative}
 .tvread{position:absolute;left:0;top:calc(1.6*var(--u));display:flex;align-items:center;gap:calc(1.2*var(--u));z-index:4}.tvread .av{width:calc(7.6*var(--u));height:calc(7.6*var(--u))}.tvread .snd{height:calc(5.4*var(--u));width:auto}.tvread .dots3{scale:1.8;margin-left:calc(2*var(--u))}
@@ -1463,10 +1466,10 @@ body.tv .jstrip .jcard{font-size:calc(2.6*var(--u));line-height:1.2;padding:calc
 body.tv .jcard .cback{font-size:calc(4.2*var(--u))}body.tv .jstrip .jcard .cback{border-radius:calc(2.4*var(--u))}
 body.tv .jdots i{width:calc(1.1*var(--u));height:calc(1.1*var(--u))}
 /* the win */
-body.tv .wonstage{display:grid!important;grid-template-columns:minmax(0,1fr) calc(24*var(--u)) minmax(0,1fr);grid-template-rows:1fr;column-gap:calc(3.4*var(--u));align-items:center;justify-items:center}
+body.tv .wonstage{display:grid!important;grid-template-columns:minmax(0,1fr) calc(22.6*var(--u)) minmax(0,1fr);grid-template-rows:1fr;column-gap:calc(3.4*var(--u));align-items:center;justify-items:center}
 body.tv .wonstage>.rays{grid-area:1/1/2/4}
 body.tv .wonstage>.burst{grid-area:1/1;align-self:center;align-items:center!important;justify-content:center}body.tv .wonstage .burst .who{font-size:calc(7.4*var(--u))}
-body.tv .wonstage>.wcard{grid-area:1/2;--ww:calc(24*var(--u));width:calc(24*var(--u))}body.tv .wonstage .card.win{width:calc(24*var(--u))!important;font-size:calc(2.55*var(--u));line-height:1.2;padding:calc(2*var(--u)) calc(1.9*var(--u)) calc(3*var(--u));border-radius:calc(2.2*var(--u))}
+body.tv .wonstage>.wcard{grid-area:1/2;--ww:calc(22.6*var(--u));width:calc(22.6*var(--u))}body.tv .wonstage .card.win{width:calc(22.6*var(--u))!important;font-size:calc(2.45*var(--u));line-height:1.2;padding:calc(2*var(--u)) calc(1.9*var(--u)) calc(3*var(--u));border-radius:calc(2.2*var(--u))}
 body.tv .wav .av.big{width:calc(7.6*var(--u));height:calc(7.6*var(--u))}body.tv .wav .crn{width:calc(5*var(--u))}
 body.tv .wonstage>.rlist{grid-area:1/3;display:flex!important;flex-direction:column;gap:calc(.9*var(--u));width:100%;margin:0!important;max-height:100%;overflow:hidden}
 body.tv .rlist .mini{font-size:calc(1.85*var(--u));line-height:1.18;gap:calc(1*var(--u));padding:calc(.8*var(--u)) calc(1.1*var(--u));border-radius:calc(1.2*var(--u))}body.tv .rlist .av.sm{width:calc(3.4*var(--u));height:calc(3.4*var(--u));flex:none}
@@ -1476,15 +1479,15 @@ body.tv .rlist.n6 .mini,body.tv .rlist.n7 .mini,body.tv .rlist.n8 .mini,body.tv 
 body.tv .fin{border:0;margin:0;padding:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
 body.tv .fin h1{font-size:calc(9*var(--u));margin:0 0 calc(4.6*var(--u))}body.tv .pod{gap:calc(1.2*var(--u))}body.tv .pc{max-width:calc(16*var(--u))}
 body.tv .pod .av.huge{width:calc(8*var(--u));height:calc(8*var(--u))}body.tv .pc.pl1 .av.huge{width:calc(10*var(--u));height:calc(10*var(--u))}body.tv .pc b{font-size:calc(2.3*var(--u))}body.tv .plinth span{font-size:calc(4*var(--u))}
-body.tv .fin .score{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(.6*var(--u)) calc(2.4*var(--u));margin:calc(1.6*var(--u)) 0 0;font-size:calc(2*var(--u));background:none;border:0}body.tv .fin .score div{gap:calc(1*var(--u));border:0;padding:0}
-.tvreel{perspective:1400px}body.tv .tvreel .tc{width:calc(24*var(--u))!important;font-size:calc(2.5*var(--u));line-height:1.22;padding:calc(2*var(--u)) calc(1.9*var(--u));border-radius:calc(2.2*var(--u));rotate:2.4deg;transition:transform .36s cubic-bezier(.5,0,.7,.3),opacity .36s;animation:none}
+body.tv .fin .score{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(.6*var(--u)) calc(2.4*var(--u));margin:calc(1.6*var(--u)) 0 0;font-size:calc(2*var(--u));background:none;border:0}body.tv .fin .score div{gap:calc(1*var(--u));border:0;padding:calc(.5*var(--u)) calc(1.6*var(--u));font-size:calc(2.1*var(--u));border-radius:calc(1.4*var(--u))}body.tv .fin .score span{font-size:inherit}
+.tvreel{perspective:1400px}body.tv .tvreel .tc{width:calc(22.6*var(--u))!important;font-size:calc(2.5*var(--u));line-height:1.22;padding:calc(2*var(--u)) calc(1.9*var(--u));border-radius:calc(2.2*var(--u));rotate:2.4deg;transition:transform .36s cubic-bezier(.5,0,.7,.3),opacity .36s;animation:none}
 .tvreel .tc.out{transform:translateX(60%) rotate(16deg);opacity:0}.tvreel .tc.inn{animation:tvinn .55s var(--back) both!important}@keyframes tvinn{0%{transform:translateX(-50%) rotate(-14deg);opacity:0}100%{transform:none;opacity:1}}
 body.tv .hostwait{font-size:calc(2*var(--u))}
 
 /* ===== a phone beside the TV: the hand and nothing else ===== */
-.tvwrap{position:relative;display:inline-flex}.tvsw{display:inline-grid;place-items:center}.tvsw.on{color:var(--gold);animation:tvseek 1.6s ease-in-out infinite}.tvsw.live{color:#5fe08d}@keyframes tvseek{50%{opacity:.45}}
+.tvwrap{position:relative;display:inline-flex}.tvsw{display:inline-grid;place-items:center}.tvsw.on{color:var(--gold);animation:tvseek 1.6s ease-in-out infinite}.tvsw.tvok{color:#5fe08d}@keyframes tvseek{50%{opacity:.45}}
 .tvpop{position:absolute;right:0;top:calc(100% + 8px);z-index:60;width:220px;background:#14131b;border:1px solid rgba(246,239,220,.2);border-radius:18px;padding:6px;box-shadow:0 18px 44px rgba(0,0,0,.6)}.tvpop[hidden]{display:none}.tvl{display:flex!important;align-items:center;gap:10px;font-weight:750}
-.tvrow .tvst{flex:1;display:grid;place-items:center;color:var(--muted);opacity:.5;font-style:normal}.tvrow .tvst.on{color:var(--gold);opacity:1;animation:tvseek 1.6s ease-in-out infinite}.tvrow .tvst.live{color:#5fe08d;opacity:1}.tvrow .tvst svg{width:30px;height:30px}
+.tvrow .tvst{flex:1;display:grid;place-items:center;color:var(--muted);opacity:.5;font-style:normal}.tvrow .tvst.on{color:var(--gold);opacity:1;animation:tvseek 1.6s ease-in-out infinite}.tvrow .tvst.tvok{color:#5fe08d;opacity:1}.tvrow .tvst svg{width:30px;height:30px}
 .tvjoinb{width:100%;margin-top:10px;display:flex!important;align-items:center;justify-content:center;gap:10px}
 body.honly .handstage>.table,body.honly .handstage>.hintgap .sr{display:none!important}
 body.honly .handstage{justify-content:center;gap:10px}body.honly .handstage .hintgap{min-height:0}
@@ -5287,7 +5290,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
 const TVON=REVIEW_TOOLS;
 const TVI='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2.6"/><path d="M8 21h8"/></g></svg>';
 /* the switch on each phone: a table with cards, or a hand of cards */
-const TBLI='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><ellipse cx="12" cy="13" rx="10" ry="6.5"/><rect x="9.4" y="9.6" width="5.2" height="6.8" rx="1.2" fill="currentColor" transform="rotate(-12 12 13)"/></g></svg>',
+const TBLI='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><rect x="6" y="2.2" width="12" height="19.6" rx="2.6"/><path d="M6 9.6h12"/><rect x="9.6" y="4.4" width="4.8" height="0.6" rx=".3" fill="currentColor" stroke="none"/><g fill="currentColor" stroke="none"><rect x="8" y="12" width="3.4" height="6" rx=".8"/><rect x="12.6" y="12" width="3.4" height="6" rx=".8"/></g></g></svg>',
   HNDI='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="currentColor" stroke="#14131b" stroke-width="1.5" stroke-linejoin="round"><rect x="3.6" y="6" width="8" height="12.5" rx="1.8" transform="rotate(-18 7.6 18)"/><rect x="8" y="4.4" width="8" height="12.5" rx="1.8"/><rect x="12.4" y="6" width="8" height="12.5" rx="1.8" transform="rotate(18 16.4 18)"/></g></svg>';
 const TVQ=(()=>{try{const s=location.search||"",m=/[?&]tv=([a-z0-9]{4})(&|$)/i.exec(s);return {via:/[?&]tv=1(&|$)/.test(s),code:m?m[1].toLowerCase():""}}catch(e){return {via:false,code:""}}})();
 const TVPID="tv",realPid=myPid,isTV=()=>!!(M&&M.role==="tv");
@@ -5321,9 +5324,9 @@ const tvLive=()=>!!(TVON&&M&&M.role!=="tv"&&M.st&&M.st.tv>0);
 function honly(){return tvLive()&&nearOf(M.code)===true}
 let tvOpen=false;
 function tvBtn(d){if(!TVON||!d||isTV())return "";const host=M.role==="host",live=d.tv>0,near=honly();if(!host)return live?`<button class="mute tvsw" data-near aria-pressed="${near}" aria-label="${near?"Hand only. Show the whole table":"Whole table. Show only my hand"}">${near?HNDI:TBLI}</button>`:"";
-  return `<span class="tvwrap"><button class="mute tvsw${d.tv!=null?live?" live":" on":""}" data-tvmenu aria-haspopup="true" aria-expanded="${tvOpen}" aria-label="TV">${TVI}</button><div class="tvpop" role="group" aria-label="TV" ${tvOpen?"":"hidden"}>${tvSw("data-tvtog",d.tv!=null,TVI,"TV")}${live?tvSw("data-near",near,HNDI,"Hand only"):""}</div></span>`}
+  return `<span class="tvwrap"><button class="mute tvsw${d.tv!=null?live?" tvok":" on":""}" data-tvmenu aria-haspopup="true" aria-expanded="${tvOpen}" aria-label="TV">${TVI}</button><div class="tvpop" role="group" aria-label="TV" ${tvOpen?"":"hidden"}>${tvSw("data-tvtog",d.tv!=null,TVI,"TV")}${live?tvSw("data-near",near,HNDI,"Hand only"):""}</div></span>`}
 const tvSw=(a,on,ic,t)=>`<button class="sw" role="switch" ${a} aria-checked="${!!on}"><span class="tvl">${ic}${t}</span><i class="knob" aria-hidden="true"></i></button>`;
-const tvRow=d=>TVON&&M.role==="host"?`<div class="setrow tvrow"><span>TV</span><i class="tvst${d.tv!=null?d.tv>0?" live":" on":""}" aria-hidden="true">${TVI}</i><button class="chip tg" data-tvtog aria-pressed="${d.tv!=null}">${d.tv!=null?"On":"Off"}</button></div>`:"";
+const tvRow=d=>TVON&&M.role==="host"?`<div class="setrow tvrow"><span>TV</span><i class="tvst${d.tv!=null?d.tv>0?" tvok":" on":""}" aria-hidden="true">${TVI}</i><button class="chip tg" data-tvtog aria-pressed="${d.tv!=null}">${d.tv!=null?"On":"Off"}</button></div>`:"";
 if(TVON&&typeof document!=="undefined"&&document.addEventListener)document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest||!M)return;
   if(t.closest("[data-tvmenu]")){e.preventDefault();tvOpen=!tvOpen;render();return}
   if(t.closest("[data-tvtog]")){e.preventDefault();buzz(8);tvSet(!(H&&H.tv));return}
@@ -5370,7 +5373,7 @@ function vTV(){const d=M.st,wrap=(b,c)=>`<div class="tv ${c||""}">${tvTop(d)}${b
     <div class="tvseats">${d.pl.map((p,i)=>`<div class="lseat${i>=nw?" new":""}">${av(f[p[0]],"big")}<b>${esc(p[1])}</b></div>`).join("")}${Array.from({length:Math.max(0,MIN_PLAYERS-d.pl.length)},()=>'<div class="lseat empty"><span class="av big"></span></div>').join("")}</div></div>`,"lob")}
   if(d.ph==="play")return wrap(`<div class="stage tvplay">${M.tb?clockHTML(M.tb,TURN_MS):""}<div class="table big"><div class="card chat hero" data-mq>${words(chatHTML(chat))}<span class="tag">Chat</span>${d.n>1?'<span class="ico">Pick 2</span>':""}</div>${pileZone(d.in.length,d.po,d.lx)}</div></div>${mScores(d)}`,"play");
   if(d.ph==="judge"){const n=d.sb.length,sr=selRev(d),key=mKeyR(d),list=d.sb.map(subTexts),i=Math.max(0,Math.min(n-1,sr.i));flTrack(key,sr.fl,d.n,!FL_SEEN[key]&&sr.fl.length>1);const all=sr.fl.length>=n;
-    return wrap(`<div class="stage jstage"><div class="tvread">${av(mFace(d,d.sel),"big")}${all?DOTS:WAVES}</div>${judgeHTML({chat,list,i,ko:[],pend:-1,fl:sr.fl,key,mk:key,hint:""})}</div><div class="jbar0" data-jzone="j" hidden></div>${mScores(d)}`,"judge")}
+    return wrap(`<div class="stage jstage">${judgeHTML({chat,list,i,ko:[],pend:-1,fl:sr.fl,key,mk:key,hint:""})}</div><div class="jbar0" data-jzone="j" hidden></div>${mScores(d)}`,"judge")}
   if(d.ph==="won"){const s=d.sb[d.w],au=d.au||[],o=d.sb.map((x,k)=>k).filter(k=>k!==d.w);
     return wrap(wonHTML({name:nameOf(d,d.wp),face:mFace(d,d.wp),chat,texts:subTexts(s),share:"",rest:o.length?`<div class="list rlist n${Math.min(9,o.length)}">${o.map(k=>`<div class="mini">${au[k]?av(mFace(d,au[k]),"sm"):""}<span>${esc(subTexts(d.sb[k]).map(t=>rvDisp(t,"Reply")).join(" / "))}</span></div>`).join("")}</div>`:""})+mScores(d),"won")}
   const wn=mWinners(d),f=faceMap(d.pl.map(p=>p[0])),sorted=d.pl.map(p=>[p[1],p[2],p[0]]).sort((a,b)=>b[1]-a[1]),W=d.rc&&d.rc.w||[];
@@ -5378,6 +5381,8 @@ function vTV(){const d=M.st,wrap=(b,c)=>`<div class="tv ${c||""}">${tvTop(d)}${b
 /* the last screen deals tonight's winners one at a time */
 let tvRi=0,tvSl=0,tvEk="";
 function tvAfter(){const d=M&&M.st;try{const s=document.getElementById("tvsnd");if(s)s.hidden=!(tvMute()&&!muted());
+  /* whose turn it is to talk shows on their own face along the bottom */
+  if(isTV()&&d&&d.ph==="judge"){const f=app.querySelector(".rail .issel");if(f&&!f.querySelector(".tvtalk")){const w=document.createElement("span");w.className="tvtalk";w.innerHTML=selRev(d).fl.length>=d.sb.length?DOTS:WAVES;f.appendChild(w)}}
   if(!d||d.ph!=="end"){clearInterval(tvSl);tvSl=0;tvEk="";return}const k=d.ep+":"+(d.gm|0);if(tvEk===k)return;tvEk=k;tvRi=0;clearInterval(tvSl);const W=d.rc&&d.rc.w||[];if(W.length<2)return;
   tvSl=setInterval(()=>{const c=app.querySelector("[data-reel]");if(!c||!isTV()){clearInterval(tvSl);tvSl=0;return}c.classList.add("out");setTimeout(()=>{if(!c.isConnected)return;tvRi++;c.textContent=W[tvRi%W.length];c.classList.remove("out");c.classList.add("inn");setTimeout(()=>c.classList.remove("inn"),600);fitCards()},360)},5200)}catch(e){}}
 function tvGo(code){try{ac();const de=document.documentElement,q=de.requestFullscreen||de.webkitRequestFullscreen;if(q&&!apIn()){const p=q.call(de,{navigationUI:"hide"});if(p&&p.catch)p.catch(()=>{})}}catch(e){}connectTV(code)}
@@ -5394,7 +5399,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="f3708a5b56b8";
+const REL="efa645c140b1";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
