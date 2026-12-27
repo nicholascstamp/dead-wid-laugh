@@ -1342,6 +1342,10 @@ body.long .top{position:sticky;top:calc(-1*max(16px,env(safe-area-inset-top)));z
 body.long:not([data-ph=end]) .bar{position:sticky;bottom:calc(-1*max(16px,env(safe-area-inset-bottom)));z-index:30;margin-inline:-16px;margin-bottom:calc(-1*max(16px,env(safe-area-inset-bottom)));padding:22px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(rgba(12,11,18,0),rgba(12,11,18,.96) 34%)}
 body[data-ph=end] .rays{position:fixed;top:36dvh}
 @media (max-width:899px){.table>.card:not(.hero):not(.pile){flex:0 0 clamp(126px,calc((100dvh - 550px)*.714),min(44vw,180px));max-width:none}}
+/* the winner's name takes one line and never climbs over the players */
+.wonstage{justify-content:flex-start;gap:8px}.wonstage .burst{width:100%;flex:none}.wonstage .burst .who{white-space:nowrap;width:max-content}
+.wonstage .rlist{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.wonstage>.wcard,.wonstage>.sharebtn{flex:none}
+@media (max-height:520px){.wonstage .rlist{overflow:visible}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4835,6 +4839,7 @@ function fitCards(){try{if(!app.querySelectorAll)return;app.querySelectorAll(FIT
     f=0;if(!ok(base)){let lo=8,hi=base;for(let k=0;k<6;k++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}f=Math.floor(lo*4)/4}
     st.removeProperty("aspect-ratio");st.alignSelf="";st.fontSize="";if(FITC.size>600)FITC.clear();FITC.set(key,f)}
   if(f)c.style.fontSize=f+"px"});
+  app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
   app.querySelectorAll(".rail .msc b").forEach(b=>{b.style.fontSize="";const w=b.clientWidth,n=b.scrollWidth;if(w&&n>w+1)b.style.fontSize=Math.max(9.5,parseFloat(getComputedStyle(b).fontSize)*w/(n+1)).toFixed(1)+"px"})}catch(e){}}
 try{document.fonts.ready.then(()=>{FITC.clear();fitCards()})}catch(e){}
 /* The card in your fingers IS the card from your hand: same words, same size, same place, only it straightens up as it lifts. */
