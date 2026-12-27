@@ -1491,7 +1491,7 @@ body.tv .wonstage>.rays{grid-area:1/1/2/4}
 body.tv .wonstage>.burst{grid-area:1/1;align-self:center;align-items:center!important;justify-content:center}body.tv .wonstage>.burst{width:100%;min-width:0}body.tv .wonstage .burst .who{font-size:calc(7.4*var(--u));width:100%;max-width:100%;line-height:1.02;text-align:center;text-wrap:balance;overflow-wrap:normal;margin:0}
 body.tv .wonstage>.wcard{grid-area:1/2;--ww:calc(22.6*var(--u));width:calc(22.6*var(--u))}body.tv .wonstage .card.win{width:calc(22.6*var(--u))!important;font-size:calc(2.45*var(--u));line-height:1.2;padding:calc(2*var(--u)) calc(1.9*var(--u)) calc(3*var(--u));border-radius:calc(2.2*var(--u))}
 body.tv .wav .av.big{width:calc(7.6*var(--u));height:calc(7.6*var(--u))}body.tv .wav .crn{width:calc(5*var(--u))}
-body.tv .wonstage>.rlist{grid-area:1/3;display:flex!important;flex-direction:column;gap:calc(.9*var(--u));width:100%;margin:0!important;max-height:100%;overflow:hidden}
+body.tv .wonstage>.rlist{grid-area:1/3;align-self:center;display:flex!important;flex-direction:column;gap:calc(.9*var(--u));width:100%;margin:0!important;max-height:100%;overflow:hidden}
 body.tv .rlist .mini{font-size:calc(1.85*var(--u));line-height:1.18;gap:calc(1*var(--u));padding:calc(.8*var(--u)) calc(1.1*var(--u));border-radius:calc(1.2*var(--u))}body.tv .rlist .av.sm{width:calc(3.4*var(--u));height:calc(3.4*var(--u));flex:none}
 body.tv .rlist.n6 .mini,body.tv .rlist.n7 .mini,body.tv .rlist.n8 .mini,body.tv .rlist.n9 .mini{font-size:calc(1.5*var(--u));padding-block:calc(.4*var(--u))}body.tv .rlist:is(.n6,.n7,.n8,.n9){gap:calc(.5*var(--u))}
 /* the end */
@@ -1520,7 +1520,7 @@ body.nearflip .stage{animation:nearin .5s var(--back) both}@keyframes nearin{0%{
 @media (prefers-reduced-motion:reduce){.tvsnd,.tvsw.on,.tvrow .tvst.on,body.nearflip .stage{animation:none}}
 body.tv .rlist:is(.n7,.n8,.n9){gap:calc(.42*var(--u))}body.tv .rlist:is(.n7,.n8,.n9) .mini{font-size:calc(1.38*var(--u));line-height:1.12;padding:calc(.3*var(--u)) calc(1*var(--u))}body.tv .rlist:is(.n7,.n8,.n9) .av.sm{width:calc(2.9*var(--u));height:calc(2.9*var(--u))}
 /* a TV window that is taller than it is wide: the name on top, the card under it, the rest below */
-@media (max-aspect-ratio:1/1){body.tv .wonstage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);row-gap:calc(3.6*var(--u));align-content:center;align-items:start;padding-top:calc(4*var(--u))}body.tv .wonstage>.rays{grid-area:1/1/4/2}body.tv .wonstage>.burst{grid-area:1/1}body.tv .wonstage>.wcard{grid-area:2/1;--ww:calc(48*var(--u));width:calc(48*var(--u))}body.tv .wonstage .card.win{width:calc(48*var(--u))!important;font-size:calc(5*var(--u));padding:calc(4*var(--u)) calc(3.8*var(--u)) calc(6*var(--u))}body.tv .wonstage>.rlist{grid-area:3/1}body.tv .wonstage .burst .who{font-size:calc(13*var(--u))}body.tv .wonstage .rlist .mini{font-size:calc(3.4*var(--u))!important}}
+@media (max-aspect-ratio:1/1){body.tv .wonstage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);row-gap:calc(3.6*var(--u));align-content:center;align-items:start;padding-top:calc(4*var(--u))}body.tv .wonstage>.rays{grid-area:1/1/4/2}body.tv .wonstage>.burst{grid-area:1/1}body.tv .wonstage>.wcard{grid-area:2/1;--ww:calc(48*var(--u));width:calc(48*var(--u))}body.tv .wonstage .card.win{width:calc(48*var(--u))!important;font-size:calc(5*var(--u));padding:calc(4*var(--u)) calc(3.8*var(--u)) calc(6*var(--u))}body.tv .wonstage>.rlist{grid-area:3/1;align-self:start}body.tv .wonstage .burst .who{font-size:calc(13*var(--u))}body.tv .wonstage .rlist .mini{font-size:calc(3.4*var(--u))!important}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -5073,7 +5073,7 @@ function wordBroke(c){try{const w=document.createTreeWalker(c,4),r=document.crea
 const FITC=new Map(),FITQ=".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard,.stage>.card.hero,.fan .card,.tcards .tc,.tvreel .tc";
 /* Winner screen: the other Replies always show as whole rows. The card gives up some of its size first, on a short phone Share moves beside the card,
    and if a big table still has more than fits, the rows stop at a clean edge with a small arrow under them. */
-const fitWho=()=>app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;/* the TV has a side of the screen for the name: a long one takes two lines before it gets smaller */if(isTV()){b.style.whiteSpace="normal";for(let i=0;i<14&&w>0;i++){const z=parseFloat(getComputedStyle(b).fontSize),n=b.scrollWidth;if(n<=w+1&&b.offsetHeight<z*2.5)break;b.style.fontSize=(n>w+1?Math.min(z*.96,z*w/n):z*.9).toFixed(1)+"px"}return}b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w&&w>0?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
+const fitWho=()=>app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;/* the TV has a side of the screen for the name: a long one takes two lines before it gets smaller */if(isTV()){b.style.whiteSpace="normal";for(let i=0;i<14&&w>0;i++){const z=parseFloat(getComputedStyle(b).fontSize),n=b.scrollWidth,m=b.clientWidth;if(n<=m+1&&b.offsetHeight<z*2.5)break;b.style.fontSize=(n>m+1?Math.min(z*.96,z*m/n):z*.9).toFixed(1)+"px"}return}b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w&&w>0?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
 function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector(".rlist"),c=st&&st.querySelector(".wcard");if(isTV()){fitWho();return}if(!st||!c)return;
   st.style.removeProperty("--ww");st.classList.remove("more","tight","short","tiny");fitWho();if(!l)return;l.style.maxHeight="";const top=l.scrollTop,rows=[...l.children],wide=window.innerWidth>=900,px=v=>parseFloat(v)||0,ARW=18;rows.forEach(r=>r.style.minHeight="");
   st.classList.toggle("tight",rows.length>(wide?4:2));const g=px(getComputedStyle(st).rowGap),lg=px(getComputedStyle(l).rowGap),pad=l.offsetHeight-l.clientHeight;let h,room;
@@ -5411,7 +5411,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="275b8fc581ea";
+const REL="bc4139996f5e";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
