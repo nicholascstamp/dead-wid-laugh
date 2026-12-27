@@ -4990,9 +4990,11 @@ function winShow(seat,name){try{ /* sting on the pick, stamp on the drum, then t
   setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const a=app.querySelector("[data-wincard]"),b=app.querySelector('.rail [data-seat="'+seat+'"]'),x=a&&midOf(a),y=b&&midOf(b);const land=()=>{if(document.body.dataset.ph!=="won")return;const p=app.querySelector('.rail [data-seat="'+seat+'"] .pts');if(p)p.textContent=v;const q=app.querySelector('.rail [data-seat="'+seat+'"]');if(q)q.classList.add("scored");SX("point",{gain:.9*g});buzz(12);if(y)FX.sparks(y[0],y[1],18,"#FED100",.6)};if(x&&y)FX.comet([x[0],x[1]-x[3]*.2],[y[0],y[1]],640,land);else land()},1450)}catch(e){}}
 
 /* ---- the last screen ---- */
-function podium(list,face){const hi=list.length?list[0][1]:0;const top3=list.slice(0,3);const ord=top3.length===3?[1,0,2]:top3.length===2?[1,0]:[0];
+/* nobody stands on the podium with no points while someone else has some */
+const podN=l=>Math.min(3,l.length&&l[0][1]>0?l.filter(p=>p[1]>0).length:3);
+function podium(list,face){const hi=list.length?list[0][1]:0;const top3=list.slice(0,podN(list));const ord=top3.length===3?[1,0,2]:top3.length===2?[1,0]:[0];
   return `<div class="pod p${top3.length}">${ord.map(k=>{const p=top3[k],pl=1+list.filter(x=>x[1]>p[1]).length;return `<div class="pc pl${Math.min(3,pl)}" style="--d:${[2.05,1.2,.4][Math.min(3,pl)-1]}s">${pl===1&&hi>0?`<span class="pcrown">${CROWN}</span>`:""}${av(face(p),"huge")}<b>${esc(p[0])}</b><div class="plinth"><span>${p[1]}</span></div></div>`}).join("")}</div>`}
-const restOf=l=>l.length>3?`<div class="score">${l.slice(3).map(p=>`<div><span>${esc(p[0])}</span><span>${p[1]}</span></div>`).join("")}</div>`:"";
+const restOf=l=>l.length>podN(l)?`<div class="score">${l.slice(podN(l)).map(p=>`<div><span>${esc(p[0])}</span><span>${p[1]}</span></div>`).join("")}</div>`:"";
 const lineCards=rc=>rc.w.length?`<h2>Tonight’s cards</h2><div class="tcards">${rc.w.map((x,i)=>`<div class="card win tc" style="--i:${i}">${esc(x)}<span class="tag">Round ${i+1}</span></div>`).join("")}</div>`:"";
 function vEnd(){const list=S.players,hi=Math.max(...list.map(p=>p.score)),tops=list.filter(p=>p.score===hi);
   const head=!S.shared&&tops.length===1?`<h1>${esc(tops[0].name)}</h1>`:SR(S.shared?"Shared win":"It’s a tie"),canTie=tops.length>1&&!S.shared&&!S.tieDone&&!isDuo(S.players.length);
@@ -5131,6 +5133,8 @@ function fitCards(){try{if(!app.querySelectorAll)return;app.querySelectorAll(FIT
   app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
   app.querySelectorAll(".rail .msc b").forEach(b=>{b.style.fontSize="";const w=b.clientWidth,n=b.scrollWidth;if(w&&n>w+1)b.style.fontSize=Math.max(9.5,parseFloat(getComputedStyle(b).fontSize)*w/(n+1)).toFixed(1)+"px"})}catch(e){}}
 try{document.fonts.ready.then(()=>{FITC.clear();fitCards()})}catch(e){}
+/* the cards change size when the phone turns or the browser's own bars slide in or out: the words follow in the same frame */
+let fitRaf=0;if(typeof window!=="undefined"&&window.addEventListener){const f=()=>{if(!fitRaf)fitRaf=requestAnimationFrame(()=>{fitRaf=0;fitCards()})};window.addEventListener("resize",f);if(window.visualViewport)window.visualViewport.addEventListener("resize",f)}
 /* The card in your fingers IS the card from your hand: same words, same size, same place, only it straightens up as it lifts. */
 function flightClone(el){
   if(!el||!el.getBoundingClientRect||!el.cloneNode||!document.body)return null;
@@ -5402,7 +5406,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="ea029911194c";
+const REL="b608df91ad09";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
