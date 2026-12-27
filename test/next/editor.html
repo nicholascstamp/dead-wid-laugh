@@ -5154,14 +5154,15 @@ function wordBroke(c){try{const w=document.createTreeWalker(c,4),r=document.crea
 const FITC=new Map(),FITQ=".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard,.stage>.card.hero,.fan .card,.tcards .tc,.tvreel .tc";
 /* Winner screen: the other Replies always show as whole rows. The card gives up some of its size first, on a short phone Share moves beside the card,
    and if a big table still has more than fits, the rows stop at a clean edge with a small arrow under them. */
+const fitWho=()=>app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w&&w>0?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
 function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector(".rlist"),c=st&&st.querySelector(".wcard");if(!st||!c||isTV())return;
-  st.style.removeProperty("--ww");st.classList.remove("more","tight","short","tiny");if(!l)return;l.style.maxHeight="";const top=l.scrollTop,rows=[...l.children],wide=window.innerWidth>=900,px=v=>parseFloat(v)||0,ARW=18;rows.forEach(r=>r.style.minHeight="");
+  st.style.removeProperty("--ww");st.classList.remove("more","tight","short","tiny");fitWho();if(!l)return;l.style.maxHeight="";const top=l.scrollTop,rows=[...l.children],wide=window.innerWidth>=900,px=v=>parseFloat(v)||0,ARW=18;rows.forEach(r=>r.style.minHeight="");
   st.classList.toggle("tight",rows.length>(wide?4:2));const g=px(getComputedStyle(st).rowGap),lg=px(getComputedStyle(l).rowGap),pad=l.offsetHeight-l.clientHeight;let h,room;
   const read=()=>h=rows.map(r=>r.offsetHeight),sum=k=>h.slice(0,k).reduce((a,b)=>a+b,0)+lg*Math.max(0,k-1);read();
   if(wide)room=st.clientHeight-l.offsetTop-4;
   else{const max=c.offsetWidth,cs=getComputedStyle(st),free=()=>st.clientHeight-px(cs.paddingBottom)-px(getComputedStyle(l).marginBottom)-l.offsetTop+c.offsetHeight-3;
     const want=()=>sum(Math.min(3,rows.length))+(rows.length>3?ARW:0);let F=free();
-    if(F-want()<158*1.4){st.classList.add("short","tight");read();F=free();/* the smallest phones: the winner is on the card and in the row above already, so the big name gives way */if((F-sum(1)-(rows.length>1?ARW:0))/1.4<128){st.classList.add("tiny");F=free()}}
+    if(F-want()<158*1.4){st.classList.add("short","tight");fitWho();read();F=free();/* the smallest phones: the winner is on the card and in the row above already, so the big name gives way */if((F-sum(1)-(rows.length>1?ARW:0))/1.4<128){st.classList.add("tiny");F=free()}}
     const least=sum(1)+(rows.length>1?ARW:0),w=Math.min(max,Math.max(Math.min(150,(F-least)/1.4),(F-want())/1.4));st.style.setProperty("--ww",w.toFixed(1)+"px");room=F-w*1.4}
   let k=rows.length;if(sum(k)>room+1){const rh=Math.max(...h);rows.forEach(r=>r.style.minHeight=rh+"px");k=Math.max(1,Math.min(rows.length-1,Math.floor((room-ARW+lg)/(rh+lg))));l.style.maxHeight=(rh*k+lg*(k-1)+pad)+"px"}
   else l.style.maxHeight=(sum(k)+pad+1)+"px";
@@ -5174,7 +5175,6 @@ function fitCards(){try{if(!app.querySelectorAll)return;try{fitWon()}catch(e){}a
     for(let k=0;k<7&&(f||base)>8.5&&wordBroke(c);k++){f=Math.max(8,Math.floor((f||base)*.95*4)/4);ok(f)}
     st.removeProperty("aspect-ratio");st.alignSelf="";st.fontSize="";if(FITC.size>600)FITC.clear();FITC.set(key,f)}
   if(f)c.style.fontSize=f+"px";c.toggleAttribute("data-tight",f===8)});
-  app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
   app.querySelectorAll(".rail .msc b").forEach(b=>{b.style.fontSize="";const w=b.clientWidth,n=b.scrollWidth;if(w&&n>w+1)b.style.fontSize=Math.max(9.5,parseFloat(getComputedStyle(b).fontSize)*w/(n+1)).toFixed(1)+"px"})}catch(e){}}
 try{document.fonts.ready.then(()=>{FITC.clear();fitCards()})}catch(e){}
 /* the cards change size when the phone turns or the browser's own bars slide in or out: the words follow in the same frame */
@@ -5492,7 +5492,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="72ba0d1574a4";
+const REL="25a9b264a367";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
