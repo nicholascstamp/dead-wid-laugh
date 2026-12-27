@@ -4261,22 +4261,12 @@ void main(){
   }else{
     float d=(yt-uv.y)/max(yt,.05);
     float s=mix(1.42,.94,pow(d,.8));float px=(uv.x-.5)*a*s;float py=log(1.+d*2.4)*1.15;
-    float N=7.;float pl=floor(px*N+.5),pf=fract(px*N+.5);float hh=h1(vec2(pl,3.7));
-    vec2 g=vec2(px*34.+hh*40.,py*2.6+hh*11.);float warp=fb(g*vec2(.35,1.)+hh*9.);
-    float gr=fb(vec2(px*70.+warp*3.5,py*3.4+hh*20.));float fine=ns(vec2(px*260.,py*13.+hh*7.));
-    vec3 wood=mix(rgb(44.,20.,15.),rgb(116.,62.,36.),gr*.62+hh*.12+.10);wood*=.90+.16*fine;float win=clamp(G*1.6,0.,1.);
-    wood*=1.-.75*smoothstep(.022,.0,min(pf,1.-pf));wood+=rgb(255.,190.,130.)*.05*smoothstep(.05,.028,pf)*step(.02,pf);
-    float worn=smoothstep(.34,.62,fb(vec2(px*9.,py*9.)+4.)+gr*.25);
-    vec2 e=vec2(px,(py-.60)*.80);float r=length(e);float an=atan(e.y,e.x);
-    float ring=smoothstep(.006,.0,abs(r-.40)-.007)+smoothstep(.005,.0,abs(r-.365)-.0022);
-    float rays=smoothstep(.0,.06,r-.125)*smoothstep(.0,.05,.335-r)*smoothstep(.12,.0,abs(fract(an/6.2832*16.)-.5)-.17);
-    wood=mix(wood,rgb(218.,164.,26.),ring*mix(.20,.5,win)*mix(.6,1.,worn));wood=mix(wood,rgb(10.,104.,58.),rays*.45*worn*win);
+    vec3 wood=rgb(92.,47.,29.);float win=clamp(G*1.6,0.,1.);
     vec3 key=W.x*rgb(255.,236.,196.)+W.y*rgb(255.,176.,118.)+W.z*mix(rgb(214.,140.,255.),rgb(255.,190.,96.),.45);
     vec2 lp=(uv-vec2(.5,.54))*vec2(ax,1.);float pool=exp(-dot(lp,lp)*3.6);
     c=wood*key*(.26+1.0*pool*(1.+.35*E+.18*B))*mix(.80,1.,win);
-    vec3 back=world(vec2((uv.x-.5)*a*.8,.05));c+=back*.24*exp(-d*7.)*(.5+.8*gr);
+    vec3 back=world(vec2((uv.x-.5)*a*.8,.05));c+=back*.24*exp(-d*7.)*.9;
     c+=W.z*(rgb(254.,190.,30.)*exp(-pow((uv.x-.2-.1*sin(T*.31))*3.4,2.))+rgb(20.,210.,100.)*exp(-pow((uv.x-.8+.1*sin(T*.23))*3.4,2.)))*.085*(1.-d)*(1.+B);
-    float lip=smoothstep(.013,.0,yt-uv.y);c=mix(c,key*.62,lip*.55);
     c*=1.-.30*smoothstep(.55,1.,d);
   }
   vec2 sp=(uv-S)*vec2(a,1.);float sd=length(sp*vec2(1.,.72));
@@ -4284,27 +4274,74 @@ void main(){
   c=mix(c,c*rgb(255.,226.,120.)*1.12+rgb(60.,44.,0.)*.35,G*.6);
   vec2 v=uv-.5;c*=1.-dot(v,v)*mix(.62,.95,C);
   c=c/(1.+max(max(c.r,c.g),c.b)*.10);
-  c+=(h1(gl_FragCoord.xy+fract(T)*61.)-.5)*.026;
   gl_FragColor=vec4(c,1.);}`;
+/* The wood itself is painted once, at full screen sharpness and smoothed four times over, then lit every frame by the soft pass above. */
+const NOISE=FRAG.slice(FRAG.indexOf("float h1"),FRAG.indexOf("vec3 ramp"));
+const FRAG_WOOD=`precision highp float;uniform vec2 R;uniform float A;
+${NOISE}
+vec4 plank(vec2 uv){float d=1.-uv.y,a=A;
+    float s=mix(1.42,.94,pow(max(d,0.),.8));float px=(uv.x-.5)*a*s;float py=log(1.+d*2.4)*1.15;
+    float N=7.;float pl=floor(px*N+.5),pf=fract(px*N+.5);float hh=h1(vec2(pl,3.7));
+    vec2 g=vec2(px*34.+hh*40.,py*2.6+hh*11.);float warp=fb(g*vec2(.35,1.)+hh*9.);
+    float gr=fb(vec2(px*70.+warp*3.5,py*3.4+hh*20.));float fine=ns(vec2(px*260.,py*13.+hh*7.));float hair=ns(vec2(px*620.+warp*6.,py*22.+hh*31.));
+    vec3 wood=mix(rgb(44.,20.,15.),rgb(116.,62.,36.),gr*.62+hh*.12+.10);wood*=.88+.14*fine+.08*hair;
+    float pore=smoothstep(.80,.93,ns(vec2(px*430.+hh*17.,py*9.+hh*5.)));wood*=1.-.22*pore;
+    float e=min(pf,1.-pf);wood*=1.-.80*smoothstep(.016,.004,e);wood+=rgb(255.,190.,130.)*.06*smoothstep(.040,.022,pf)*step(.016,pf);
+    float worn=smoothstep(.34,.62,fb(vec2(px*9.,py*9.)+4.)+gr*.25);
+    return vec4(wood,worn);}
+void main(){vec2 i=1./R,c=gl_FragCoord.xy;gl_FragColor=(plank((c+vec2(-.125,-.375))*i)+plank((c+vec2(.375,-.125))*i)+plank((c+vec2(.125,.375))*i)+plank((c+vec2(-.375,.125))*i))*.25;}`;
+const FRAG_TOP=`precision highp float;uniform vec2 R,L;uniform float C,G,T;uniform vec3 W;uniform sampler2D lo,wd;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+vec3 rgb(float r,float g,float b){return vec3(r,g,b)/255.;}
+void main(){vec2 uv=gl_FragCoord.xy/R;float a=R.x/R.y,yt=mix(-.35,.795,C),m=1.5/L.y,o=1./R.y;vec3 c;
+  if(C<.01)c=texture2D(lo,uv).rgb;
+  else{
+    vec3 sky=texture2D(lo,vec2(uv.x,max(uv.y,yt+m))).rgb;c=sky;
+    if(uv.y<yt+o){
+      float d=clamp((yt-uv.y)/max(yt,.05),0.,1.);vec4 w=texture2D(wd,vec2(uv.x,1.-d));vec3 wood=w.rgb;float win=clamp(G*1.6,0.,1.);
+      float s=mix(1.42,.94,pow(d,.8)),px=(uv.x-.5)*a*s,py=log(1.+d*2.4)*1.15;vec2 e=vec2(px,(py-.60)*.80);float r=length(e),an=atan(e.y,e.x);
+      float k=o*1.6;float ring=smoothstep(.0105+k,.0065,abs(r-.40))+smoothstep(.0042+k,.0018,abs(r-.365));
+      float rays=smoothstep(.0,.06,r-.125)*smoothstep(.0,.05,.335-r)*smoothstep(.12,.0,abs(fract(an/6.2832*16.)-.5)-.17);
+      wood=mix(wood,rgb(218.,164.,26.),min(ring,1.)*mix(.20,.5,win)*mix(.6,1.,w.a));wood=mix(wood,rgb(10.,104.,58.),rays*.45*w.a*win);
+      vec3 t=texture2D(lo,vec2(uv.x,min(uv.y,yt-m))).rgb*wood/rgb(92.,47.,29.);
+      vec3 key=W.x*rgb(255.,236.,196.)+W.y*rgb(255.,176.,118.)+W.z*rgb(235.,166.,172.);
+      t=mix(t,key*.52,smoothstep(.012,.0,yt-uv.y)*.55);c=mix(sky,t,clamp((yt-uv.y)/o+.5,0.,1.));}}
+  c+=(h1(gl_FragCoord.xy+fract(T)*61.)-.5)*.022;gl_FragColor=vec4(c,1.);}`;
 const SCN=(()=>{
   const st={C:0,E:0,P:0,G:0,B:0,x:.5,y:.6,w:[0,0,0]},to={C:0,E:0,P:0,G:0,x:.5,y:.6,w:[0,0,0]};
-  let cv=null,gl=null,U={},ok=false,raf=0,last=0,slow=0,q=1,booted=false,t0=0,hot=0,fgKey="";
+  let cv=null,gl=null,ok=false,raf=0,last=0,slow=0,good=0,ups=0,q=1,booted=false,t0=0,hot=0,fgKey="";
+  let PL=null,PW=null,PT=null,lo=null,wd=null,wk="",strip=99;const STR=10;
   const cvs=id=>{const c=document.createElement("canvas");c.id=id;return c};
   function boot(){if(booted)return ok;booted=true;try{
     const host=document.getElementById("scene");if(!host||typeof host.appendChild!=="function"||!window.WebGLRenderingContext)return false;
     cv=cvs("gl");gl=cv.getContext("webgl",{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:"low-power",preserveDrawingBuffer:false});if(!gl)return false;
     const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o)||"shader");return o};
-    const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(p);
-    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error("link");gl.useProgram(p);
-    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,"a");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-    ["R","S","T","C","E","P","B","G","W"].forEach(k=>U[k]=gl.getUniformLocation(p,k));
+    const vs=sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}");
+    const prog=(src,us)=>{const p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,sh(gl.FRAGMENT_SHADER,src));gl.bindAttribLocation(p,0,"a");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error("link");const o={p};us.forEach(k=>o[k]=gl.getUniformLocation(p,k));return o};
+    PL=prog(FRAG,["R","S","T","C","E","P","B","G","W"]);PW=prog(FRAG_WOOD,["R","A"]);PT=prog(FRAG_TOP,["R","L","C","G","T","W","lo","wd"]);
+    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    lo=surf();wd=surf();
     const sc=host.querySelector(".scrim");host.insertBefore(cv,sc);host.insertBefore(cvs("fg"),sc);
     cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ok=false;document.body.classList.remove("gl");cancelAnimationFrame(raf)});
     document.body.classList.add("gl");ok=true;t0=performance.now()-Math.random()*4e4;size();window.addEventListener("resize",()=>{size();kick(400)});
     document.addEventListener("visibilitychange",()=>{if(!document.hidden)kick(300)});
   }catch(e){try{console.warn("scene",e&&e.message)}catch(_){}ok=false;try{cv&&cv.remove()}catch(_){}}return ok}
-  function size(){if(!cv)return;const w=window.innerWidth,h=window.innerHeight,cap=Math.min(1,Math.sqrt(720000/(w*h)))*q;cv.width=Math.max(160,Math.round(w*cap));cv.height=Math.max(240,Math.round(h*cap));gl&&gl.viewport(0,0,cv.width,cv.height);fgKey="";fg()}
-  function draw(now){const g=gl;g.uniform2f(U.R,cv.width,cv.height);g.uniform2f(U.S,st.x,st.y);g.uniform1f(U.T,((now-t0)/1000)%3600);g.uniform1f(U.C,st.C*st.C*(3-2*st.C));g.uniform1f(U.E,st.E);g.uniform1f(U.P,st.P);g.uniform1f(U.B,st.B);g.uniform1f(U.G,st.G);g.uniform3f(U.W,st.w[0],st.w[1],st.w[2]);g.drawArrays(g.TRIANGLES,0,3)}
+  /* an off-screen picture the next pass reads from */
+  function surf(){const t=gl.createTexture(),f=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,t);for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);return {t,f,w:0,h:0}}
+  function fit(o,w,h){if(o.w===w&&o.h===h)return;o.w=w;o.h=h;gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,o.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,o.t,0)}
+  /* the light is soft, so it stays small; the picture you see is as sharp as the screen */
+  function size(){if(!cv||!gl)return;const w=window.innerWidth,h=window.innerHeight,px=w*h,dpr=Math.min(3,window.devicePixelRatio||1);
+    const hi=Math.min(dpr,Math.sqrt(7.8e6/px))*(q<.6?.7:1),W=Math.max(160,Math.round(w*hi)),H=Math.max(240,Math.round(h*hi));if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+    const cap=Math.min(1,Math.sqrt(8e5/px))*Math.max(.5,q);fit(lo,Math.max(160,Math.round(w*cap)),Math.max(240,Math.round(h*cap)));
+    const mx=Math.min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE)),a=w/h,k=wk.split("x"),ww=Math.min(mx,W),wh=Math.min(mx,Math.round(H*.8));
+    if(!wk||Math.abs(+k[0]-ww)>8||Math.abs(+k[1]/a-1)>.16||Math.abs(+k[2]-wh)>wh*.2){wk=ww+"x"+a+"x"+wh;fit(wd,ww,wh);strip=0;bake();bake()}
+    fgKey="";fg()}
+  /* a strip a frame, so painting the wood never holds up a tap */
+  function bake(){if(strip>=STR)return;const g=gl,h=Math.ceil(wd.h/STR);g.bindFramebuffer(g.FRAMEBUFFER,wd.f);g.viewport(0,0,wd.w,wd.h);g.enable(g.SCISSOR_TEST);g.scissor(0,wd.h-(strip+1)*h,wd.w,h);g.useProgram(PW.p);g.uniform2f(PW.R,wd.w,wd.h);g.uniform1f(PW.A,+wk.split("x")[1]);g.drawArrays(g.TRIANGLES,0,3);g.disable(g.SCISSOR_TEST);strip++}
+  function draw(now){const g=gl,T=((now-t0)/1000)%3600,C=st.C*st.C*(3-2*st.C);if(strip<STR){bake();if(st.C>0){bake();bake()}}
+    g.bindFramebuffer(g.FRAMEBUFFER,lo.f);g.viewport(0,0,lo.w,lo.h);g.useProgram(PL.p);g.uniform2f(PL.R,lo.w,lo.h);g.uniform2f(PL.S,st.x,st.y);g.uniform1f(PL.T,T);g.uniform1f(PL.C,C);g.uniform1f(PL.E,st.E);g.uniform1f(PL.P,st.P);g.uniform1f(PL.B,st.B);g.uniform1f(PL.G,st.G);g.uniform3f(PL.W,st.w[0],st.w[1],st.w[2]);g.drawArrays(g.TRIANGLES,0,3);
+    g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,cv.width,cv.height);g.useProgram(PT.p);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,wd.t);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,lo.t);g.uniform1i(PT.lo,0);g.uniform1i(PT.wd,1);
+    g.uniform2f(PT.R,cv.width,cv.height);g.uniform2f(PT.L,lo.w,lo.h);g.uniform1f(PT.C,C);g.uniform1f(PT.G,st.G);g.uniform1f(PT.T,T);g.uniform3f(PT.W,st.w[0],st.w[1],st.w[2]);g.drawArrays(g.TRIANGLES,0,3)}
   function loop(now){raf=0;if(!ok||document.hidden)return;const moving=now<hot;const gap=now-last;
     if(!moving&&gap<31){raf=requestAnimationFrame(loop);return}
     const dt=Math.min(.05,gap/1000);last=now;const k=r=>1-Math.exp(-dt*r);
@@ -4312,7 +4349,7 @@ const SCN=(()=>{
     st.E+=(to.E-st.E)*k(3);st.P+=(to.P-st.P)*k(4.5);st.G+=(to.G-st.G)*k(5);st.x+=(to.x-st.x)*k(6);st.y+=(to.y-st.y)*k(6);st.B*=Math.exp(-dt*5);
     for(let i=0;i<3;i++){st.w[i]+=(to.w[i]-st.w[i])*k(2.6);if(Math.abs(st.w[i]-to.w[i])<.003)st.w[i]=to.w[i]}
     draw(now);const f=document.getElementById("fg");if(f){const e=st.C*st.C*(3-2*st.C);f.style.transform="translate3d(0,"+(e*46).toFixed(2)+"%,0) scale("+(1+e*.5).toFixed(3)+")";f.style.opacity=(1-Math.min(1,e*1.5)).toFixed(3)}
-    if(gap<200){slow=slow*.95+(moving?gap>26:gap>48)*1*.05;if(slow>.55&&q>.45){q*=.8;slow=0;size()}}
+    if(gap<200){slow=slow*.95+(moving?gap>26:gap>48)*1*.05;if(slow>.55&&q>.45){q*=.8;slow=0;good=0;size()}else if(q<1&&slow<.05){if((good+=gap)>6000&&ups<3){ups++;good=0;q=Math.min(1,q/.8);size()}}else good=0}
     if(!reduceMo()||moving||st.C!==to.C)raf=requestAnimationFrame(loop)}
   function kick(ms){if(!ok)return;hot=Math.max(hot,performance.now()+(ms||900));if(ok&&!raf&&!document.hidden){raf=requestAnimationFrame(loop)}}
   /* foreground silhouettes, painted once per scene and size */
