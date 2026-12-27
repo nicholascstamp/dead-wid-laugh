@@ -1003,7 +1003,7 @@ body[data-scr=home] #app{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .logo i{font-style:normal;display:inline-block;animation:letter .62s calc(var(--i)*48ms + 80ms) var(--back) both}
 @keyframes letter{0%{opacity:0;transform:translateY(-70px) rotate(-16deg) scale(1.5)}60%{opacity:1}100%{transform:none}}
 #app.still .logo i{animation:none}
-.logo .l1{font-size:clamp(50px,min(16.5vw,10dvh),88px)}.logo .l2{font-size:clamp(62px,min(22vw,13dvh),122px)}
+.logo .l1{font-size:clamp(56px,min(20vw,11.6dvh),110px)}.logo .l2{font-size:clamp(62px,min(22vw,13dvh),122px)}
 .tagline{margin-top:14px;font-size:15px;animation:enter .5s .8s both}
 .fan{height:auto;flex:1 1 230px;min-height:200px;max-height:300px;margin:6px 0 8px;transition:opacity .35s,transform .35s}
 .fan .card{width:min(45%,176px,calc(.26*var(--vh)*.72));font-size:15.5px;top:50%!important}
@@ -1195,7 +1195,7 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
  body[data-scr=home] .fan .card{width:240px;font-size:22px;padding:20px 20px 46px;border-radius:28px}
  body[data-scr=home] .fan .chat{margin-left:-120px}body[data-scr=home] .fan .r1{left:-2%}body[data-scr=home] .fan .r2{right:-2%}
  body[data-scr=home] .modes{grid-column:1;grid-row:4;margin-top:34px}body[data-scr=home] .homebar{grid-column:1;grid-row:5;align-self:start;justify-content:flex-start}
- .logo .l1{font-size:92px}.logo .l2{font-size:128px}
+ .logo .l1{font-size:116px}.logo .l2{font-size:128px}
  body.inround .bar{justify-content:center}body.inround .bar .btn:not(.small){flex:0 1 340px}
  .rail .seatc{max-width:118px}.rail .av{width:50px;height:50px}.rail .pts{top:42px;margin-left:12px}.rail .msc{font-size:14px}.rail .crn{width:34px;margin-left:-17px;top:-9px}.rail .tick{margin-left:-34px;width:22px;height:22px}
  .table>.card{flex-basis:min(230px,calc((var(--vh) - 538px)*.714));max-width:none;font-size:clamp(14px,calc(.022*var(--vh)),20px);padding:15px 16px 32px}
@@ -1427,9 +1427,9 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .facebtn:focus-visible{outline:3px solid #fff;outline-offset:5px}.fpip{position:absolute;right:-5px;bottom:-5px;width:23px;height:23px;border-radius:50%;background:var(--gold);color:#0b0d0b;display:grid;place-items:center;box-shadow:0 0 0 2.5px #0b0d0b}.fpip svg{width:14px;height:14px}
 .row.seat .fpip{width:18px;height:18px;right:-1px;bottom:-1px}.row.seat .fpip svg{width:11px;height:11px}
 .facesheet{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(6,4,10,.72);animation:fsin .18s both}.facesheet.bye{opacity:0;transition:opacity .2s;pointer-events:none}@keyframes fsin{from{opacity:0}}
-.facegrid{display:grid;grid-template-columns:repeat(5,auto);gap:clamp(12px,4vw,24px) clamp(9px,3vw,24px);justify-content:center}
+.facegrid{display:grid;grid-template-columns:repeat(5,auto);gap:clamp(14px,4.6vw,26px) clamp(11px,3.6vw,26px);justify-content:center}
 .facegrid button{position:relative;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;animation:fpop .34s calc(var(--i)*22ms) var(--back) both}@keyframes fpop{from{transform:scale(.3);opacity:0}}
-.facegrid .av.big{width:min(15.4vw,92px);height:min(15.4vw,92px);transition:transform .15s,filter .2s,opacity .2s}.facegrid button:active .av{transform:scale(.92)}
+.facegrid .av.big{width:min(14vw,92px);height:min(14vw,92px);transition:transform .15s,filter .2s,opacity .2s}.facegrid button:active .av{transform:scale(.92)}
 .facegrid .mine .av{box-shadow:0 0 0 3px #0b0d0b,0 0 0 7px var(--gold),0 8px 20px rgba(0,0,0,.5);transform:scale(1.07)}.facegrid .took{cursor:default}.facegrid .took .av{filter:grayscale(1) brightness(.5);opacity:.55}
 .facegrid .took::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#f6efdc;opacity:.75;transform:rotate(-45deg)}
 .facegrid .wait .av{animation:think .5s ease-in-out infinite}.facegrid .no{animation:fno .32s both}@keyframes fno{25%{translate:-6px 0}50%{translate:5px 0}75%{translate:-3px 0}}
@@ -5402,7 +5402,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="8bc4657c49e6";
+const REL="f4b947f9de15";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
