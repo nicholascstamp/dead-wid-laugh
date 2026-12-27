@@ -5096,6 +5096,17 @@ function ghostOut(){try{const r=app.getBoundingClientRect();if(!r||!r.width)retu
   to.forEach((e,i)=>{const f=from[i];if(!f||!f[0]||!e.matches(".stage,.table,.table>*,.hand,.jstrip,.wcard,.burst,.bar,.rail,.top"))return;const b=e.getBoundingClientRect(),x=f[2].left-b.left+(f[2].width-b.width)/2,y=f[2].top-b.top+(f[2].height-b.height)/2;if(Math.abs(x)>1||Math.abs(y)>1)e.style.setProperty("translate",x.toFixed(1)+"px "+y.toFixed(1)+"px","important")});
   const h=document.documentElement;h.classList.add("sliding");slideUntil=Date.now()+420;setTimeout(()=>{try{g.remove()}catch(e){}if(Date.now()>=slideUntil-10)h.classList.remove("sliding")},440)}catch(e){}}
 
+/* Where a thrown card lands: along the line of the flick and nowhere else. The angle says which way, the speed says how far, and the edge of the table stops it,
+   so the whole card is always on the table: near corner, far corner or dead centre. A card that is only let go lands where it is let go. It never covers the Chat:
+   one that would come down on it lands beside it, on the side it was heading for. */
+function tossLand(pr,cx,cy,vx,vy,tilt,o){if(!pr||!pr.width||!pr.height||!isFinite(cx)||!isFinite(cy))return null;o=o||{};const pw=+o.pw||84,W=pr.width,H=pr.height,mx=Math.min(W/2,pw*.54),my=Math.min(H/2,pw*.72),x0=mx,x1=W-mx,y0=my,y1=H-my;
+  vx=+vx||0;vy=+vy||0;let x=cx-pr.left,y=cy-pr.top;const sp=Math.hypot(vx,vy),box=(a,b)=>[Math.max(x0,Math.min(x1,a)),Math.max(y0,Math.min(y1,b))];
+  if(sp>.25){const ux=vx/sp,uy=vy/sp,span=(p,u,a,b)=>Math.abs(u)<1e-4?(p>=a-.5&&p<=b+.5?[-1e9,1e9]:[1e9,-1e9]):[(a-p)/u,(b-p)/u].sort((m,n)=>m-n),A=span(x,ux,x0,x1),B=span(y,uy,y0,y1),t0=Math.max(0,A[0],B[0]),t1=Math.min(A[1],B[1]);
+    /* a gentle flick just makes it on, a hard one crosses the whole table */
+    const want=t0+Math.max(0,Math.min(1,(sp-.35)/2.1))*(Math.max(t0,t1)-t0),near=sp*150,t=t1>=t0?Math.min(t1,Math.max(t0,want,Math.min(near,t1))):near;x+=ux*t;y+=uy*t}
+  [x,y]=box(x,y);const h=o.hole;if(h&&h.right>h.left){const L=h.left-pr.left,R=h.right-pr.left,T=h.top-pr.top,B=h.bottom-pr.top;if(x>L-pw*.42&&x<R+pw*.42&&y>T-pw*.6&&y<B+pw*.6){const side=Math.abs(vx)>.12*Math.max(.3,Math.abs(vy))?Math.sign(vx):x<(L+R)/2?-1:1;[x,y]=box(side<0?L-pw*.42:R+pw*.42,y)}}
+  return {x:Math.round(x/W*1000)/10,y:Math.round(y/H*1000)/10,r:Math.round(Math.max(-16,Math.min(16,(+tilt||0)+vx*8)))}}
+
 /* ---- teach.js ---- */
 /* The game teaches by showing. A hand does the move on the real cards, then gets out of the way. Words stay on buttons, names and cards;
    everything a screen reader needs is still there, just not drawn. */
@@ -5266,7 +5277,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="208d4aea5f28";
+const REL="c4312096813e";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
