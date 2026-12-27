@@ -4678,7 +4678,9 @@ function bindM(){bindM0();const d=M&&M.st;if(!d)return;
     bindFlips({n:d.sb.length,need:d.n,key:mKeyR(d),can:true,cur:()=>M.ui.rev|0,set:k=>{M.ui.rev=k;pr()},fl:()=>M.ui.fl,open:k=>{M.ui.fl.push(k);M.ui.rev=k;pr()}})}
   if(d.ph==="play"){const p=document.getElementById("mplay");if(p&&p.onclick){const f=p.onclick;p.onclick=()=>flyPicks("[data-mcard].sel",f)}}}
 /* Play it throws the picked card too, the same flight a flick gets */
-function flyPicks(q,go){const els=[...app.querySelectorAll(q)];if(dragRM()||!els.length||typeof els[0].getBoundingClientRect!=="function"){go();return}
+function flyPicks(q,go){const st=app.querySelector(".handstage");if(st){if(st.dataset.gone)return;st.dataset.gone=1;for(const e of [st.querySelector(".hand"),app.querySelector(".bar")])if(e&&"inert" in e)e.inert=true} /* one throw per turn: more taps must not start the flight again */
+  flyPicks1(q,go)}
+function flyPicks1(q,go){const els=[...app.querySelectorAll(q)];if(dragRM()||!els.length||typeof els[0].getBoundingClientRect!=="function"){go();return}
   const pile=app.querySelector(".pile"),pr=pile&&pile.getBoundingClientRect(),W=pr&&pr.width;els.slice(0,2).forEach((el,k)=>{const r=el.getBoundingClientRect();if(!r.width)return;const side=(r.left+r.width/2)<window.innerWidth/2?-1:1;
     const land=W?tossLand(pr,r.left+r.width/2,pr.top+pr.height*.52,side*.35,0,side*3,{hole:chatHole(),pw:pcW(pile)}):null;if(!k)dropXY=land;tossCard(el,{x:0,y:0,vx:side*.12,vy:-1.1,rot:0},land)});go()}
 function landFx(x,y){SX("land"+pick3(3),{gain:.9});FX.dust(x,y+34,14,58);SCN.beat(.45);buzz(14)}
