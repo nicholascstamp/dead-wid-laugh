@@ -1400,7 +1400,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .hand:not(.flyer){pointer-events:auto;touch-action:none}.hand:not(.flyer) .card{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 
 @media (max-width:339px){.top .pill{padding:9px 8px;font-size:11px;letter-spacing:-.01em}.top .pill .live{margin-right:3px}}
-.flyback{position:absolute;inset:-4px;z-index:5;border-radius:inherit;background:#0b0d0b;color:var(--gold);display:grid;place-content:center;text-align:center;font-family:WysSign,Impact,sans-serif;font-weight:400;line-height:1.05;box-shadow:inset 0 0 0 5px #0b0d0b,inset 0 0 0 7px rgba(254,209,0,.85);opacity:0}
+.flyer .flyback{inset:-4px;z-index:5;opacity:0;background-color:#0b0d0b;box-shadow:inset 0 0 0 4px #0b0d0b,inset 0 0 0 6px rgba(254,209,0,.85)}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(24*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -4989,7 +4989,7 @@ function flyLand(fc,from,xy,go){const cl=fc.cl,r=fc.r;tossN++;if(fc.el&&fc.el.st
   /* it turns over in the air, so it slams face down and nobody across the table reads it */
   const SW=.62,dir=spin>=0?1:-1,turn=e=>e<.2?0:e<SW?90*(e-.2)/(SW-.2)*dir:-90*(1-(e-SW)/(1-SW))*dir,P=tossPath({x:x0,y:y0},{x:dx,y:dy-lift},{x:vx,y:vy},D,12);let pe=-1;
   const fly=(p,e,f)=>{const o=1-(1-e)*(1-e);at(D*e,T(p.x,p.y,r0+(ra-r0)*e+spin*Math.sin(Math.PI*e),1+(hi-1)*o,f))};P.forEach(p=>{const e=p.s;if(pe<SW&&e>=SW){const q=P[P.indexOf(p)-1],m=(SW-pe)/(e-pe),w={x:q.x+(p.x-q.x)*m,y:q.y+(p.y-q.y)*m};fly(w,SW-.001,90*dir);fly(w,SW+.001,-90*dir)}pe=e;fly(p,e,turn(e))});
-  try{const b=document.createElement("span");b.className="flyback";b.innerHTML="Weh Yuh<br>Seh?";b.style.fontSize=(r.width*.163).toFixed(1)+"px";cl.appendChild(b);b.animate([{opacity:0},{opacity:0,offset:SW*D/ALL-.0005},{opacity:1,offset:SW*D/ALL+.0005},{opacity:1}],{duration:ALL,fill:"both"})}catch(e){}
+  try{const b=document.createElement("span");b.className="pback flyback";b.innerHTML="<span>Weh Yuh<br>Seh?</span>";b.style.fontSize=(r.width*.163).toFixed(1)+"px";cl.appendChild(b);b.animate([{opacity:0},{opacity:0,offset:SW*D/ALL-.0005},{opacity:1,offset:SW*D/ALL+.0005},{opacity:1}],{duration:ALL,fill:"both"})}catch(e){}
   at(D+HG,T(dx,dy-lift-7,ra,hi*1.02));for(const e of [.4,.7,1]){const q=e*e*e;at(D+HG+SL*e,T(dx,dy-(lift+7)*(1-q),ra+(rot-ra)*q,hi*1.02+(sc*.93-hi*1.02)*q))}
   at(hitAt+65,T(dx,dy,rot+.8,sc*1.03));at(hitAt+130,T(dx,dy,rot,sc));at(ALL-8,T(dx,dy,rot,sc));at(ALL,T(dx,dy,rot,sc),0);
   /* its shadow waits on the table and closes in as the card comes down */
@@ -5303,7 +5303,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="b84128101ca4";
+const REL="d324b0567f14";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
