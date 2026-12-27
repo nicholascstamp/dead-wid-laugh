@@ -1362,7 +1362,7 @@ body.inround[data-ph=play] #props{opacity:1;transition:opacity .8s .5s}
 body:not(.gl) #props{display:none}
 #props svg{position:absolute;overflow:visible}#props .pl{font-family:WysSign,Impact,sans-serif;font-weight:400}
 #props .pbeer{height:min(24dvh,190px);left:max(-4px,calc(50vw - 240px));top:25dvh}
-#props .pdom{width:min(25vw,116px);right:max(-30px,calc(50vw - 250px));top:41.5dvh}
+#props .pdom{width:min(23vw,104px);right:max(6px,calc(50vw - 240px));top:37dvh}
 #props .ppat{width:min(25vw,108px);right:max(4px,calc(50vw - 236px));top:21.4dvh}
 @media (max-height:660px){#props .pbeer{display:none}}
 @media (max-width:899px){body[data-scr=sel] #props .ppat{opacity:0}}#props .ppat{transition:opacity .4s}
@@ -1398,6 +1398,8 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 
 /* the hand takes every touch itself, gaps included: no browser has to guess whether a finger is scrolling, lifting or missing */
 .hand:not(.flyer){pointer-events:auto;touch-action:none}.hand:not(.flyer) .card{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+@media (max-width:339px){.top .pill{padding:9px 8px;font-size:11px;letter-spacing:-.01em}.top .pill .live{margin-right:3px}}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(24*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -4428,7 +4430,7 @@ void main(){vec2 uv=gl_FragCoord.xy/R;float a=R.x/R.y,yt=mix(-.35,.795,C),m=1.5/
       if(e.x>0.&&e.x<1.&&e.y>0.&&e.y<1.){vec4 z=texture2D(jm,e);float q=z.r,g=.10+k0(o,J.x);ring=smoothstep(.80-g,.80+g*.4,q);land=smoothstep(.4,.6,z.g);fine=land*(1.-smoothstep(.0,.07+g*.6,abs(q-.42)));}
       float sweep=smoothstep(.10,.0,abs(e.x-I*1.4+.2)),lit=smoothstep(-.02,.04,I*1.4-.2-e.x);
       wood=mix(wood,wood*rgb(300.,262.,190.),land*.30);wood=mix(wood,rgb(8.,96.,50.),land*mix(.10,.42,win)*mix(.6,1.,w.a));
-      wood=mix(wood,rgb(236.,180.,40.),ring*mix(.50,.86,win)*mix(.72,1.,w.a)*lit);wood=mix(wood,rgb(226.,170.,44.),fine*mix(.20,.45,win)*lit);wood+=rgb(255.,206.,96.)*(ring*.9+land*.10)*sweep*step(I,.999);
+      wood=mix(wood,rgb(236.,180.,40.),ring*mix(.66,.92,win)*mix(.72,1.,w.a)*lit);wood=mix(wood,rgb(226.,170.,44.),fine*mix(.20,.45,win)*lit);wood+=rgb(255.,206.,96.)*(ring*.9+land*.10)*sweep*step(I,.999);
       vec3 t=texture2D(lo,vec2(uv.x,min(uv.y,yt-m))).rgb*wood/rgb(92.,47.,29.);
       vec3 key=W.x*rgb(255.,236.,196.)+W.y*rgb(255.,176.,118.)+W.z*rgb(235.,166.,172.);
       t=mix(t,key*.52,smoothstep(.012,.0,yt-uv.y)*.55);c=mix(sky,t,clamp((yt-uv.y)/o+.5,0.,1.));}}
@@ -4920,7 +4922,7 @@ const waitLine=d=>{const w=d.ex.filter(x=>!d.in.includes(x));return `<div class=
 function vMPlay(d){
   const chat=(d.q||CH[d.c]),sel=d.sel===myPid,rej=!!(M.ui.sent&&M.ui.sent.r===d.r&&(d.rj||[]).some(x=>x[0]===myPid&&x[1]===M.ui.sent.k)),inn=d.in.includes(myPid)||(M.ui.sent&&M.ui.sent.r===d.r&&!rej),exp=d.ex.includes(myPid);
   const waiting=d.ex.filter(x=>!d.in.includes(x)),prog=`${d.t?`Round ${d.r+1} of ${d.t}`:`Round ${d.r+1}`}`;
-  const rsNote=d.rs?`<div class="note" role="status">New Selecta</div>`:"";
+  const rsNote=d.rs?SR("New Selecta"):"";
   const hostCtl=hostBar(`${d.in.length===0?'<button class="btn ghost small" id="hcard">New card</button>':""}${!d.duo&&d.in.length>0&&waiting.length?`<button class="btn ghost small" id="hgo">Go with ${d.in.length} in</button>`:""}`);
   const pile=pileZone(d.in.length,d.po,d.lx),chatC=(cls,h,tag)=>`<div class="table big"><div class="card ${cls}" data-mq>${h}<span class="tag">${tag||"Chat"}</span>${d.n>1&&!tag?'<span class="ico">Pick 2</span>':""}</div>${pile}</div>`;
   const quiet=hostSelPicker(d);
@@ -5297,7 +5299,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="1c900425f718";
+const REL="a5ad0d119af9";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
