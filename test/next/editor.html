@@ -2367,7 +2367,7 @@ function bind0(){
     if(hd1){let gx=null,gy=null;
       hd1.addEventListener("pointerdown",e=>{gx=e.clientX;gy=e.clientY;ui.hscr=false},true);
       hd1.addEventListener("pointermove",e=>{if(gx==null)return;if(Math.abs(e.clientX-gx)+Math.abs(e.clientY-gy)>10){armScroll(ui);gx=null}},true);
-      hd1.addEventListener("pointerup",()=>{if(ui.hscr)render()},true);}
+      hd1.addEventListener("pointerup",()=>{if(ui.hscr&&ui.swap)render()},true);}
     const d=document.getElementById("duppy");
     {const n=document.getElementById("dns");if(n)n.onchange=()=>{ui.dns=n.checked}}
     if(d)d.oninput=()=>{const w=d.value.split(/\s+/).filter(Boolean);if(w.length>WORDS)d.value=w.slice(0,WORDS).join(" ");ui.duppy=d.value;document.getElementById("play").disabled=!(ui.sel.length===R.need&&ui.duppy.trim());const c=document.querySelector(".combo");if(c)c.innerHTML=compose(R.chat,ui.sel.map(i=>a.hand[i]===DUPPY?(ui.duppy.trim()||"…"):a.hand[i]))+'<span class="tag">Chat</span>'};
