@@ -1,9 +1,8 @@
 {
- "id": "/weh-yuh-seh/test/",
  "name": "Dead Wid Laugh Card Editor",
  "short_name": "DWL Editor",
- "start_url": "/weh-yuh-seh/test/",
- "scope": "/weh-yuh-seh/test/",
+ "start_url": "./",
+ "scope": "./",
  "display": "standalone",
  "display_override": [
   "fullscreen",

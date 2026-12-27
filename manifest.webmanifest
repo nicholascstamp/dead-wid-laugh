@@ -1,9 +1,8 @@
 {
- "id": "/weh-yuh-seh/",
  "name": "Dead Wid Laugh",
  "short_name": "DWL",
- "start_url": "/weh-yuh-seh/",
- "scope": "/weh-yuh-seh/",
+ "start_url": "./",
+ "scope": "./",
  "display": "standalone",
  "display_override": [
   "fullscreen",

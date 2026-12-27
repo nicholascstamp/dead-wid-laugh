@@ -1,4 +1,4 @@
-# Weh Yuh Seh?
+# Dead Wid Laugh
 
 An original Jamaican fill-in-the-blank party card game. Open the page on every phone, one person hosts and gets a room code, everyone else joins with it. Or pass one phone round the table.
 
