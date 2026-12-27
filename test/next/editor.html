@@ -4937,9 +4937,10 @@ function landFx(x,y){SX("land"+pick3(3),{gain:.9});FX.dust(x,y+34,14,58);SCN.bea
 /* the hand is an arc: the card in the middle stands up, the rest lean away */
 function arc(h){const kids=[...h.children],wide=window.innerWidth>=900,m=h.scrollLeft+h.clientWidth/2;kids.forEach((c,k)=>{const w=c.offsetWidth;if(!w)return;const d=wide?k-(kids.length-1)/2:Math.max(-2.4,Math.min(2.4,(c.offsetLeft+w/2-m)/w));c.style.setProperty("--ar",(d*(wide?2.1:3.6)).toFixed(2)+"deg");c.style.setProperty("--ay",(d*d*(wide?2.3:8)).toFixed(1)+"px")})}
 /* sounds: the drawn set first, the old tones only if it isn't ready */
-function sfxTick(off){SX(off?"unpick":"pick",{gain:.8})||sfxTick0(off)}
-function sfxClick(){SX("tap",{gain:.7})||sfxClick0()}
-function sfxSlide(d){SX("swipe",{gain:.6,pan:d>0?.2:-.2})||sfxSlide0(d)}
+/* choosing is silent: the card lifts and turns gold, and a phone that can gives the lightest tap. Sound is for what happens on the table. */
+function sfxTick(){buzz(6)}
+function sfxClick(){buzz(5)}
+function sfxSlide(){}
 function sfxFlick(d){SX("toss",{gain:.8})||sfxFlick0(d)}
 function sfxJoin(){SX("join",{gain:.8,dub:.2})||sfxJoin0()}
 function sfxShutter(){SX("shutter",{gain:.9})||sfxShutter0()}
@@ -4987,7 +4988,7 @@ function flightClone(el){
 function handPan(h){if(h._hp)return;h._hp=1;let id=null,sx=0,sy=0,s0=0,md="",sm=[],raf=0;
   const max=()=>h.scrollWidth-h.clientWidth,to=x=>{h.scrollLeft=Math.max(0,Math.min(max(),x))},rest=()=>{h.style.scrollSnapType="";h._pan=0;ptrDone()};
   const near=x=>{let b=x,d=1e9;for(const c of h.children){if(!c.offsetWidth)continue;const m=c.offsetLeft+c.offsetWidth/2-h.clientWidth/2,e=Math.abs(m-x);if(e<d){d=e;b=m}}return Math.max(0,Math.min(max(),b))};
-  const glide=v=>{const a=h.scrollLeft,b=near(a-v*260),T=dragRM()?1:Math.max(240,Math.min(620,240+Math.abs(b-a)*.7)),t0=performance.now();const st=t=>{const k=Math.min(1,Math.max(0,(t-t0)/T)),e=1-Math.pow(1-k,3);h.scrollLeft=a+(b-a)*e;if(k<1&&h.isConnected)raf=requestAnimationFrame(st);else{raf=0;rest()}};raf=requestAnimationFrame(st)};
+  const glide=v=>{const a=h.scrollLeft,b=near(a-v*210),T=dragRM()?1:Math.max(240,Math.min(620,240+Math.abs(b-a)*.7)),t0=performance.now();const st=t=>{const k=Math.min(1,Math.max(0,(t-t0)/T)),e=1-Math.pow(1-k,3);h.scrollLeft=a+(b-a)*e;if(k<1&&h.isConnected)raf=requestAnimationFrame(st);else{raf=0;rest()}};raf=requestAnimationFrame(st)};
   h.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||id!==null||max()<4)return;cancelAnimationFrame(raf);const mov=!!raf;raf=0;id=e.pointerId;sx=e.clientX;sy=e.clientY;s0=h.scrollLeft;md=mov?"pan":"";h._pan=mov?1:0;ptrBusy=1;sm=[[e.timeStamp,sx]]},true);
   h.addEventListener("pointermove",e=>{if(e.pointerId!==id)return;const dx=e.clientX-sx,dy=e.clientY-sy;
     if(!md){if(Math.hypot(dx,dy)<8)return;md=Math.abs(dx)>=Math.abs(dy)?"pan":"card";if(md==="pan"){h._pan=1;h.style.scrollSnapType="none";sx=e.clientX-Math.sign(dx)*2;if(ui)ui.hscr=true;if(M&&M.ui)M.ui.hscr=true}}
@@ -5100,7 +5101,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="5b01de2bd112";
+const REL="da524adc6965";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
