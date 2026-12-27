@@ -1296,12 +1296,13 @@ body[data-scr=rules] #app>h1{font:400 38px/1 WysSign,Impact,sans-serif;text-shad
 .wonstage .burst .who{margin:0;font-size:clamp(46px,15vw,84px);animation:namein .5s .42s cubic-bezier(.4,0,.5,1) both}@keyframes namein{0%{transform:scale(2.6);opacity:0}45%{opacity:1}62%{transform:scale(.94)}100%{transform:none}}#app.still .wonstage .burst .who{animation:none}
 .wav .crn{position:absolute;left:50%;top:-17px;width:40px;margin-left:-20px;animation:crdrop .5s 1.45s var(--back) both}#app.still .wav .crn{animation:none}
 .fin h1{font-size:clamp(52px,16vw,96px)}
-.gset{display:flex;gap:8px;justify-content:center}.gset span{font:400 17px/1 WysSign,Impact,sans-serif;background:rgba(14,13,20,.7);border-radius:99px;padding:9px 14px}
+.gsum{display:flex;gap:8px;justify-content:center}.gsum span{font:400 17px/1 WysSign,Impact,sans-serif;background:rgba(14,13,20,.7);border-radius:99px;padding:9px 14px}
 .lseat.empty .av{animation:emp 1.8s ease-in-out infinite}@keyframes emp{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.snd path,.dots3 i,.m3 rect,.m1 .mph,.eye .eo{animation:none}.snd path{opacity:1}.eye .eo{opacity:0}.eye .ec{animation:none;opacity:1}.gh .gfing{opacity:1}.thst *{animation-duration:.01s!important;animation-delay:0s!important}}
 .rail .msc.sel b{color:var(--cream)}.rail .crn{transform-origin:50% 60%}
 .rail.n7 .msc i,.rail.n8 .msc i,.rail.n9 .msc i,.rail.n10 .msc i{font-size:8px}@media (max-height:700px){.rail .msc i{font-size:8.5px}}@media (min-width:900px){.rail .msc i{font-size:12px}}
 .yours{font:400 15px/1 WysSign,Impact,sans-serif;color:#0b0d0b;background:var(--gold);border-radius:99px;padding:6px 11px 5px;letter-spacing:.02em}
+.roomcard:not(:has(.qr)){justify-content:center;text-align:center}.roomcard:not(:has(.qr)) .rcl{display:flex;flex-direction:column;align-items:center;gap:10px}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4619,7 +4620,7 @@ function vMLobby(d,inGame){const host=M.role==="host",code=String(d.code).toUppe
   <div class="panel tablep"><h2>At the table · ${d.pl.length}</h2><div class="lseats">${seats}</div></div>
   ${host?`<div class="panel sets"><div class="setrow"><span>Rounds</span><div class="stepper${d.ti?" off":""}"><button class="chip" data-hround="-1" aria-label="Fewer rounds"${d.ti?" disabled":""}>−</button><b id="hrcount" aria-live="polite">${d.ti?"∞":d.t}</b><button class="chip" data-hround="1" aria-label="More rounds"${d.ti?" disabled":""}>+</button></div><button class="chip tg" data-hrinf aria-pressed="${!!d.ti}">Unlimited</button></div>
   <div class="setrow"><span>Clock</span><div class="stepper${d.tm===false?" off":""}"><button class="chip" data-hcstep="-5" aria-label="Shorter clock"${d.tm===false?" disabled":""}>−</button><b id="hccount" aria-live="polite">${d.tm===false?"off":Math.round((d.tn||60000)/1000)+"s"}</b><button class="chip" data-hcstep="5" aria-label="Longer clock"${d.tm===false?" disabled":""}>+</button></div><button class="chip tg" data-htimer aria-pressed="${d.tm!==false}">${d.tm!==false?"On":"Off"}</button></div>
-</div>`:`<div class="gset"><span>${d.ti?"∞":d.t} rounds</span>${d.tm!==false?`<span>${Math.round((d.tn||60000)/1000)}s</span>`:""}</div>`}
+</div>`:`<div class="gsum"><span>${d.ti?"∞":d.t} rounds</span>${d.tm!==false?`<span>${Math.round((d.tn||60000)/1000)}s</span>`:""}</div>`}
   ${rvBringHTML("mrvbring")}<p class="note" id="minvnote" role="status"></p></div>
   <div class="bar"><button class="btn ghost small" id="mleave">Leave</button><button class="btn ghost small" id="minvite">Invite</button>${host?`<button class="btn${d.pl.length>=3?" gold":""}" id="hstart" ${d.pl.length<3?"disabled":""}>${d.pl.length<3?`Need ${3-d.pl.length} more`:"Deal"}</button>`:""}</div>`}
 const waitLine=d=>{const w=d.ex.filter(x=>!d.in.includes(x));return `<div class="waitl2" role="status">${w.length?waitDots(d,w):""}${SR(`${d.in.length} of ${d.ex.length} in`)}</div>`};
