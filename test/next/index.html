@@ -1419,6 +1419,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 /* the other Replies under the winner: whole rows only, an arrow when there are more */
 .wonstage .rlist{scroll-snap-type:y mandatory;align-content:start}.wonstage .rlist .mini{scroll-snap-align:start;flex:none}
 .wonstage.tight .rlist{gap:5px}.wonstage.tight .rlist .mini{padding:6px 11px;gap:10px;font-size:14px;line-height:1.2;border-radius:13px}.wonstage.tight .rlist .mini small{display:none}
+.wonstage.short .burst .who{font-size:clamp(34px,10vw,46px)}.wonstage.short .sharebtn{position:absolute;left:0;top:50%;width:48px;height:48px;min-width:0;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0;gap:0;margin:-60px 0 0!important;z-index:4}.wonstage.short .sharebtn svg{width:20px;height:20px;margin:0}
 .wonstage.more::after{content:"";flex:none;width:11px;height:11px;margin:-8px auto 0;border:solid var(--gold);border-width:0 3px 3px 0;border-radius:2px;transform:rotate(45deg);animation:morebob 1.2s ease-in-out infinite;transition:opacity .2s}.wonstage.more.ended::after{opacity:0}
 @keyframes morebob{50%{translate:0 4px}}@media (prefers-reduced-motion:reduce){.wonstage.more::after{animation:none}}
 @media (min-width:900px){.wonstage.more::after{position:absolute;left:auto;right:calc(50% - 300px);bottom:-2px;margin:0}}
@@ -5066,16 +5067,20 @@ function wordCap(c,base){try{const cs=getComputedStyle(c),room=c.clientWidth-par
 function wordBroke(c){try{const w=document.createTreeWalker(c,4),r=document.createRange();for(let n;(n=w.nextNode());){if(!n.parentElement||n.parentElement.closest(".tag,.ico,svg,button .num,.sr"))continue;const re=/[^\s\-\u2013\/]{7,}/g;for(let m;(m=re.exec(n.data));){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);if(new Set([...r.getClientRects()].filter(x=>x.width>1).map(x=>Math.round(x.top/3))).size>1&&r.getClientRects().length>1)return true}}}catch(e){}return false}
 /* Every card keeps one size and one shape for the whole game. When the words run long only the words get smaller. */
 const FITC=new Map(),FITQ=".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard,.stage>.card.hero,.fan .card,.tcards .tc,.tvreel .tc";
-/* Winner screen: the other Replies always show as whole rows. The card gives up some of its size first, and if a big table still has more than fits,
-   the rows stop at a clean edge with a small arrow under them. */
+/* Winner screen: the other Replies always show as whole rows. The card gives up some of its size first, on a short phone Share moves beside the card,
+   and if a big table still has more than fits, the rows stop at a clean edge with a small arrow under them. */
 function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector(".rlist"),c=st&&st.querySelector(".wcard");if(!st||!c||isTV())return;
-  st.style.removeProperty("--ww");st.classList.remove("more","tight");if(!l)return;l.style.maxHeight="";const top=l.scrollTop,rows=[...l.children],wide=window.innerWidth>=900,g=parseFloat(getComputedStyle(st).rowGap)||0,lg=parseFloat(getComputedStyle(l).rowGap)||0;
-  st.classList.toggle("tight",rows.length>(wide?4:2));const h=rows.map(r=>r.offsetHeight),sum=k=>h.slice(0,k).reduce((a,b)=>a+b,0)+lg*Math.max(0,k-1),pad=l.offsetHeight-l.clientHeight,ARW=16;let room;
-  if(wide){const s=st.getBoundingClientRect(),t=l.offsetTop;room=st.clientHeight-t-4}
-  else{const kids=[...st.children].filter(e=>e!==l&&e!==c&&getComputedStyle(e).position!=="absolute"),mt=e=>{const q=getComputedStyle(e);return (parseFloat(q.marginTop)||0)+(parseFloat(q.marginBottom)||0)},cs=getComputedStyle(st),free=st.clientHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0)-kids.reduce((a,e)=>a+e.offsetHeight+mt(e),0)-g*(kids.length+1)-mt(l)-mt(c),max=c.offsetWidth,want=sum(Math.min(3,rows.length))+(rows.length>3?ARW:0),w=Math.max(Math.min(max,148),Math.min(max,(free-want)/1.4));
-    st.style.setProperty("--ww",w.toFixed(1)+"px");room=free-w*1.4}
-  let k=rows.length;if(sum(k)>room+1){k=0;while(k<rows.length&&sum(k+1)+ARW<=room)k++;k=Math.max(1,k)}
-  l.style.maxHeight=(sum(k)+pad)+"px";l.scrollTop=top;if(k<rows.length){st.classList.add("more");const end=()=>st.classList.toggle("ended",l.scrollTop>l.scrollHeight-l.clientHeight-6);l.onscroll=end;end()}}
+  st.style.removeProperty("--ww");st.classList.remove("more","tight","short");if(!l)return;l.style.maxHeight="";const top=l.scrollTop,rows=[...l.children],wide=window.innerWidth>=900,px=v=>parseFloat(v)||0,ARW=18;rows.forEach(r=>r.style.minHeight="");
+  st.classList.toggle("tight",rows.length>(wide?4:2));const g=px(getComputedStyle(st).rowGap),lg=px(getComputedStyle(l).rowGap),pad=l.offsetHeight-l.clientHeight;let h,room;
+  const read=()=>h=rows.map(r=>r.offsetHeight),sum=k=>h.slice(0,k).reduce((a,b)=>a+b,0)+lg*Math.max(0,k-1);read();
+  if(wide)room=st.clientHeight-l.offsetTop-4;
+  else{const max=c.offsetWidth,cs=getComputedStyle(st),mt=e=>{const q=getComputedStyle(e);return px(q.marginTop)+px(q.marginBottom)},free=()=>{const kids=[...st.children].filter(e=>e!==l&&e!==c&&getComputedStyle(e).position!=="absolute");return st.clientHeight-px(cs.paddingTop)-px(cs.paddingBottom)-kids.reduce((a,e)=>a+e.offsetHeight+mt(e),0)-g*(kids.length+1)-mt(l)-mt(c)-2};
+    const want=()=>sum(Math.min(3,rows.length))+(rows.length>3?ARW:0);let F=free();
+    if(F-want()<158*1.4){st.classList.add("short","tight");read();F=free()}
+    const least=sum(1)+(rows.length>1?ARW:0),w=Math.min(max,Math.max(Math.min(150,(F-least)/1.4),(F-want())/1.4));st.style.setProperty("--ww",w.toFixed(1)+"px");room=F-w*1.4}
+  let k=rows.length;if(sum(k)>room+1){const rh=Math.max(...h);rows.forEach(r=>r.style.minHeight=rh+"px");k=Math.max(1,Math.min(rows.length-1,Math.floor((room-ARW+lg)/(rh+lg))));l.style.maxHeight=(rh*k+lg*(k-1)+pad)+"px"}
+  else l.style.maxHeight=(sum(k)+pad+1)+"px";
+  l.scrollTop=top;if(k<rows.length){st.classList.add("more");const end=()=>st.classList.toggle("ended",l.scrollTop>l.scrollHeight-l.clientHeight-6);l.onscroll=end;end()}}
 function fitCards(){try{if(!app.querySelectorAll)return;try{fitWon()}catch(e){}app.querySelectorAll(FITQ).forEach(c=>{if(c.classList.contains("down")||c.classList.contains("pile")||!c.offsetWidth)return;
   c.style.fontSize="";const w=c.offsetWidth,key=w+"|"+innerHeight+"|"+c.className.replace(/\b(sel|cur|flnow|jin|enter|pickd?)\b/g,"")+"|"+(c.parentElement||c).className+"|"+c.textContent;let f=FITC.get(key);
   if(f===undefined){const base=parseFloat(getComputedStyle(c).fontSize)||16,st=c.style;
@@ -5402,7 +5407,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="f4b947f9de15";
+const REL="10c91b4ec382";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
