@@ -9,7 +9,7 @@ WB.tvbus=()=>{const rooms={};let seq=0;WB.tvGot=[];return {rooms,join:async(name
     presence:async o=>{for(const k in o){if(o[k]===null)delete me.presence[k];else me.presence[k]=JSON.parse(JSON.stringify(o[k]))}me.at=++seq;fire('pid' in o||'tv' in o?[id]:[],[])},
     peers:()=>list(me),leave:async()=>{me.kill()}}}}};
 WB.tvopen=async(sha,o)=>{o=o||{};WB.err=[];WB.out=[];WB.big=0;WB.wipe();sessionStorage.clear();if(sha!=='keep'){WB.raw=await (await fetch(RAW+'editor.html')).text();WB.sha=sha}WB.html=WB.inst(WB.raw);window.__bus=WB.tvbus();
-  const n=o.names||['Ann','Bea','Cy'],L=['a','b','c','d','e','f','g','h','i'].slice(0,n.length);const S=L.map((s,i)=>({seat:s,w:o.pw||330,h:o.ph||700,store:WB.PS(n[i],{rounds:o.rounds||4,timer:!!o.timer})}));
+  const n=o.names||['Ann','Bea','Cy'],L=['a','b','c','d','e','f','g','h','i','j'].slice(0,n.length);const S=L.map((s,i)=>({seat:s,w:o.pw||330,h:o.ph||700,store:WB.PS(n[i],{rounds:o.rounds||4,timer:!!o.timer})}));
   S.unshift({seat:'t',w:o.tw||1280,h:o.th||720,store:{'wys-mute':true}});if(o.two)S.push({seat:'u',w:480,h:270,store:{'wys-mute':true}});WB.open(S);await WB.SL(700);
   for(const s of L)WB.c(s,'[data-hs=many]');await WB.SL(100);WB.c('a','#host');await WB.until(()=>WB.t('a').M.st);WB.code=WB.t('a').H.code;WB.L=L;return WB.code};
 WB.tvjoin=async s=>{if(!WB.q(s,'#jtv'))WB.c(s,'[data-hs=many]');await WB.SL(60);WB.set(s,'#jcode',WB.code);WB.c(s,'#jtv');return WB.until(()=>WB.t(s).M&&WB.t(s).M.role==='tv')};

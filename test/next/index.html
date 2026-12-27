@@ -1405,6 +1405,8 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 @media (max-width:899px) and (min-height:690px){body[data-ph=play] .stage.waits{justify-content:flex-start}.stage.waits .table.big{margin-top:auto!important;flex:none}.stage.waits .waitl2{margin-bottom:6px}}
 .pgn{display:none}@media (max-width:479px){.top:has(.tvsw) .pgw{display:none}.top:has(.tvsw) .pgn{display:inline}}
 .pc b{text-shadow:0 1px 2px #000,0 2px 10px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.6)}
+/* on a phone the pile being read covers the names, so only the faces and points stay */
+@media (max-width:899px){body[data-ph=judge]:not(.tv) .rail .msc :is(b,i){opacity:0}}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(22.6*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -1449,7 +1451,7 @@ body.tv .rvrow,body.tv .rved{display:none!important}
 /* the reveal */
 body.tv .jstage{display:flex;flex-direction:column;justify-content:center;position:relative}
 .tvread{position:absolute;left:0;top:calc(1.6*var(--u));display:flex;align-items:center;gap:calc(1.2*var(--u));z-index:4}.tvread .av{width:calc(7.6*var(--u));height:calc(7.6*var(--u))}.tvread .snd{height:calc(5.4*var(--u));width:auto}.tvread .dots3{scale:1.8;margin-left:calc(2*var(--u))}
-body.tv .jud .jstrip{gap:calc(2.4*var(--u));padding-block:calc(1*var(--u))!important;overflow-x:hidden}
+body.tv .jud .jstrip{width:100vw!important;max-width:none;margin-inline:calc(50% - 50vw)!important;gap:calc(2.4*var(--u));padding-block:calc(1*var(--u))!important;overflow-x:hidden}
 body.tv .jstrip .jcard{font-size:calc(2.6*var(--u));line-height:1.2;padding:calc(2*var(--u)) calc(1.9*var(--u)) calc(2.6*var(--u));border-radius:calc(2.2*var(--u))}
 body.tv .jcard .cback{font-size:calc(4.2*var(--u))}body.tv .jstrip .jcard .cback{border-radius:calc(2.4*var(--u))}
 body.tv .jdots i{width:calc(1.1*var(--u));height:calc(1.1*var(--u))}
@@ -4983,7 +4985,7 @@ function flyPicks(q,go){const st=app.querySelector(".handstage");if(st){if(st.da
   flyPicks1(q,go)}
 function flyPicks1(q,go){const els=[...app.querySelectorAll(q)];if(dragRM()||!els.length||typeof els[0].getBoundingClientRect!=="function"){go();return}
   const pile=app.querySelector(".pile"),pr=pile&&pile.getBoundingClientRect(),W=pr&&pr.width;els.slice(0,2).forEach((el,k)=>{const r=el.getBoundingClientRect();if(!r.width)return;const side=(r.left+r.width/2)<window.innerWidth/2?-1:1;
-    const land=W?tossLand(pr,r.left+r.width/2,pr.top+pr.height*.52,side*.35,0,side*3,{hole:chatHole(),pw:pcW(pile)}):null;if(!k)dropXY=land;{const u=M?M.ui:ui;if(!k)u.thrL=[];u.thrL.push(land)}tossCard(el,{x:0,y:0,vx:side*.12,vy:-1.1,rot:0},land);leaveHand(el)});go()}
+    const land=W?tossLand(pr,r.left+r.width/2,pr.top+pr.height*.52,side*(.36+Math.random()*1.1),(Math.random()-.62)*.9,side*3+(Math.random()-.5)*10,{hole:chatHole(),pw:pcW(pile)}):null;if(!k)dropXY=land;{const u=M?M.ui:ui;if(!k)u.thrL=[];u.thrL.push(land)}tossCard(el,{x:0,y:0,vx:side*.12,vy:-1.1,rot:0},land);leaveHand(el)});go()}
 function landFx(x,y,pw){pw=pw||0;FX.dust(x,y+34,Math.round(14+14*pw),62);FX.ring(x,y+26,58+34*pw,"#ffe07a",.42);SCN.beat(.6+.4*pw);buzz(Math.round(14+16*pw));jolt(pw)}
 /* everything else on the table jumps when a card is slammed */
 function jolt(pw){try{const t=app.querySelector(".table");if(!t||dragRM())return;t.style.setProperty("--jy",(-4-7*(pw||0)).toFixed(1)+"px");t.classList.remove("jolt");void t.offsetWidth;t.classList.add("jolt");setTimeout(()=>t.classList.remove("jolt"),300)}catch(e){}}
@@ -5249,7 +5251,7 @@ if(TVON&&typeof document!=="undefined"&&document.addEventListener)document.addEv
   if(tvOpen&&!t.closest(".tvwrap")){tvOpen=false;document.querySelectorAll(".tvpop").forEach(p=>p.hidden=true)}},true);
 
 /* hand only: a face and a tick while the table is on the TV */
-function honlyView(d){const me=mFace(d,myPid),sel=d.sel,f=(p,x)=>`<div class="hface">${av(mFace(d,p),"huge")}${x||""}</div>`,go=(b,s)=>`${mTop()}<div class="stage honly">${b}</div>${s||""}`,ctl=`<div class="bar">${leaveCtl()}`;
+function honlyView(d){const me=mFace(d,myPid),sel=d.sel,f=(p,x)=>`<div class="hface">${av(mFace(d,p),"huge")}${x||""}</div>`,go=(b,s)=>`${mTop(d.t?`Round ${d.r+1} of ${d.t}`:`Round ${d.r+1}`)}<div class="stage honly">${b}</div>${s||""}`,ctl=`<div class="bar">${leaveCtl()}`;
   if(d.ph==="play"&&d.pl.some(p=>p[0]===myPid)){const inn=d.in.includes(myPid)||(M.ui.sent&&M.ui.sent.r===d.r&&!(d.rj||[]).some(x=>x[0]===myPid&&x[1]===M.ui.sent.k)),isSel=sel===myPid&&!d.duo;
     if(!isSel&&!inn&&d.ex.includes(myPid))return null;
     const w=d.ex.filter(x=>!d.in.includes(x)),hc=hostBar(`${d.in.length===0?'<button class="btn ghost small" id="hcard">New card</button>':""}${!d.duo&&d.in.length>0&&w.length?`<button class="btn ghost small" id="hgo">Go with ${d.in.length} in</button>`:""}`);
@@ -5314,7 +5316,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="650545838279";
+const REL="d94e8b3098f7";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
