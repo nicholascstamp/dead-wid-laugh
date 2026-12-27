@@ -2755,7 +2755,7 @@ function bindStrip(st,cur,onSettle,onCross){
     // the swipe sound fires HERE, the moment the centred card changes under the finger. onSettle is
     // debounced 70ms past the last scroll event, so a sound played there lands well after the snap.
     {const k=stripAt(st);if(k!==lastK){lastK=k;paintDots(k);if(user&&onCross)onCross(k)}}
-    clearTimeout(stripT);stripT=setTimeout(()=>{stripMv=0;if(st.isConnected===false){if(needR&&!stripTouch&&!ptrBusy){needR=false;render()}return}const k=stripAt(st);lastK=k;paintDots(k);const u=!!(user&&(stripTouch||Date.now()-upAt<1500));if(!stripTouch)user=0;
+    clearTimeout(stripT);stripT=setTimeout(()=>{stripMv=0;if(st.isConnected===false||(!M&&!S)){if(needR&&!stripTouch&&!ptrBusy){needR=false;render()}return}const k=stripAt(st);lastK=k;paintDots(k);const u=!!(user&&(stripTouch||Date.now()-upAt<1500));if(!stripTouch)user=0;
     if(k!==cur())onSettle(k,u);else if(needR&&!stripTouch&&!ptrBusy){needR=false;render()}},70)},{passive:true});
   st.querySelectorAll("[data-jc]").forEach(c=>c.addEventListener("click",()=>{const k=+c.dataset.jc;if(k!==stripAt(st)){user=1;upAt=Date.now();stripGo(st,k,true)}}));
 }

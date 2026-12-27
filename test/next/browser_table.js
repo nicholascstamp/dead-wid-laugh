@@ -23,8 +23,8 @@ WB.suite=async(sha,seats)=>{WB.err=[];WB.out=[];WB.big=0;const ok=(c,m)=>{WB.out
     if(r===1){await play(ot[0],3);await WB.until(()=>H().subs.length===1);const g=ot.find(s=>s!=='a');await WB.reload(g);WB.c(g,'[data-hs=many]');WB.set(g,'#jcode',code);WB.c(g,'#join');ok(await WB.until(()=>WB.t(g).M&&WB.t(g).M.st&&WB.t(g).M.st.ph==='play'),'  player reload mid-round gets back in');ok(H().players.length===L.length,'  still the same seats, no double');ok(H().subs.length===1,'  the play already in is kept')}
     if(r===3){await play(ot[0],1);await WB.until(()=>H().subs.length===1);await WB.reload('a');WB.c('a','[data-hs=many]');await WB.SL(60);ok(WB.q('a','#resume'),'  host reload offers Resume');WB.c('a','#resume');ok(await WB.until(()=>WB.t('a').H&&WB.t('a').M&&WB.t('a').M.st&&H().round===3&&H().subs.length===1),'  host resumes the same round with the play kept')}
     for(const s of ot)if(!H().subs.some(x=>x.pid===WB.t(s).myPid)){await play(s,r+2);await WB.SL(60)}
-    if(!ok(await sync('judge'),'  everyone in, all phones on the reveal')){WB.out.push(JSON.stringify([H().phase,H().subs.length]));break}await WB.SL(500);
-    const n=H().subs.length;ok(L.every(s=>WB.f[s].contentDocument.querySelectorAll('.jcard.down').length===n&&WB.f[s].contentDocument.querySelectorAll('.jcard .jsent').length===0),'  all '+n+' Replies face down everywhere, no words in the page');
+    if(!ok(await sync('judge'),'  everyone in, all phones on the reveal')){WB.out.push(JSON.stringify([H().phase,H().subs.length]));break}
+    const n=H().subs.length;ok(await WB.until(()=>L.every(s=>WB.f[s].contentDocument.querySelectorAll('.jcard.down').length===n&&WB.f[s].contentDocument.querySelectorAll('.jcard .jsent').length===0)),'  all '+n+' Replies face down everywhere, no words in the page');
     ok(!WB.q(sel,'[data-pickbtn]'),'  no Pick while cards are face down');
     for(let k=0;k<n;k++){await WB.until(()=>WB.q(sel,'[data-flipbtn]'));for(let t=0;t<40&&WB.t(sel).M.ui.fl.length<=k;t++){WB.c(sel,'[data-flipbtn]');await WB.SL(120)}
       ok(await WB.until(()=>L.every(s=>WB.f[s].contentDocument.querySelectorAll('.jcard .jsent').length===k+1)),'  card '+(k+1)+' turned on every phone');
@@ -32,7 +32,7 @@ WB.suite=async(sha,seats)=>{WB.err=[];WB.out=[];WB.big=0;const ok=(c,m)=>{WB.out
       await WB.SL(720)}
     ok(await WB.until(()=>WB.q(sel,'[data-pickbtn]')),'  Pick appears once all are up');const was=H().players.map(p=>p.score);WB.c(sel,'[data-pickbtn]');ok(await sync('won'),'  every phone lands on the winner');await WB.SL(60);
     const now=H().players.map(p=>p.score);ok(now.reduce((a,b)=>a+b)-was.reduce((a,b)=>a+b)===1&&H().players.find(p=>p.pid===H().subs[H().order[H().win]].pid).score===was[H().players.findIndex(p=>p.pid===H().subs[H().order[H().win]].pid)]+1,'  exactly one point, to the writer of that Reply');
-    if(r===0)await WB.SL(2400);if(r===0)ok(L.every(s=>[...WB.f[s].contentDocument.querySelectorAll('.rail .pts')].map(x=>+x.textContent).join()===now.join()),'  the rail shows the new score on every phone');
+    if(r===0)ok(await WB.until(()=>L.every(s=>[...WB.f[s].contentDocument.querySelectorAll('.rail .pts')].map(x=>+x.textContent).join()===now.join())),'  the rail shows the new score on every phone');
     if(r===4){const g=L.find(s=>s!=='a'&&s!==seat(H().sel));WB.c('a','#hnext');await sync('play');WB.c(g,'#mleave');await WB.SL(60);const b=[...WB.f[g].contentDocument.querySelectorAll('[data-ls]')][0];b&&b.click();ok(await WB.until(()=>H().players.length===L.length-1),'  a player leaves mid-game, the table plays on');L.splice(L.indexOf(g),1);continue}
     WB.c('a','#hnext')}
   ok(await sync('end'),'final screen on every phone');await WB.SL(200);ok(L.every(s=>WB.q(s,'.pod')),'podium on every phone');ok(WB.t('a').H.log.length===6,'six rounds logged');
