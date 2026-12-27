@@ -1454,7 +1454,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 @media (max-width:899px){body:has(.whob) #props .pbeer{opacity:0}#props .pbeer{transition:opacity .4s}}
 @media (max-width:899px) and (max-height:780px){.stage .wcard .card.win{padding:18px 15px 32px}}@media (max-width:899px) and (max-height:600px){.stage .wcard .card.win{padding:13px 12px 26px}}
 /* the shortest phones, and small ones inside a browser: the little Chat over your hand gives its label up for bigger words, and your locked in play starts from a bigger size */
-@media (max-width:899px) and (max-height:620px){.handstage .table{min-height:158px!important}.handstage .table>.card:not(.pile){padding:8px 8px 9px;font-size:14px}.handstage .table>.card:not(.pile)>.tag{display:none}.handstage .table>.card:not(.pile):has(>.ico){padding-bottom:22px}.hand{padding-top:30px}.waits .table.big>.card:not(.pile){font-size:20px;padding:12px 12px 28px;flex-basis:clamp(150px,calc((var(--vh) - 372px)*.714),200px)!important}}
+@media (max-width:899px) and (max-height:620px){.handstage .table{min-height:clamp(136px,calc(var(--vh) - 414px),158px)!important}.hand>.reply{padding-left:12px;padding-right:10px}.handstage .table>.card:not(.pile){padding:8px 8px 9px;font-size:14px}.handstage .table>.card:not(.pile)>.tag{display:none}.handstage .table>.card:not(.pile):has(>.ico){padding-bottom:22px}.hand{padding-top:30px}.waits .table.big>.card:not(.pile){font-size:20px;padding:12px 12px 28px;flex-basis:clamp(150px,calc((var(--vh) - 372px)*.714),200px)!important}.waits:has(.whob) .table.big>.card:not(.pile){flex-basis:clamp(126px,calc((var(--vh) - 366px)*.714),190px)!important}}
 /* the clock strip down the right side of the screen */
 .strip .top{padding-right:var(--sr)!important}.strip .rbar{margin-right:calc(var(--sr) - 16px)!important}.strip .rail{padding-right:calc(var(--sr) - 14px)!important}
 .strip #props .ppat{right:var(--sr)}.strip #props .pdom{right:calc(var(--sr) + 8px);top:calc(35.4dvh - var(--dw)*.6)}
@@ -5125,7 +5125,7 @@ function fitCards(){try{if(!app.querySelectorAll)return;try{stripSet();fitName()
   if(f===undefined){const base=parseFloat(getComputedStyle(c).fontSize)||16,st=c.style;
     const fx=st.flex,wd=st.width,ok=z=>{st.fontSize=z+"px";st.setProperty("aspect-ratio","auto","important");st.setProperty("flex","none","important");st.width=w+"px";st.alignSelf="flex-start";const h=c.offsetHeight;return h<=H+1};
     f=0;const cap=wordCap(c,base);if(cap<base||!ok(base)){let lo=8,hi=Math.max(8.25,cap);if(cap<base&&ok(cap))lo=hi;else for(let k=0;k<6;k++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}f=Math.floor(lo*4)/4}
-    for(let k=0;k<7&&(f||base)>8.5&&wordBroke(c);k++){f=Math.max(8,Math.floor((f||base)*.95*4)/4);ok(f)}
+    for(let k=0;k<14&&(f||base)>8.25&&wordBroke(c);k++){f=Math.max(8,Math.floor((f||base)*.95*4)/4);ok(f)}
     st.removeProperty("aspect-ratio");st.removeProperty("flex");st.flex=fx;st.width=wd;st.alignSelf="";st.fontSize="";if(FITC.size>600)FITC.clear();FITC.set(key,f)}
   if(f)c.style.fontSize=f+"px";c.toggleAttribute("data-tight",f===8)});
   app.querySelectorAll(".rail .msc b").forEach(b=>{b.style.fontSize="";const w=b.clientWidth,n=b.scrollWidth;if(w&&n>w+1)b.style.fontSize=Math.max(9.5,parseFloat(getComputedStyle(b).fontSize)*w/(n+1)).toFixed(1)+"px"})}catch(e){}}
@@ -5480,7 +5480,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="39048846e8e4";
+const REL="eb80473c2899";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
