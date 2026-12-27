@@ -981,6 +981,7 @@ input[type=text]:focus{border-color:var(--gold);outline:none}
 /* the back of every card: one painted sign */
 .cback,.pback{position:absolute;inset:0;border-radius:inherit;display:grid!important;place-items:center;text-align:center;font:400 1em/.92 WysSign,Impact,sans-serif;color:var(--gold);text-shadow:.06em .06em 0 #00702f,.12em .12em 0 #000;
  background:radial-gradient(closest-side,#0b0d0b 57%,#FED100 58% 61%,transparent 62%) 50% 50%/86% 62% no-repeat,conic-gradient(from 0deg at 50% 50%,rgba(254,209,0,.0) 0) ,repeating-conic-gradient(from 0deg at 50% 50%,#0f8f47 0 7.5deg,#0a6d35 7.5deg 15deg);box-shadow:inset 0 0 0 6px #0b0d0b,inset 0 0 0 8.5px rgba(254,209,0,.85)}
+.pile .pback{color:var(--gold);opacity:1;letter-spacing:0;border:0}
 .cback>span{transform:rotate(-7deg)}
 .jcard .cback{font-size:clamp(28px,8.6vw,40px)}
 .pile .pcard{background:#0b0d0b;border:0;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.5),0 9px 16px rgba(0,0,0,.5)}
@@ -1081,8 +1082,8 @@ body.inround[data-ph=play] .stage,body.inround[data-ph=judge] .stage{min-height:
 .table>.card .tag{left:12px;bottom:9px}
 .table>.pile{--pw:92px}.table>.pile .pcard{width:92px;height:129px;margin:-64.5px 0 0 -46px}
 .hint{text-align:center;margin:6px 0 0;font-weight:700;color:var(--cream);text-shadow:0 1px 4px rgba(0,0,0,.8);min-height:20px;flex:none}
-.hand{align-items:flex-start;flex:none;gap:0;padding:26px calc(50vw - var(--hw)/2) 22px;margin:0 -16px;scroll-snap-type:x proximity;scroll-padding-inline:0}
-.hand>.reply{flex:0 0 var(--hw);margin:0 -3px;scroll-snap-align:center!important;font-size:clamp(14.5px,4.2vw,17.5px);line-height:1.24;padding:15px 13px 32px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;rotate:var(--ar,0deg)!important;translate:0 var(--ay,0px);transform-origin:50% 120%!important;transition:transform .3s var(--back),border-color .15s,box-shadow .2s}
+.hand{align-items:flex-start;flex:none;gap:0;padding:50px calc(50vw - var(--hw)/2) 22px;margin:-24px -16px 0;position:relative;z-index:31;pointer-events:none;scroll-snap-type:x proximity;scroll-padding-inline:0}
+.hand>.reply{pointer-events:auto;flex:0 0 var(--hw);margin:0 -3px;scroll-snap-align:center!important;font-size:clamp(14.5px,4.2vw,17.5px);line-height:1.24;padding:15px 13px 32px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;rotate:var(--ar,0deg)!important;translate:0 var(--ay,0px);transform-origin:50% 120%!important;transition:transform .3s var(--back),border-color .15s,box-shadow .2s}
 .hand>.reply.sel{transform:translateY(-16px) scale(1.05);z-index:5;border-color:var(--gold);box-shadow:0 0 0 4px rgba(254,209,0,.5),0 20px 34px rgba(0,0,0,.5)}
 .hand>.reply.sel::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%) 120% 0/260% 100% no-repeat;animation:sheen .6s ease-out forwards;pointer-events:none}
 @keyframes sheen{to{background-position:-60% 0}}
@@ -1115,7 +1116,7 @@ body.inround .jstage .note,body.inround .jhint{background:none;padding:0;text-sh
 @keyframes backgone{0%,49.9%{opacity:1;transform:scaleX(-1)}50%,100%{opacity:0;visibility:hidden}}
 .jcard.flnow .fw{animation:slot .34s calc(var(--fd,0ms) + 470ms + var(--q,0)*260ms + var(--wi,0)*34ms) cubic-bezier(.2,1.35,.4,1) both}
 @keyframes slot{0%{opacity:0;transform:translateY(-34px) scale(2.1) rotate(-7deg)}55%{opacity:1}100%{opacity:1;transform:none}}
-.jpickrow{margin:0;min-height:60px}.jpickrow .pickbtn{width:var(--jw);max-width:none;font:400 25px/1 WysSign,Impact,sans-serif;border-radius:18px;padding:17px 18px 12px}
+.jpickrow{margin:0;min-height:60px}.jpickrow .pickbtn{flex:0 0 auto;width:var(--jw);max-width:none;font:400 25px/1 WysSign,Impact,sans-serif;border-radius:18px;padding:17px 18px 12px}
 .jpickrow .flipb{background:linear-gradient(#0aa04a,#00843D 60%,#00763a);color:#fff;box-shadow:0 5px 0 #00532a,0 12px 22px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.28)}
 .jpickrow .pickbtn.gold{animation:goldin .5s var(--back)}#app.still .jpickrow .pickbtn.gold{animation:none}
 @keyframes goldin{from{transform:scale(.8)}}
@@ -1173,11 +1174,11 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
 .ctip h3{font:400 25px/1 WysSign,Impact,sans-serif;color:#0b0d0b;margin:6px 0 8px}.ctip p{color:#2b281f}.ctip .hstep{color:#6b6350;opacity:1}
 .ctip .btn.ghost{color:#2b281f;background:none;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25);-webkit-backdrop-filter:none;backdrop-filter:none}
 /* short phones: Safari with its bars showing */
-@media (max-height:700px){.rail .av{width:33px;height:33px}.rail .pts{top:26px}.rail{margin-bottom:4px}.reads{gap:14px}.passer .av.huge{width:88px;height:88px}.wonstage{gap:8px}.top{margin-bottom:0}.rbar{margin-bottom:4px}:root{--jw:min(78vw,350px,calc((100dvh - 246px)*.714))}.fan{min-height:170px}.handstage .table{min-height:158px}.table>.card{max-width:128px}.hand{padding-top:22px;padding-bottom:18px}.mode{min-height:68px}}
+@media (max-height:700px){.rail .av{width:33px;height:33px}.rail .pts{top:26px}.rail{margin-bottom:4px}.reads{gap:14px}.passer .av.huge{width:88px;height:88px}.wonstage{gap:8px}.top{margin-bottom:0}.rbar{margin-bottom:4px}:root{--jw:min(78vw,350px,calc((100dvh - 246px)*.714))}.fan{min-height:140px}.fan .card{font-size:13.5px}.tagline{margin-top:10px;font-size:14px}.modes{gap:9px}.homebar{padding-top:8px}.homebar .btn{min-height:42px;padding:8px 14px}.handstage .table{min-height:158px}.table>.card{max-width:128px}.hand{padding-top:44px;margin-top:-22px;padding-bottom:18px}.mode{min-height:68px}}
 /* a laptop or a TV: the whole table, the whole hand */
 @media (min-width:900px){
  #app{max-width:640px}
- body.inround #app{max-width:1180px}
+ body.inround #app{max-width:1400px}
  body[data-scr=home] #app{max-width:1120px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto auto 1fr;column-gap:56px;align-items:center}
  body[data-scr=home] .top{grid-column:1/3}
  body[data-scr=home] .logo-wrap{grid-column:1;grid-row:3}body[data-scr=home] .grow{display:none}
@@ -1188,13 +1189,13 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
  .logo .l1{font-size:92px}.logo .l2{font-size:128px}
  body.inround .bar{justify-content:center}body.inround .bar .btn:not(.small){flex:0 1 340px}
  .rail .seatc{max-width:118px}.rail .av{width:50px;height:50px}.rail .pts{top:42px;margin-left:12px}.rail .msc{font-size:14px}.rail .crn{width:34px;margin-left:-17px;top:-9px}.rail .tick{margin-left:-34px;width:22px;height:22px}
- .table>.card{flex-basis:200px;max-width:200px;font-size:19px;padding:18px 18px 38px}
+ .table>.card{flex-basis:min(230px,calc((100dvh - 560px)*.68));max-width:none;font-size:clamp(14px,2.2dvh,20px);padding:15px 16px 32px}
  .table>.card.hero,.table.big>.card{flex-basis:260px;max-width:260px;font-size:24px}
  .waits .table.big{min-height:390px}.waitl{width:460px}
  .table>.pile{--pw:128px}.table>.pile .pcard{width:128px;height:179px;margin:-89.5px 0 0 -64px}.table .pback{font-size:21px}
- .handstage .table{max-height:none;min-height:260px;width:min(100%,900px);margin:0 auto}
- .hand{--hw:min(172px,calc(27dvh*.714));justify-content:center;padding:44px 0 34px;margin:0;overflow:visible}
- .hand>.reply{margin:0 calc((1080px - 10*var(--hw))/18*.5);margin-inline:min(0px,calc((min(1080px,100vw - 80px) - 10*var(--hw))/20));font-size:16.5px}
+ .handstage .table{max-height:none;min-height:0;width:min(100%,900px);margin:0 auto}
+ .hand{--hw:min(172px,calc(27dvh*.714));justify-content:center;padding:34px 0 40px;margin:0;overflow:visible;pointer-events:auto}
+ .hand>.reply{margin-inline:min(0px,calc((min(1330px,100vw - 130px) - 10*var(--hw))/20));font-size:16.5px}
  .hand>.reply:hover{z-index:6;transform:translateY(-22px) scale(1.08)}.hand>.reply.sel{transform:translateY(-34px) scale(1.1)}
  .jstrip{margin:0 auto;padding-inline:calc((100% - var(--jw))/2)}
  :root{--jw:min(400px,calc((100dvh - 330px)*.714));--ww:min(330px,calc((100dvh - 420px)*.714))}
@@ -1205,6 +1206,9 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
 }
 @media (min-width:900px) and (max-height:760px){.rail .av{width:42px;height:42px}.rail .pts{top:34px}.waits .table.big{min-height:300px}}
 @media (prefers-reduced-motion:reduce){.logo i,.hero .w{opacity:1}}
+
+.fan .dnew{animation:deal .5s 2.5s var(--back) both!important}
+.fan .r1{z-index:1}.fan .dplay{z-index:3}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -2569,7 +2573,7 @@ let SCO={},LPL=-1;
    (scrollHeight past clientHeight), so text clipped inside a card that
    still holds its shape counts as too long. After two type steps a card
    that still doesn't fit grows (fitgrow) rather than clip its words. */
-const cardOver=c=>{const w=c.offsetWidth,lim=w*1.42+2;return c.offsetHeight>lim||(c.scrollHeight||0)>(c.clientHeight||0)+1};
+const cardOver=c=>{const w=c.offsetWidth;if(c.classList.contains("jcard")){if(c.classList.contains("down"))return false;const s=c.querySelector(".jsent");if(s&&s.offsetHeight){const g=getComputedStyle(c);return s.offsetHeight+parseFloat(g.paddingTop)+parseFloat(g.paddingBottom)+12>w*1.4+2}}const lim=w*1.42+2;return c.offsetHeight>lim||(c.scrollHeight||0)>(c.clientHeight||0)+1};
 function fitCards(){try{if(!app.querySelectorAll)return;app.querySelectorAll(".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard").forEach(c=>{c.classList.remove("fit1","fit2","fitgrow");const w=c.offsetWidth;if(!w)return;
   c.classList.remove("fitwide");if(cardOver(c)){c.classList.add("fit1");if(cardOver(c)){c.classList.remove("fit1");c.classList.add("fit2");if(cardOver(c)&&c.matches&&c.matches(".table>.card")){c.classList.add("fitwide");}if(cardOver(c))c.classList.add("fitgrow")}}})}catch(e){}}
 /* fixed42: leave at any time (with a Sure? step mid-game), keep the phone
@@ -4052,7 +4056,7 @@ vec3 beachSky(vec2 q){
   c+=rgb(255.,170.,70.)*exp(-d*4.6)*.85;c+=rgb(255.,220.,150.)*exp(-d*13.)*.5;
   float ang=atan(s.y,s.x);float ray=pow(.5+.5*sin(ang*17.+T*.07+sin(ang*5.-T*.05)*2.),3.);
   c+=rgb(255.,170.,90.)*ray*exp(-d*2.6)*.13*smoothstep(.0,.1,q.y);
-  c=mix(c,rgb(255.,238.,186.),smoothstep(.112,.104,d));
+  c=mix(c,mix(rgb(420.,372.,250.),rgb(400.,280.,130.),smoothstep(.05,-.09,s.y)),smoothstep(.114,.103,d));
   return c;}
 vec3 beach(vec2 q){
   if(q.y>=0.)return beachSky(q);
@@ -4113,7 +4117,7 @@ void main(){
     vec2 e=vec2(px,(py-.60)*.80);float r=length(e);float an=atan(e.y,e.x);
     float ring=smoothstep(.006,.0,abs(r-.40)-.007)+smoothstep(.005,.0,abs(r-.365)-.0022);
     float rays=smoothstep(.0,.06,r-.125)*smoothstep(.0,.05,.335-r)*smoothstep(.12,.0,abs(fract(an/6.2832*16.)-.5)-.17);
-    wood=mix(wood,rgb(218.,164.,26.),ring*.44*worn);wood=mix(wood,rgb(10.,104.,58.),rays*.40*worn);
+    wood=mix(wood,rgb(218.,164.,26.),ring*.44*mix(.6,1.,worn));wood=mix(wood,rgb(10.,104.,58.),rays*.40*worn);
     vec3 key=W.x*rgb(255.,236.,196.)+W.y*rgb(255.,176.,118.)+W.z*mix(rgb(214.,140.,255.),rgb(255.,190.,96.),.45);
     vec2 lp=(uv-vec2(.5,.54))*vec2(ax,1.);float pool=exp(-dot(lp,lp)*3.6);
     c=wood*key*(.34+1.05*pool*(1.+.35*E+.18*B));
@@ -4396,10 +4400,10 @@ function oneRail(){if(!S||!S.players)return "";const R=S.R||{},pl=/^(read|pass|h
 function railBar(r,t){return t>0?`<div class="rbar" aria-hidden="true"><i style="width:${Math.min(100,100*(r+1)/t).toFixed(1)}%"></i></div>`:""}
 
 /* ---- home: the title lands, then the game plays itself ---- */
-let homeStep="home";const DEMO=[["Granny cure fi every sickness: ___","Vicks fi fever, heartbreak an exam","Bush tea weh wake up duppy"]];
-function demoDeck(){if(DEMO.x)return DEMO;DEMO.x=1;try{const one=shuffle(DECK.chat.filter(c=>blanks(c)===1&&c.length<50)).slice(0,5),rp=shuffle(DECK.reply.filter(r=>r.length<30));one.forEach((c,i)=>DEMO.push([c,rp[i*2],rp[i*2+1]]))}catch(e){}return DEMO}
+let homeStep="home";const DEMO=[["Granny cure fi every sickness: ___","Vicks fi fever, heartbreak an exam","Bush tea weh wake up duppy",""]];
+function demoDeck(){if(DEMO.x)return DEMO;DEMO.x=1;try{const one=shuffle(DECK.chat.filter(c=>blanks(c)===1&&c.length<44)).slice(0,5),rp=shuffle(DECK.reply.filter(r=>r.length<28));one.forEach((c,i)=>DEMO.push([c,rp[i*3],rp[i*3+1],rp[i*3+2]]))}catch(e){}return DEMO}
 let demoI=0,demoT=0;
-function demoHTML(i){const [c,a,b]=DEMO[i%DEMO.length];return `<div class="card chat" data-demo="${i}">${compose(c,[a]).replace('class="fill"','class="fill dfill"')}<span class="tag">Chat</span></div><div class="card reply r1 dplay"><span class="atext">${esc(a)}</span><span class="tag">Reply</span></div><div class="card reply r2"><span class="atext">${esc(b)}</span><span class="tag">Reply</span></div>`}
+function demoHTML(i){const [c,a,b,n]=DEMO[i%DEMO.length];return `<div class="card chat" data-demo="${i}">${compose(c,[a]).replace('class="fill"','class="fill dfill"')}<span class="tag">Chat</span></div><div class="card reply r1 dnew"><span class="atext">${esc(n||b)}</span><span class="tag">Reply</span></div><div class="card reply r1 dplay"><span class="atext">${esc(a)}</span><span class="tag">Reply</span></div><div class="card reply r2"><span class="atext">${esc(b)}</span><span class="tag">Reply</span></div>`}
 if(typeof setInterval==="function"&&typeof window!=="undefined"&&!window.__noClock)setInterval(()=>{try{if(S||M||homeStep!=="home"||document.hidden||reduceMo())return;const f=app.querySelector(".fan");if(!f||Date.now()-demoT<5600)return;demoT=Date.now();demoI++;demoDeck();f.classList.add("swapout");setTimeout(()=>{const g=app.querySelector(".fan");if(g){g.classList.remove("swapout","deal");g.innerHTML=demoHTML(demoI);g.classList.add("again")}},420)}catch(e){}},300);
 const logoHTML=()=>{let k=0;const w=t=>[...t].map(c=>c===" "?" ":`<i style="--i:${k++}">${c}</i>`).join("");return `<div class="logo-wrap"><h1 class="logo" aria-label="Weh Yuh Seh?"><span class="l1" aria-hidden="true">${w("Weh Yuh")}</span><span class="l2" aria-hidden="true">${w("Seh?")}</span></h1><p class="tagline">The Jamaican party card game</p>${REVIEW_TOOLS?`<p class="note buildtag">Test build ${BUILD}</p>`:""}</div>`};
 function vSetup(){
@@ -4591,10 +4595,10 @@ function hostSelPicker(d){if(!M||M.role!=="host"||d.sel===myPid||["write","play"
   return `<details class="panel hsel"${hselOpen?" open":""}><summary>Selecta gone quiet?</summary><p class="note">Hand the reading to someone else. The round starts over with the same Chat.</p><div class="chips">${o.map(p=>`<button class="chip" data-hsel="${esc(p[0])}">${esc(p[1])}</button>`).join("")}</div></details>`}
 TOURS.judge=[{s:"[data-strip]",h:"Turn them over",t:"Every Reply comes up face down. Turn one, read it out loud, let the table laugh, then go to the next."},{s:".jpickrow",h:"Then pick",t:"Once they’re all up, swipe back to the funniest one and tap Pick."}];
 TOURS.hand[1].t="Swipe through your hand. Tap the one you want and Play it, or flick it straight up to the pile.";
-let SCK="";
+let SCK="",HSK="";
 let PN={k:"",n:0},WK="",AK="";
 function afterRender(fresh){afterRender0(fresh);try{
-  const h=app.querySelector(".hand");if(h&&h.children&&h.addEventListener){arc(h);h.addEventListener("scroll",()=>arc(h),{passive:true})}
+  const h=app.querySelector(".hand");if(h&&h.children&&h.addEventListener){const w=h.clientWidth;if(w&&window.innerWidth<900){const mid=k=>{const c=h.children[k];return c?c.offsetLeft+c.offsetWidth/2-w/2:0};if(fresh)h.scrollLeft=mid(1);else{const q=[...h.children].findIndex(c=>c.classList.contains('sel'));const sk=popKey;if(q>-1&&sk!==HSK){try{h.scrollTo({left:mid(q),behavior:'smooth'})}catch(e){}}HSK=sk}}arc(h);h.addEventListener("scroll",()=>arc(h),{passive:true})}
   const d=M&&M.st,scr=S&&S.screen,cl=document.body.classList;
   const ph=d?d.ph:S&&S.R?(scr==="reveal"||scr==="pick"?"judge":scr==="won"?"won":scr==="end"?"end":"play"):"home";
   if(document.body.dataset){document.body.dataset.ph=ph;document.body.dataset.scr=d?(d.ph==="play"?(d.sel===myPid?"sel":document.querySelector(".hand")?"hand":"wait"):d.ph):(scr||homeStep)}
