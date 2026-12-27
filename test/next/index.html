@@ -1503,7 +1503,7 @@ let tapSw=null;
 
 
 
-const chatHTML = c => esc(rvDisp(c,"Chat")).replace(/___((?:[.,!?;:”’)…]|&quot;|&#39;)*)/g,(m,p)=>p?'<span class="nb"><span class="blank"></span>'+p+'</span>':'<span class="blank"></span>');
+const chatHTML = c => esc(rvDisp(c,"Chat")).replace(/((?:[“‘(]|&quot;)*)___((?:[.,!?;:”’)…]|&quot;|&#39;)*)/g,(m,o,p)=>o||p?'<span class="nb">'+o+'<span class="blank"></span>'+p+'</span>':'<span class="blank"></span>');
 const app = document.getElementById('app');
 let lastScr=null;
 const buzz = ms => {try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)navigator.vibrate?.(ms)}catch(e){}};
