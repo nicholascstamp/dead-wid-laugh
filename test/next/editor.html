@@ -1459,14 +1459,14 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .rved,.wk .rved,.mini .rvrow .rved{display:inline-grid;place-items:center;width:28px;min-width:28px;height:28px;padding:0;line-height:1;font-size:14px;border-radius:50%;background:#14131b;color:#f6efdc;border:2px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.5);box-sizing:border-box}.rved .rvl{display:none!important}.rved.rvr{background:#f6efdc;color:#14131b}
 .card>.rved{position:absolute;left:auto!important;right:-13px;top:-13px;bottom:auto;margin:0!important;transform:none!important;z-index:7}
 .hand .card>.rved{right:8px;top:auto;bottom:8px}.handstage .table>.card:not(.pile)>.rved{right:-24px;top:-14px}
-.wcard .rvrow{left:auto!important;right:-13px;top:-13px;bottom:auto;transform:none!important;gap:4px}
+.jcard>.rvrow{left:auto!important;right:10px;bottom:8px;transform:none!important}.wcard .rvrow{left:auto!important;right:-13px;top:-13px;bottom:auto;transform:none!important;gap:4px}
 .mini .rvrow .rved,.wk .rved{width:22px;min-width:22px;height:22px;font-size:11px}
 .rved::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 /* the reader's face never stands on the beer */
 @media (max-width:899px){body:has(.whob) #props .pbeer{opacity:0}#props .pbeer{transition:opacity .4s}}
 @media (max-width:899px) and (max-height:780px){.stage .wcard .card.win{padding:18px 15px 32px}}@media (max-width:899px) and (max-height:600px){.stage .wcard .card.win{padding:13px 12px 26px}}
 /* the shortest phones, and small ones inside a browser: the little Chat over your hand gives its label up for bigger words, and your locked in play starts from a bigger size */
-@media (max-width:899px) and (max-height:620px){.handstage .table{min-height:clamp(136px,calc(var(--vh) - 414px),158px)!important}.hand>.reply{padding-left:12px;padding-right:10px}.handstage .table>.card:not(.pile){padding:8px 8px 9px;font-size:14px}.handstage .table>.card:not(.pile)>.tag{display:none}.handstage .table>.card:not(.pile):has(>.ico){padding-bottom:22px}.hand{padding-top:30px}.waits .table.big>.card:not(.pile){font-size:20px;padding:12px 12px 28px;flex-basis:clamp(150px,calc((var(--vh) - 372px)*.714),200px)!important}.waits:has(.whob) .table.big>.card:not(.pile){flex-basis:clamp(126px,calc((var(--vh) - 366px)*.714),190px)!important}}
+@media (max-width:899px) and (max-height:620px){.handstage .table{min-height:clamp(136px,calc(var(--vh) - 414px),158px)!important}.hand>.reply{padding-left:12px;padding-right:10px}.jstrip .jcard{padding:14px 13px 34px}.stage>.card.hero{padding:13px 13px 28px!important}body:has(.whob) .rail .msc i{display:none!important}.handstage .table>.card:not(.pile){padding:8px 8px 9px;font-size:14px}.handstage .table>.card:not(.pile)>.tag{display:none}.handstage .table>.card:not(.pile):has(>.ico){padding-bottom:22px}.hand{padding-top:30px}.waits .table.big>.card:not(.pile){font-size:20px;padding:12px 12px 28px;flex-basis:clamp(150px,calc((var(--vh) - 372px)*.714),200px)!important}.waits:has(.whob) .table.big>.card:not(.pile){flex-basis:clamp(126px,calc((var(--vh) - 366px)*.714),190px)!important}}
 /* the clock strip down the right side of the screen */
 .strip .top{padding-right:var(--sr)!important}.strip .rbar{margin-right:calc(var(--sr) - 16px)!important}.strip .rail{padding-right:calc(var(--sr) - 14px)!important}
 .strip #props .ppat{right:var(--sr)}.strip #props .pdom{right:calc(var(--sr) + 8px);top:calc(35.4dvh - var(--dw)*.6)}
@@ -5565,7 +5565,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="d67c57cf50c5";
+const REL="547f20f94108";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
