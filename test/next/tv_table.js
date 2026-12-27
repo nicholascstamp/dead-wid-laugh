@@ -8,7 +8,7 @@ WB.tvbus=()=>{const rooms={};let seq=0;WB.tvGot=[];return {rooms,join:async(name
     emit:async(e,d)=>{const t=JSON.stringify(d);WB.big=Math.max(WB.big||0,t.length);if(e==='st'||e==='tv')R.last[e]=t;for(const p of R.peers.values())if(p!==me)setTimeout(()=>{if(R.peers.has(p.id))put(p,e,t)},15)},
     presence:async o=>{for(const k in o){if(o[k]===null)delete me.presence[k];else me.presence[k]=JSON.parse(JSON.stringify(o[k]))}me.at=++seq;fire('pid' in o||'tv' in o?[id]:[],[])},
     peers:()=>list(me),leave:async()=>{me.kill()}}}}};
-WB.tvopen=async(sha,o)=>{o=o||{};WB.err=[];WB.out=[];WB.big=0;WB.wipe();if(sha!=='keep'){WB.raw=await (await fetch(RAW+'editor.html')).text();WB.sha=sha}WB.html=WB.inst(WB.raw);window.__bus=WB.tvbus();
+WB.tvopen=async(sha,o)=>{o=o||{};WB.err=[];WB.out=[];WB.big=0;WB.wipe();sessionStorage.clear();if(sha!=='keep'){WB.raw=await (await fetch(RAW+'editor.html')).text();WB.sha=sha}WB.html=WB.inst(WB.raw);window.__bus=WB.tvbus();
   const n=o.names||['Ann','Bea','Cy'],L=['a','b','c','d','e','f','g','h','i'].slice(0,n.length);const S=L.map((s,i)=>({seat:s,w:o.pw||330,h:o.ph||700,store:WB.PS(n[i],{rounds:o.rounds||4,timer:!!o.timer})}));
   S.unshift({seat:'t',w:o.tw||1280,h:o.th||720,store:{'wys-mute':true}});if(o.two)S.push({seat:'u',w:480,h:270,store:{'wys-mute':true}});WB.open(S);await WB.SL(700);
   for(const s of L)WB.c(s,'[data-hs=many]');await WB.SL(100);WB.c('a','#host');await WB.until(()=>WB.t('a').M.st);WB.code=WB.t('a').H.code;WB.L=L;return WB.code};
@@ -31,7 +31,7 @@ WB.tvsuite=async(sha,o)=>{o=Object.assign({two:1,rounds:4},o||{});const ok=(c,m)
   await WB.tvjoin('u');ok(await WB.until(()=>st('u')&&st('c').tv===2),'a second TV watches the same room');
   await WB.until(()=>WB.q('a','#hstart:not(:disabled)'));WB.c('a','#hstart');const all=['a','b','c','t','u'],sync=ph=>WB.until(()=>all.filter(s=>WB.f[s]&&!WB.off[s]).every(s=>st(s)&&st(s).ph===ph&&(ph==='end'||st(s).r===H().round)),9000);WB.off={};
   for(let r=0;r<o.rounds;r++){ok(await sync('play'),'round '+(r+1)+' on every phone and both TVs');const sel=WB.seat(H().sel),ot=WB.L.filter(s=>s!==sel);
-    ok(!!WB.q('t','.card.hero')&&WB.f.t.contentDocument.querySelectorAll('.rail .seatc').length===3&&!WB.q('t','.hand,[data-mcard],.bar .btn'),'  TV: the Chat, three faces, no hand and nothing to press');
+    ok(!!WB.q('t','.card.hero')&&WB.f.t.contentDocument.querySelectorAll('.rail .seatc').length===3&&!WB.q('t','.hand,[data-mcard],.bar button'),'  TV: the Chat, three faces, no hand and nothing to press');
     const nr=ot.find(near),fu=ot.find(s=>!near(s));if(nr){const tb=WB.q(nr,'.handstage>.table');ok(tb&&!tb.offsetWidth&&WB.q(nr,'.hand').offsetWidth>0,'  hand-only phone: just the hand')}if(fu)ok(WB.q(fu,'.handstage>.table').offsetWidth>0,'  full phone: table and hand');
     if(r===0)ok(T('b').ev('fx()')===null&&T('b').ev('musicPhase()')===null&&T('t').ev('musicPhase()')==='play','  the hand-only phone is quiet, the TV carries the music');
     await WB.throwIn(ot[0],1);ok(await WB.until(()=>st('t').in.length===1&&WB.f.t.contentDocument.querySelectorAll('.pile .pcard').length===1),'  a thrown card lands on the TV');

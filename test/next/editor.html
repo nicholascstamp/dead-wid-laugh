@@ -1373,8 +1373,8 @@ body[data-ph=review] .rvcardcut{opacity:.5}
 body.inround[data-ph=play] #props{opacity:1;transition:opacity .8s .5s}
 body:not(.gl) #props{display:none}
 #props svg{position:absolute;overflow:visible}#props .pl{font-family:WysSign,Impact,sans-serif;font-weight:400}
-#props .pbeer{height:min(24dvh,190px);left:max(-4px,calc(50vw - 240px));top:25dvh}
-#props .pdom{width:min(23vw,104px);right:max(6px,calc(50vw - 240px));top:37dvh}
+#props .pbeer{height:min(20.5dvh,176px);left:max(0px,calc(50vw - 240px));top:20.5dvh}
+#props .pdom{width:min(23vw,104px);right:max(6px,calc(50vw - 240px));top:33dvh}
 #props .ppat{width:min(25vw,108px);right:max(4px,calc(50vw - 236px));top:21.4dvh}
 @media (max-height:660px){#props .pbeer{display:none}}@media (max-height:600px) and (max-width:899px){#props .ppat{display:none}}
 @media (max-width:899px){body[data-scr=sel] #props .ppat{opacity:0}}#props .ppat{transition:opacity .4s}
@@ -1413,6 +1413,9 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 
 @media (max-width:339px){.top .pill{padding:9px 8px;font-size:11px;letter-spacing:-.01em}.top .pill .live{margin-right:3px}}
 .flyer .flyback{inset:-4px;z-index:5;opacity:0;background-color:#0b0d0b;box-shadow:inset 0 0 0 4px #0b0d0b,inset 0 0 0 6px rgba(254,209,0,.85)}
+/* waiting on a phone: the Chat sits low, so the island lies open on the table above it */
+@media (max-width:899px) and (min-height:690px){body[data-ph=play] .stage.waits{justify-content:flex-start}.stage.waits .table.big{margin-top:auto!important;flex:none}.stage.waits .waitl2{margin-bottom:6px}}
+.nw{display:none}@media (max-width:479px){.top:has(.tvsw) .lw{display:none}.top:has(.tvsw) .nw{display:inline}}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(24*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -4501,7 +4504,7 @@ vec4 plank(vec2 uv){float d=1.-uv.y,a=A;
     float worn=smoothstep(.34,.62,fb(vec2(px*9.,py*9.)+4.)+gr*.25);
     return vec4(wood,worn);}
 void main(){vec2 i=1./R,c=gl_FragCoord.xy;gl_FragColor=(plank((c+vec2(-.125,-.375))*i)+plank((c+vec2(.375,-.125))*i)+plank((c+vec2(.125,.375))*i)+plank((c+vec2(-.375,.125))*i))*.25;}`;
-const FRAG_TOP=`precision highp float;uniform vec2 R,L;uniform float C,G,T,I;uniform vec2 J;uniform vec3 W;uniform sampler2D lo,wd,jm;
+const FRAG_TOP=`precision highp float;uniform vec2 R,L;uniform float C,G,T,I;uniform vec3 J,W;uniform sampler2D lo,wd,jm;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 vec3 rgb(float r,float g,float b){return vec3(r,g,b)/255.;}
 float k0(float o,float j){return clamp(o*1.6/j*2.6,0.,.30);}
@@ -4511,8 +4514,8 @@ void main(){vec2 uv=gl_FragCoord.xy/R;float a=R.x/R.y,yt=mix(-.35,.795,C),m=1.5/
     vec3 sky=texture2D(lo,vec2(uv.x,max(uv.y,yt+m))).rgb;c=sky;
     if(uv.y<yt+o){
       float d=clamp((yt-uv.y)/max(yt,.05),0.,1.);vec4 w=texture2D(wd,vec2(uv.x,1.-d));vec3 wood=w.rgb;float win=clamp(G*1.6,0.,1.);
-      float s=mix(1.42,.94,pow(d,.8)),px=(uv.x-.5)*a*s,py=log(1.+d*2.4)*1.15;/* the island, inlaid in the wood: its real coast in brass, a finer line just inside it, the land a shade warmer. J is half its width and where it sits */
-      vec2 e=vec2(px,(py-J.y)*.98)/(J.x*2.24)+.5;float ring=0.,land=0.,fine=0.;
+      float s=mix(1.42,.94,pow(d,.8)),px=(uv.x-.5)*a*s,py=log(1.+d*2.4)*1.15;/* the island, inlaid in the wood: its real coast in brass, a finer line just inside it, the land a shade warmer. J is half its width, where it sits and how flat it lies */
+      vec2 e=vec2(px,(py-J.y)*J.z)/(J.x*2.24)+.5;float ring=0.,land=0.,fine=0.;
       if(e.x>0.&&e.x<1.&&e.y>0.&&e.y<1.){vec4 z=texture2D(jm,e);float q=z.r,g=.10+k0(o,J.x);ring=smoothstep(.80-g,.80+g*.4,q);land=smoothstep(.4,.6,z.g);fine=land*(1.-smoothstep(.0,.07+g*.6,abs(q-.42)));}
       float sweep=smoothstep(.10,.0,abs(e.x-I*1.4+.2)),lit=smoothstep(-.02,.04,I*1.4-.2-e.x);
       wood=mix(wood,wood*rgb(300.,262.,190.),land*.30);wood=mix(wood,rgb(8.,96.,50.),land*mix(.10,.42,win)*mix(.6,1.,w.a));
@@ -4558,7 +4561,8 @@ const SCN=(()=>{
   function bake(){if(strip>=STR)return;const g=gl,h=Math.ceil(wd.h/STR);g.bindFramebuffer(g.FRAMEBUFFER,wd.f);g.viewport(0,0,wd.w,wd.h);g.enable(g.SCISSOR_TEST);g.scissor(0,wd.h-(strip+1)*h,wd.w,h);g.useProgram(PW.p);g.uniform2f(PW.R,wd.w,wd.h);g.uniform1f(PW.A,+wk.split("x")[1]);g.drawArrays(g.TRIANGLES,0,3);g.disable(g.SCISSOR_TEST);strip++}
   function draw(now){const g=gl,T=((now-t0)/1000)%3600,C=st.C*st.C*(3-2*st.C);if(strip<STR){bake();if(st.C>0){bake();bake()}}
     g.bindFramebuffer(g.FRAMEBUFFER,lo.f);g.viewport(0,0,lo.w,lo.h);g.useProgram(PL.p);g.uniform2f(PL.R,lo.w,lo.h);g.uniform2f(PL.S,st.x,st.y);g.uniform1f(PL.T,T);g.uniform1f(PL.C,C);g.uniform1f(PL.E,st.E);g.uniform1f(PL.P,st.P);g.uniform1f(PL.B,st.B);g.uniform1f(PL.G,st.G);g.uniform3f(PL.W,st.w[0],st.w[1],st.w[2]);g.drawArrays(g.TRIANGLES,0,3);
-    g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,cv.width,cv.height);g.useProgram(PT.p);g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,IT);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,wd.t);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,lo.t);g.uniform1i(PT.lo,0);g.uniform1i(PT.wd,1);g.uniform1i(PT.jm,2);{const a=cv.width/cv.height,j=Math.min(.60,.5*a*1.2*.94);g.uniform2f(PT.J,j,a<1?.50:.60);g.uniform1f(PT.I,isl)}
+    g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,cv.width,cv.height);g.useProgram(PT.p);g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,IT);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,wd.t);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,lo.t);g.uniform1i(PT.lo,0);g.uniform1i(PT.wd,1);g.uniform1i(PT.jm,2);{/* wide: dead centre, under the Chat. Tall: as wide as the phone and lower down, so both ends and the south coast show round the Chat */
+      const a=cv.width/cv.height,H=window.innerHeight,f=a<1?Math.max(.44,Math.min(.545,.468+(H-740)*.00045)):.43,d=(f-.205)/.795,s=1.42-.48*Math.pow(d,.8);g.uniform3f(PT.J,a<1?.475*a*s:Math.min(.60,.45*a*s),1.15*Math.log(1+d*2.4),a<1?.70:.88);g.uniform1f(PT.I,isl)}
     g.uniform2f(PT.R,cv.width,cv.height);g.uniform2f(PT.L,lo.w,lo.h);g.uniform1f(PT.C,C);g.uniform1f(PT.G,st.G);g.uniform1f(PT.T,T);g.uniform3f(PT.W,st.w[0],st.w[1],st.w[2]);g.drawArrays(g.TRIANGLES,0,3)}
   function loop(now){raf=0;if(!ok||document.hidden)return;const moving=now<hot;const gap=now-last;const raw=now-rl;rl=now;if(raw>6&&raw<60)base+=(raw<base?.25:.02)*(raw-base);
     if(!moving&&gap<31){raf=requestAnimationFrame(loop);return}
@@ -4993,7 +4997,7 @@ function vEnd(){const list=S.players,hi=Math.max(...list.map(p=>p.score)),tops=l
   <div class="bar endbar">${canTie?'<button class="btn gold" id="tie">Tiebreak</button>':""}<button class="btn ghost small" id="again">New game</button><button class="btn ${canTie?"ghost small":""}" id="rematch">Rematch</button></div>`}
 
 /* ---- phones ---- */
-function mTop(right){const d=M.st;return `<div class="top">${homeBtn()}${callBtn(d)}<span class="tright"><span class="pill"><i class="live ${M.conn?"":"off"}" aria-hidden="true"></i>${right?`${right} · `:""}<b class="rc">${esc((M.code||"").toUpperCase())}</b></span>${tvBtn(d)}${helpBtn()}${soundBtn()}</span></div>${d&&d.t&&/^(play|judge|won|write)$/.test(d.ph)?railBar(d.r,d.t):""}`}
+function mTop(right){const d=M.st;return `<div class="top">${homeBtn()}${callBtn(d)}<span class="tright"><span class="pill"><i class="live ${M.conn?"":"off"}" aria-hidden="true"></i>${right?`${String(right).replace(/^Round (\d+) of (\d+)$/,'<span class="lw">Round </span>$1<span class="lw"> of </span><span class="nw">/</span>$2')} · `:""}<b class="rc">${esc((M.code||"").toUpperCase())}</b></span>${tvBtn(d)}${helpBtn()}${soundBtn()}</span></div>${d&&d.t&&/^(play|judge|won|write)$/.test(d.ph)?railBar(d.r,d.t):""}`}
 const qrBox=u=>{try{return `<div class="qr" role="img" aria-label="Scan to join">${qrSVG(u)}</div>`}catch(e){return ""}};
 let lobN=0;
 function vMLobby(d,inGame){const host=M.role==="host",code=String(d.code).toUpperCase(),url=location.origin+location.pathname+"?room="+String(d.code).toLowerCase(),f=faceMap(d.pl.map(p=>p[0])),nw=d.pl.length>lobN?lobN:99;lobN=d.pl.length;
@@ -5340,7 +5344,7 @@ function honlyView(d){const me=mFace(d,myPid),sel=d.sel,f=(p,x)=>`<div class="hf
 /* ---- the TV itself ---- */
 async function connectTV(code){if(!TVON)return;code=String(code||"").toLowerCase();if(!/^[a-z0-9]{4}$/.test(code))return;
   if(M&&M.rm){try{M.rm.leave&&M.rm!==M.lobby&&M.rm.leave()}catch(e){}}clearInterval(hb);myPid=TVPID;
-  M={role:"tv",code,name:"",st:null,ui:mui(),conn:false,err:"",peers:[],rm:null};try{sessionStorage.setItem(SEAT+"wys-tv",code)}catch(e){}render();
+  M={role:"tv",code,name:"",st:null,ui:mui(),conn:false,err:"",peers:[],rm:null};try{sessionStorage.setItem(SEAT+"wys-tv",code+"|"+Date.now())}catch(e){}render();
   const room=await getRoom();if(!room){M.err="none";render();return}let rm;try{rm=await room.join(ROOM_NS+code,{tv:1})}catch(e){rm=room}if(!M||M.role!=="tv")return;M.rm=rm;M.lobby=room;
   rm.on("tv",msg=>{const d=msg.data;if(!isTV()||!d||typeof d!=="object"||d.code!==M.code)return;M.lastSt=Date.now();if(!hwT)hwT=setInterval(hostWaitTick,1500);hostWaitTick();
     if(M.tvv&&d.ver<=M.tvv&&!(d.ep>(M.tve||0)))return;M.tvv=d.ver;M.tve=d.ep;
@@ -5381,7 +5385,7 @@ const tvJoinBtn=()=>TVON?`<button class="btn ghost small tvjoinb" id="jtv" aria-
 function tvBind(){const j=document.getElementById("jtv");if(j)j.onclick=()=>{const i=document.getElementById("jcode"),c=(i&&i.value||"").toLowerCase();if(!/^[a-z0-9]{4}$/.test(c)){if(i)i.focus();alertNote("Type the four-letter code from the host's phone.");return}tvGo(c)};
   const x=document.getElementById("tvx");if(x)x.onclick=tvLeave;const s=document.getElementById("tvsnd");if(s)s.onclick=()=>{ac();try{AC.resume().then(()=>{syncLobbyMusic();s.hidden=true})}catch(e){}}}
 if(TVON&&typeof window!=="undefined"&&window.addEventListener){window.addEventListener("pointerdown",()=>{if(!isTV())return;ac();setTimeout(()=>{const s=document.getElementById("tvsnd");if(s)s.hidden=!(tvMute()&&!muted());syncLobbyMusic()},250)},true);
-  setTimeout(()=>{try{const c=TVQ.code||sessionStorage.getItem(SEAT+"wys-tv")||"";if(TVQ.code)history.replaceState(null,"",location.pathname);if(c&&!M&&!S)connectTV(c)}catch(e){}},0)}
+  setTimeout(()=>{try{const w=String(sessionStorage.getItem(SEAT+"wys-tv")||"").split("|"),c=TVQ.code||(Date.now()-(+w[1]||0)<108e5?w[0]:"");if(TVQ.code)history.replaceState(null,"",location.pathname);if(c&&!M&&!S)connectTV(c)}catch(e){}},0)}
 
 /* ---- hooks ---- */
 function vM(){if(isTV())return vTV();const d=M.st;if(!M.err&&d&&!d.cl&&d.dv===DV&&honly()){const v=honlyView(d);if(v)return v}return vM0()}
@@ -5390,7 +5394,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="cd08554ac83e";
+const REL="6483407d5235";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
