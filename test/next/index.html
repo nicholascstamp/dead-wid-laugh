@@ -914,7 +914,7 @@ body.inround>.legal,body[data-ph=end]>.legal,body[data-scr=home]>.legal{display:
 .btn:active{transform:translateY(4px);scale:1;box-shadow:0 1px 0 #00532a,0 4px 10px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.2)}
 .btn.gold,.jpickrow .pickbtn.gold{background:linear-gradient(#ffe45c,#FED100 55%,#f2bd00);color:#1a1400;text-shadow:0 1px 0 rgba(255,255,255,.45);box-shadow:0 5px 0 #a87f00,0 12px 26px rgba(254,190,0,.32),inset 0 2px 0 rgba(255,255,255,.6)}
 .btn.gold:active{box-shadow:0 1px 0 #a87f00,0 4px 10px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.5)}
-.btn.ghost{font-family:WysText,-apple-system,system-ui,sans-serif;font-weight:750;font-size:15px;letter-spacing:0;text-shadow:none;background:rgba(14,13,20,.62);padding:12px 16px;box-shadow:inset 0 0 0 1.5px rgba(246,239,220,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn.ghost{font-family:WysText,-apple-system,system-ui,sans-serif;font-weight:750;font-size:15px;letter-spacing:0;text-shadow:none;background:rgba(14,13,20,.72);padding:12px 16px;box-shadow:inset 0 0 0 1.5px rgba(246,239,220,.24)}
 .btn.ghost:active{box-shadow:inset 0 0 0 1.5px rgba(246,239,220,.4)}
 .btn.small{min-height:48px;border-radius:15px}
 .btn.small:not(.ghost){font-size:19px;padding:13px 18px 9px}
@@ -924,9 +924,9 @@ body.inround>.legal,body[data-ph=end]>.legal,body[data-scr=home]>.legal{display:
 .barnote{margin:0 auto;text-align:center;padding:14px 0}
 /* chrome */
 .top{background:none!important;border:0!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding-bottom:4px;margin-bottom:4px;min-height:48px}
-.top .pill{background:rgba(14,13,20,.58);border-color:rgba(246,239,220,.18);font-weight:700;padding:9px 13px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top .pill{background:rgba(14,13,20,.66);border-color:rgba(246,239,220,.18);font-weight:700;padding:9px 13px}
 .top .pill .rc{color:var(--gold);letter-spacing:.08em}
-.mute,.homebtn{background:rgba(14,13,20,.58);border-color:rgba(246,239,220,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mute,.homebtn{background:rgba(14,13,20,.66);border-color:rgba(246,239,220,.18)}
 .mute{font-weight:800}
 .rbar{height:5px;border-radius:9px;background:rgba(246,239,220,.16);overflow:hidden;margin:0 2px 8px;flex:none}
 .rbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#00a34a,#FED100);transition:width .8s var(--ease)}
@@ -1011,7 +1011,7 @@ body[data-scr=home] #app{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 @keyframes dfill{from{opacity:0}to{opacity:1}}
 .fan.swapout{opacity:0;transform:translateY(16px) scale(.97)}
 .modes{display:grid;gap:11px}
-.mode{display:flex;align-items:center;gap:16px;text-align:left;width:100%;min-height:76px;border:0;border-radius:22px;padding:12px 18px;cursor:pointer;color:var(--cream);background:rgba(16,14,24,.74);box-shadow:inset 0 0 0 2px rgba(246,239,220,.26),0 5px 0 rgba(0,0,0,.5),0 14px 26px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .09s,box-shadow .09s,filter .2s}
+.mode{display:flex;align-items:center;gap:16px;text-align:left;width:100%;min-height:76px;border:0;border-radius:22px;padding:12px 18px;cursor:pointer;color:var(--cream);background:rgba(16,14,24,.74);box-shadow:inset 0 0 0 2px rgba(246,239,220,.26),0 5px 0 rgba(0,0,0,.5),0 14px 26px rgba(0,0,0,.35);transition:transform .09s,box-shadow .09s,filter .2s}
 .mode svg{width:50px;flex:none}
 .mode b{display:block;white-space:nowrap;font:400 clamp(19px,5.7vw,25px)/1 WysSign,Impact,sans-serif;letter-spacing:.01em}
 .mode small{display:block;font-size:14px;font-weight:600;opacity:.85;margin-top:5px}
@@ -1130,8 +1130,8 @@ body.inround .jstage .note,body.inround .jhint{background:none;padding:0;text-sh
 @keyframes lift{0%{transform:none}35%{transform:scale(.965)}100%{transform:scale(1.07) translateY(-12px);border-color:var(--gold);box-shadow:0 0 0 5px rgba(254,209,0,.6),0 0 70px rgba(254,209,0,.6)}}
 /* the win */
 .wonstage{position:relative;gap:12px;justify-content:center;animation:none!important}
-.rays{position:absolute;left:50%;top:42%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;z-index:-1;pointer-events:none;background:repeating-conic-gradient(rgba(254,209,0,.20) 0 9deg,rgba(254,209,0,0) 9deg 20deg);-webkit-mask:radial-gradient(closest-side,#000,transparent 46%);mask:radial-gradient(closest-side,#000,transparent 46%);animation:raysin .8s .2s both,spin 46s linear infinite}
-@keyframes raysin{from{opacity:0;scale:.3}}@keyframes spin{to{rotate:360deg}}
+.rays{position:absolute;left:50%;top:42%;width:44vmax;height:44vmax;margin:-22vmax 0 0 -22vmax;scale:4.2;z-index:-1;pointer-events:none;background:repeating-conic-gradient(rgba(254,209,0,.20) 0 9deg,rgba(254,209,0,0) 9deg 20deg);-webkit-mask:radial-gradient(closest-side,#000,transparent 46%);mask:radial-gradient(closest-side,#000,transparent 46%);animation:raysin .8s .2s both,spin 46s linear infinite}
+@keyframes raysin{from{opacity:0;scale:1.4}}@keyframes spin{to{rotate:360deg}}
 #app.still .rays{animation:spin 46s linear infinite}
 #app:has(.rays){overflow-x:clip}
 .wonstage .burst{padding:0;display:flex;flex-direction:column;align-items:center;gap:0;z-index:3}
@@ -1211,7 +1211,7 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
  body[data-ph=end] #app{max-width:760px}.pc{max-width:180px}.tcards .tc{flex-basis:200px}
 }
 @media (min-width:900px) and (max-height:760px){.rail .av{width:42px;height:42px}.rail .pts{top:34px}.waits .table.big{min-height:300px}}
-@media (prefers-reduced-motion:reduce){.logo i,.hero .w{opacity:1}}
+@media (prefers-reduced-motion:reduce){.jstrip .jcard.flnow .cback,.fan .dplay{display:none!important}}
 
 .fan .dnew{animation:deal .5s 2.5s var(--back) both!important}
 .fan .r1{z-index:1}.fan .dplay{z-index:3}
@@ -1233,6 +1233,8 @@ body[data-scr=home] #app{height:100dvh;min-height:470px}
 @media (min-width:900px){.fan .card.fit1{font-size:19px}.fan .card.fit2{font-size:16px}}
 .hint{position:relative;z-index:32;pointer-events:none}
 @media (max-width:389px){.top .homebtn{font-size:0;width:42px;padding:0}.top .homebtn::before{content:"\2039";font-size:24px;line-height:1}.top .pill{padding:9px 10px;font-size:12px}.top{gap:6px}.tright{gap:6px}}
+.mute,.homebtn,.top .pill,.btn.ghost,.mode{-webkit-backdrop-filter:none;backdrop-filter:none}
+@supports not (height:1dvh){:root{--hw:min(38vw,150px);--jw:min(74vw,320px);--ww:min(60vw,250px)}#app{min-height:100vh}body.inround[data-ph=play] #app,body.inround[data-ph=judge] #app,body[data-scr=home] #app{height:auto;min-height:100vh}.stage>.card.hero{width:min(64vw,260px)}.fan .card{width:min(42%,150px)}.fan .chat{margin-left:-75px}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
