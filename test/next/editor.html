@@ -1372,8 +1372,9 @@ body:not(.gl) #props{display:none}
 #props .pstout{display:none}
 #props .pdom{width:min(27vw,128px);right:max(-34px,calc(50vw - 250px));top:41dvh;rotate:-7deg}
 @media (max-height:660px){#props .pbeer{display:none}}
-@media (min-width:900px){#props .pbeer{height:min(33dvh,280px);left:15vw;top:24dvh}#props .pstout{display:block;height:min(33dvh,280px);left:calc(15vw + min(11dvh,96px));top:20.5dvh}#props .pdom{width:min(17vw,250px);right:14vw;top:33dvh}}
+@media (min-width:900px){#props .pbeer{height:min(31dvh,280px);left:clamp(14px,calc(50vw - 560px),12vw);top:24dvh}#props .pstout{display:block;height:min(31dvh,280px);left:calc(clamp(14px,calc(50vw - 560px),12vw) + min(9.6dvh,88px));top:21dvh}#props .pdom{width:min(15vw,240px);right:clamp(10px,calc(50vw - 580px),12vw);top:34dvh}}
 #props svg{filter:brightness(.8) saturate(.92)}.hgap{display:block;height:1px;visibility:hidden;pointer-events:none}
+@supports (container-type:size){@media (min-width:900px){.handstage .table{container-type:size}.handstage .table>.card:not(.pile){flex:0 0 clamp(120px,calc((100cqh - 8px)*.714),230px)!important;max-width:none}}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
