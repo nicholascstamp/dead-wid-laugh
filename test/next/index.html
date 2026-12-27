@@ -1386,6 +1386,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 @keyframes a2f{from{opacity:0}}@keyframes a2u{from{transform:translateY(40px);opacity:0}}
 @media (prefers-reduced-motion:no-preference){.a2i{animation:a2p 3.6s ease-in-out infinite}.a2i.s2{animation-delay:.7s}.a2i.s3{animation-delay:1.4s}}
 @keyframes a2p{0%,24%,100%{scale:1}10%{scale:1.14}}
+.card,.card .atext,.jcard .jsent{overflow-wrap:anywhere}.card .atext{min-width:0;max-width:100%}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4857,13 +4858,18 @@ let hselOpen=false;
 function hostSelPicker(d){if(!M||M.role!=="host"||d.duo||d.sel===myPid||["write","play","judge"].indexOf(d.ph)<0)return "";const o=d.pl.filter(p=>p[0]!==d.sel);if(!o.length)return "";
   return `<details class="panel hsel"${hselOpen?" open":""}><summary>Selecta gone quiet?</summary><div class="chips">${o.map(p=>`<button class="chip" data-hsel="${esc(p[0])}">${esc(p[1])}</button>`).join("")}</div></details>`}
 /* every card keeps its 5:7 shape and its words clear of the label: measure the natural height, then step the type down before it is ever allowed to grow */
+/* the longest single word sets a ceiling on the type: a word is only ever broken when even the smallest type can't hold it */
+let FITX=null;
+function wordCap(c,base){try{const cs=getComputedStyle(c),room=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-1;if(room<20)return base;const x=FITX||(FITX=document.createElement("canvas").getContext("2d"));let cap=base;
+  const w=document.createTreeWalker(c,4);for(let n;(n=w.nextNode());){const p=n.parentElement;if(!p||p.closest(".tag,.ico,svg,button,.av,.sr"))continue;const s=getComputedStyle(p),fs=parseFloat(s.fontSize);if(!fs)continue;let m=0;x.font=s.fontWeight+" "+fs+"px "+s.fontFamily;for(const k of n.data.replace(/([-\u2013/])/g,"$1 ").split(/\s+/))if(k.length>5)m=Math.max(m,x.measureText(k).width+(parseFloat(s.letterSpacing)||0)*k.length);if(m>room)cap=Math.min(cap,base*room/m)}
+  return Math.floor(cap*4)/4}catch(e){return base}}
 /* Every card keeps one size and one shape for the whole game. When the words run long only the words get smaller. */
 const FITC=new Map(),FITQ=".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard,.stage>.card.hero,.fan .card,.tcards .tc";
 function fitCards(){try{if(!app.querySelectorAll)return;app.querySelectorAll(FITQ).forEach(c=>{if(c.classList.contains("down")||c.classList.contains("pile")||!c.offsetWidth)return;
   c.style.fontSize="";const w=c.offsetWidth,key=w+"|"+innerHeight+"|"+c.className.replace(/\b(sel|cur|flnow|jin|enter|pickd?)\b/g,"")+"|"+(c.parentElement||c).className+"|"+c.textContent;let f=FITC.get(key);
   if(f===undefined){const base=parseFloat(getComputedStyle(c).fontSize)||16,st=c.style;
     const ok=z=>{st.fontSize=z+"px";st.setProperty("aspect-ratio","auto","important");st.alignSelf="flex-start";const h=c.offsetHeight;return h<=w*1.4+1};
-    f=0;if(!ok(base)){let lo=8,hi=base;for(let k=0;k<6;k++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}f=Math.floor(lo*4)/4}
+    f=0;const cap=wordCap(c,base);if(cap<base||!ok(base)){let lo=8,hi=Math.max(8.25,cap);if(cap<base&&ok(cap))lo=hi;else for(let k=0;k<6;k++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}f=Math.floor(lo*4)/4}
     st.removeProperty("aspect-ratio");st.alignSelf="";st.fontSize="";if(FITC.size>600)FITC.clear();FITC.set(key,f)}
   if(f)c.style.fontSize=f+"px"});
   app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
@@ -4985,7 +4991,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="fb5de43d0d81";
+const REL="5abf7d81bfe7";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
