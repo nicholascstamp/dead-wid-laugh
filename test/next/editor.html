@@ -1448,6 +1448,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .facegrid .wait .av{animation:think .5s ease-in-out infinite}.facegrid .no{animation:fno .32s both}@keyframes fno{25%{translate:-6px 0}50%{translate:5px 0}75%{translate:-3px 0}}
 .facegrid button:focus-visible{outline:3px solid #fff;outline-offset:9px}@media (prefers-reduced-motion:reduce){.facegrid button,.facesheet,.facegrid .wait .av{animation:none}}
 @media (max-width:899px){body[data-ph=won] .bar{padding-top:10px;background:none}}
+.wonstage.tight.tiny .rlist .mini{font-size:12.5px;padding:5px 9px;gap:8px;line-height:1.16}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(22.6*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -5163,7 +5164,7 @@ function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector
   if(wide)room=st.clientHeight-l.offsetTop-4;
   else{const max=c.offsetWidth,cs=getComputedStyle(st),free=()=>st.clientHeight-px(cs.paddingBottom)-px(getComputedStyle(l).marginBottom)-l.offsetTop+c.offsetHeight-3;
     const want=()=>sum(Math.min(3,rows.length))+(rows.length>3?ARW:0);let F=free();
-    if(F-want()<158*1.4){st.classList.add("short","tight");fitWho();read();F=free();/* the smallest phones: the winner is on the card and in the row above already, so the big name gives way */if((F-sum(1)-(rows.length>1?ARW:0))/1.4<128){st.classList.add("tiny");F=free()}}
+    if(F-want()<158*1.4){st.classList.add("short","tight");fitWho();read();F=free();/* the smallest phones: the winner is on the card and in the row above already, so the big name gives way */if((F-sum(1)-(rows.length>1?ARW:0))/1.4<128){st.classList.add("tiny");read();F=free()}}
     const least=sum(1)+(rows.length>1?ARW:0),w=Math.min(max,Math.max(Math.min(150,(F-least)/1.4),(F-want())/1.4));st.style.setProperty("--ww",w.toFixed(1)+"px");room=F-w*1.4}
   let k=rows.length;if(sum(k)>room+1){const rh=Math.max(...h);rows.forEach(r=>r.style.minHeight=rh+"px");k=Math.max(1,Math.min(rows.length-1,Math.floor((room-ARW+lg)/(rh+lg))));l.style.maxHeight=(rh*k+lg*(k-1)+pad)+"px"}
   else l.style.maxHeight=(sum(k)+pad+1)+"px";
@@ -5493,7 +5494,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="090dc3bcfe47";
+const REL="05b30a7dee38";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
