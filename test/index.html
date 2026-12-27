@@ -910,10 +910,10 @@ html.sliding,html.sliding body{overflow-x:hidden}
 </style>
 <style id="session">
 /* the height a game can really use: the screen without the notch and the home bar */
-:root{--vh:calc(100vh - max(0px,env(safe-area-inset-top) - 16px) - max(0px,env(safe-area-inset-bottom) - 16px))}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}:root{--vh:calc(100vh - max(0px,env(safe-area-inset-top) - 16px) - max(0px,env(safe-area-inset-bottom) - 16px))}
 @supports (height:1dvh){:root{--vh:calc(100dvh - max(0px,env(safe-area-inset-top) - 16px) - max(0px,env(safe-area-inset-bottom) - 16px))}}
 /* ===== Session build. One stage from the first tap to the podium: a lit scene, a real table, faces round it. ===== */
-:root{--hw:min(41vw,172px,calc(.3*var(--vh)*.714));--jw:min(80vw,350px,calc((var(--vh) - 268px)*.714));--ww:min(66vw,290px,max(160px,calc((var(--vh) - 430px)*.714)));--ease:cubic-bezier(.2,.9,.25,1);--back:cubic-bezier(.2,1.5,.35,1)}
+:root{--hw:min(41vw,172px,calc(.3*var(--vh)*.714));--jw:min(80vw,350px,calc((var(--vh) - 268px)*.714));--ww:min(66vw,290px,max(160px,calc((var(--vh) - 340px)*.714)));--ease:cubic-bezier(.2,.9,.25,1);--back:cubic-bezier(.2,1.5,.35,1)}
 #gl,#fg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #fg{transform-origin:50% 100%;will-change:transform,opacity;pointer-events:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
@@ -1037,7 +1037,7 @@ body[data-scr=home] #app{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .homebar{justify-content:center;padding-top:12px}
 .playpick[hidden]{display:none}
 .mepanel{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
-.mepanel label{font:400 20px/1 WysSign,Impact,sans-serif;color:var(--gold);margin-bottom:8px}.mepanel .av{grid-row:1/3}
+.mepanel label{font:400 20px/1 WysSign,Impact,sans-serif;color:var(--gold);margin-bottom:8px}.mepanel .av{grid-row:1/3}.mepanel>:first-child{grid-row:1/3;grid-column:1}.mepanel>label,.mepanel>input{grid-column:2;min-width:0}
 .join input{font:400 28px/1 WysSign,Impact,sans-serif;text-align:center;letter-spacing:.24em;padding-top:15px}
 .join .btn{min-width:104px}
 .floatbar #go,.floatbar #host{flex:1 1 180px}
@@ -1338,7 +1338,7 @@ body[data-ph=end] #app .tcards{padding-bottom:10px}
 html{height:100%;overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body>.legal{display:none!important}
-#app{--mw:560px;height:100vh!important;height:100dvh!important;min-height:0!important;max-width:none!important;width:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-inline:max(16px,env(safe-area-inset-left),calc((100vw - var(--mw))/2))!important}
+#app{--mw:560px;height:100vh!important;height:100dvh!important;min-height:0!important;max-width:none!important;width:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-left:max(16px,env(safe-area-inset-left),calc((100vw - var(--mw))/2))!important;padding-right:max(var(--pr,16px),calc((100vw - var(--mw))/2))!important}
 #app::-webkit-scrollbar{display:none}#app>*{flex-shrink:0}
 @media (min-width:900px){#app{--mw:640px}body.inround #app{--mw:1400px}body[data-scr=home] #app{--mw:1120px}body[data-ph=end] #app{--mw:760px}}
 @media (min-height:521px){body[data-scr=home] #app,body.inround:not([data-ph=end],[data-ph=review]) #app{overflow:clip}}
@@ -1358,8 +1358,8 @@ body[data-ph=end] .rays{position:fixed;top:36dvh}
 body[data-ph=review] #app{background:rgba(12,11,18,.78)}body[data-ph=review] .bar,body[data-ph=review] .top{position:static!important;margin:0!important;background:none!important;padding:8px 0 0!important}
 body[data-ph=review] #app .stage{flex:none;gap:8px;padding:6px 0}body[data-ph=review] .stage>.card{width:min(46vw,190px)!important;aspect-ratio:5/7;min-height:0!important;margin:0 auto;font-size:15px;padding:14px 13px 30px}
 body[data-ph=review] .rvcardcut{opacity:.5}
-.table>.card>.rved,.hand .card>.rved,.stage>.card>.rved,.jcard>.rved{left:auto!important;right:9px;margin:0!important;transform:none!important;bottom:9px}.wcard .rvrow{left:12px!important;transform:none!important}
-.hand .card .rved .rvl{display:none}.hand .card .rved{min-width:30px;padding:0}.wcard .rvrow{gap:4px;left:8px!important}.wcard .rvrow .rved{font-size:11px;padding:0 7px}.wcard:has(.rvrow) .wav{translate:30px 0}
+
+
 /* calm table: the words are the brightest thing; green and gold shout only for a pick or a win */
 .chat,.combo,.reply,.fan .reply{border-width:4px}.table>.card{border-width:4px}
 .hand>.reply:not(.sel),.jstrip .jcard:not(.down),.table>.card.chat,.stage>.card.hero{border-color:#0b6b36}
@@ -1407,7 +1407,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
  .wonstage{display:grid!important;grid-template:minmax(0,1fr) auto minmax(0,1fr)/auto minmax(300px,420px);justify-content:center;align-content:center;align-items:center;column-gap:clamp(48px,6vw,96px);row-gap:18px}
  .wonstage>.wcard{grid-area:1/1/4/2}.wonstage>.burst{grid-area:1/2;align-self:end;justify-self:start;margin:0;text-align:left}.wonstage>.sharebtn{grid-area:2/2;justify-self:start;margin:0}.wonstage>.rlist{grid-area:3/2;align-self:start;width:100%;margin:0;max-height:100%}}
 @media (min-width:900px){.wonstage>.burst{align-items:flex-start!important}.wonstage>.sharebtn{margin:0!important}}
-@media (max-width:899px){.wcard:has(.rvrow) .wav{bottom:auto;top:-22px;translate:8px 0}}
+
 .card[data-tight]>.tag{visibility:hidden}.card[data-tight]{padding-bottom:12px!important}
 
 /* the hand takes every touch itself, gaps included: no browser has to guess whether a finger is scrolling, lifting or missing */
@@ -1424,14 +1424,14 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 /* a phone on its side has no room for a card: a turning phone says it without words */
 #turn{display:none}
 /* the shape test, not orientation: an open keyboard on Android also makes the page wider than tall */
-@media (min-aspect-ratio:3/2) and (max-height:500px) and (pointer:coarse){body:not(.tv) #turn{display:grid;position:fixed;inset:0;z-index:9999;place-items:center;background:radial-gradient(circle at 50% 60%,#8c285c,#2b1042 70%)}}
+@media (min-aspect-ratio:4/3) and (max-height:500px) and (pointer:coarse){body:not(.tv) #turn{display:grid;position:fixed;inset:0;z-index:9999;place-items:center;background:radial-gradient(circle at 50% 60%,#8c285c,#2b1042 70%)}}
 #turn svg{width:110px;height:110px;fill:none;stroke:#fed100;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;animation:turnme 2.4s cubic-bezier(.5,0,.2,1) infinite}
 @keyframes turnme{0%,18%{transform:rotate(90deg)}55%,85%{transform:rotate(0)}100%{transform:rotate(90deg);}}
 @media (prefers-reduced-motion:reduce){#turn svg{animation:none}}
 /* the other Replies under the winner: whole rows only, an arrow when there are more */
 .wonstage .rlist{scroll-snap-type:y mandatory;align-content:start}.wonstage .rlist .mini{scroll-snap-align:start;flex:none}
 .wonstage.tight .rlist{gap:5px}.wonstage.tight .rlist .mini{padding:6px 11px;gap:10px;font-size:14px;line-height:1.2;border-radius:13px}.wonstage.tight .rlist .mini small{display:none}
-.wonstage.tiny .burst{display:none!important}.wonstage.short .burst .who{font-size:clamp(34px,10vw,46px)}.wonstage.short .sharebtn{position:absolute;left:0;top:50%;width:48px;height:48px;min-width:0;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0;gap:0;margin:-60px 0 0!important;z-index:4}.wonstage.short .sharebtn svg{width:20px;height:20px;margin:0}
+.wonstage.tiny .burst{display:none!important}.wonstage.short .burst .who{font-size:clamp(34px,10vw,46px)}.wonstage.short .sharebtn{position:absolute;left:0;top:50%;width:48px;height:48px;min-width:0;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0;gap:0;margin:-60px 0 0!important;z-index:4}.wonstage.short .sharebtn svg{width:20px;height:20px;margin:0}.wonstage.short .sharebtn span{display:none}
 .wonstage.more::after{content:"";flex:none;width:11px;height:11px;margin:-8px auto 0;border:solid var(--gold);border-width:0 3px 3px 0;border-radius:2px;transform:rotate(45deg);animation:morebob 1.2s ease-in-out infinite;transition:opacity .2s}.wonstage.more.ended::after{opacity:0}
 @keyframes morebob{50%{translate:0 4px}}@media (prefers-reduced-motion:reduce){.wonstage.more::after{animation:none}}
 @media (min-width:900px){.wonstage.more::after{position:absolute;left:auto;right:calc(50% - 300px);bottom:-2px;margin:0}}
@@ -1449,6 +1449,29 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .facegrid button:focus-visible{outline:3px solid #fff;outline-offset:9px}@media (prefers-reduced-motion:reduce){.facegrid button,.facesheet,.facegrid .wait .av{animation:none}}
 @media (max-width:899px){body[data-ph=won] .bar{padding-top:10px;background:none}}
 .wonstage.tight.tiny .rlist .mini{font-size:12.5px;padding:5px 9px;gap:8px;line-height:1.16}
+/* which one goes first, on a Pick 2: in the empty corner, never on the words */
+.hand .reply .num{top:auto;bottom:10px;right:10px}.hand .reply:has(.rved) .num{right:46px}
+/* the reveal on people's own phones: the sound waves sit beside the dots and the card leaves room for the small button under it, so that button is never cut off */
+@media (max-width:899px){.jstage:has(#hend) .jud{position:relative}.jstage:has(#hend) .jud>.snd{position:absolute;right:10px;bottom:0;margin:0}.jstage:has(.mini-ctl button){--jw:min(80vw,350px,calc((var(--vh) - 336px)*.714))}}@media (max-width:899px) and (max-height:700px){.jstage:has(.mini-ctl button){--jw:min(78vw,350px,calc((var(--vh) - 308px)*.714))}}
+/* waiting: your own play is big enough to read, whatever the height of the phone */
+@media (max-width:899px){.waits .table.big>.card:not(.pile){flex:0 0 clamp(146px,calc((var(--vh) - 388px)*.714),min(54vw,224px))!important;max-width:none}}
+/* the editor's pencil: a small round button on the corner of the card, off the words and off the labels. Black for the Chat, cream for a Reply, like the cards */
+.rved,.wk .rved,.mini .rvrow .rved{display:inline-grid;place-items:center;width:28px;min-width:28px;height:28px;padding:0;line-height:1;font-size:14px;border-radius:50%;background:#14131b;color:#f6efdc;border:2px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.5);box-sizing:border-box}.rved .rvl{display:none!important}.rved.rvr{background:#f6efdc;color:#14131b}
+.card>.rved{position:absolute;left:auto!important;right:-13px;top:-13px;bottom:auto;margin:0!important;transform:none!important;z-index:7}
+.hand .card>.rved{right:8px;top:auto;bottom:8px}.handstage .table>.card:not(.pile)>.rved{right:-24px;top:-14px}
+.jcard>.rvrow{left:auto!important;right:10px;bottom:8px;transform:none!important}.wcard .rvrow{left:auto!important;right:-13px;top:-13px;bottom:auto;transform:none!important;gap:4px}
+.mini .rvrow .rved,.wk .rved{width:22px;min-width:22px;height:22px;font-size:11px}
+.rved::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+/* the reader's face never stands on the beer */
+@media (max-width:899px){body:has(.whob) #props .pbeer{opacity:0}#props .pbeer{transition:opacity .4s}}
+@media (max-width:899px) and (max-height:780px){.stage .wcard .card.win{padding:18px 15px 32px}}@media (max-width:899px) and (max-height:600px){.stage .wcard .card.win{padding:13px 12px 26px}}
+/* the shortest phones, and small ones inside a browser: the little Chat over your hand gives its label up for bigger words, and your locked in play starts from a bigger size */
+@media (max-width:899px) and (max-height:620px){.handstage .table{min-height:clamp(136px,calc(var(--vh) - 414px),158px)!important}.hand>.reply{padding-left:12px;padding-right:10px}.jstrip .jcard{padding:14px 13px 34px}.stage>.card.hero{padding:13px 13px 28px!important}body:has(.whob) .rail .msc i{display:none!important}.handstage .table>.card:not(.pile){padding:8px 8px 9px;font-size:14px}.handstage .table>.card:not(.pile)>.tag{display:none}.handstage .table>.card:not(.pile):has(>.ico){padding-bottom:22px}.hand{padding-top:30px}.waits .table.big>.card:not(.pile){font-size:20px;padding:12px 12px 28px;flex-basis:clamp(150px,calc((var(--vh) - 372px)*.714),200px)!important}.waits:has(.whob) .table.big>.card:not(.pile){flex-basis:clamp(126px,calc((var(--vh) - 366px)*.714),190px)!important}}
+/* the clock strip down the right side of the screen */
+.strip .top{padding-right:var(--sr)!important}.strip .rbar{margin-right:calc(var(--sr) - 16px)!important}.strip .rail{padding-right:calc(var(--sr) - 14px)!important}
+.strip #props .ppat{right:var(--sr)}.strip #props .pdom{right:calc(var(--sr) + 8px);top:calc(35.4dvh - var(--dw)*.6)}
+.strip .wonstage .burst{box-sizing:border-box;padding-inline:calc(var(--sr) - 16px)}.strip:root{--jw:min(calc(100vw - 2*var(--sr) + 24px),350px,calc((var(--vh) - 272px)*.714))}.strip .hostwait{width:calc(100vw - 2*var(--sr))}
+.strip .whob .snd{display:none}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(22.6*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -1533,6 +1556,24 @@ body.nearflip .stage{animation:nearin .5s var(--back) both}@keyframes nearin{0%{
 body.tv .rlist:is(.n7,.n8,.n9){gap:calc(.42*var(--u))}body.tv .rlist:is(.n7,.n8,.n9) .mini{font-size:calc(1.38*var(--u));line-height:1.12;padding:calc(.3*var(--u)) calc(1*var(--u))}body.tv .rlist:is(.n7,.n8,.n9) .av.sm{width:calc(2.9*var(--u));height:calc(2.9*var(--u))}
 /* a TV window that is taller than it is wide: the name on top, the card under it, the rest below */
 @media (max-aspect-ratio:1/1){body.tv .wonstage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);row-gap:calc(3.6*var(--u));align-content:center;align-items:start;padding-top:calc(4*var(--u))}body.tv .wonstage>.rays{grid-area:1/1/4/2}body.tv .wonstage>.burst{grid-area:1/1}body.tv .wonstage>.wcard{grid-area:2/1;--ww:calc(48*var(--u));width:calc(48*var(--u))}body.tv .wonstage .card.win{width:calc(48*var(--u))!important;font-size:calc(5*var(--u));padding:calc(4*var(--u)) calc(3.8*var(--u)) calc(6*var(--u))}body.tv .wonstage>.rlist{grid-area:3/1;align-self:start}body.tv .wonstage .burst .who{font-size:calc(13*var(--u))}body.tv .wonstage .rlist .mini{font-size:calc(3.4*var(--u))!important}}
+
+/* the way in */
+.mtv{width:50px}.tvc3{opacity:.9}.modes:has([data-hs=tv]) .mode{min-height:64px}
+.tvset{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding-bottom:9vh}
+.tvframe{position:relative;width:min(100%,620px,92vh);border-radius:26px;background:#0d0b14;border:10px solid #2a2638;box-shadow:0 0 0 2px rgba(246,239,220,.3),0 26px 60px rgba(0,0,0,.6);padding:clamp(26px,7vw,64px) clamp(12px,4vw,40px);box-sizing:border-box}.tvframe::after{content:"";position:absolute;left:32%;right:32%;bottom:-30px;height:8px;border-radius:8px;background:#2a2638;box-shadow:0 0 0 2px rgba(246,239,220,.3)}
+.tvframe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:20px;border:0;z-index:2;cursor:text}
+.tvslots{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2.4vw,18px);font-style:normal}.tvslots b{aspect-ratio:.82;border-radius:16px;background:rgba(246,239,220,.1);box-shadow:inset 0 0 0 2px rgba(246,239,220,.28);display:grid;place-items:center;font:400 clamp(44px,13vw,96px)/1 WysSign,Impact,sans-serif;color:var(--gold)}
+.tvframe:focus-within .tvslots b.cur{box-shadow:inset 0 0 0 4px var(--gold);animation:tvcur 1.1s ease-in-out infinite}@keyframes tvcur{50%{box-shadow:inset 0 0 0 4px rgba(254,209,0,.25)}}.tvframe.no{animation:tvno .36s}@keyframes tvno{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.tvhint{display:flex;align-items:center;gap:14px;margin:34px 0 0;font-size:clamp(17px,4.6vw,22px);font-weight:700;color:var(--cream);text-shadow:0 2px 6px rgba(0,0,0,.6)}.tvhint svg{height:46px;color:var(--gold);flex:none}
+.tvask2{margin-top:24px}
+/* found it */
+.tvhi{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:radial-gradient(circle,#8c285c,#2b1042 72%);animation:tvhi 2.6s both;pointer-events:none}@keyframes tvhi{0%{opacity:0}8%,86%{opacity:1}100%{opacity:0}}.tvhi>div{position:relative;animation:tvhp .5s .1s var(--back) both}@keyframes tvhp{0%{transform:scale(.4)}100%{transform:none}}.tvhi .av.huge{width:32vh;height:32vh}.tvhi .tk3{position:absolute;right:-3vh;bottom:-2vh;width:13vh;height:13vh;animation:tvhp .45s .5s var(--back) both}.tvhi b{font:400 11vh/1 WysSign,Impact,sans-serif;color:var(--cream);text-shadow:.4vh .4vh 0 var(--green),.7vh .7vh 0 var(--ink)}
+.tvnew{position:fixed;inset:0;z-index:92;display:grid;place-items:center;padding:20px;background:rgba(6,4,10,.74);animation:fsin .18s both}
+.tvcard{width:min(100%,350px);border-radius:28px;background:#1b1626;box-shadow:0 0 0 2px rgba(246,239,220,.2),0 30px 70px rgba(0,0,0,.7);padding:26px 20px 20px;text-align:center;box-sizing:border-box;animation:tvhp .42s var(--back) both}.tvcard h2{text-wrap:balance;margin:16px 0 18px;font:400 30px/1.05 WysSign,Impact,sans-serif;color:var(--cream)}
+.tvbigi{position:relative;display:inline-block;color:var(--gold)}.tvcard .tvbigi .mi{width:150px;height:auto;display:block}.tvcard .tk3{position:absolute;right:-8px;bottom:2px;width:46px;height:46px;animation:tvhp .45s .35s var(--back) both}
+.tvyn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tvyn .btn{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%}.tvyn svg{width:28px;height:28px}
+body.tv .tvc .tvbigi svg{width:calc(16*var(--u));height:auto;opacity:.6}body.tv .tvc .btn{font-size:calc(2.6*var(--u));padding:calc(1.4*var(--u)) calc(3*var(--u));cursor:pointer}body.tv .tvc .who{max-width:90%;line-height:1.05}
+@media (max-height:700px){.modes:has([data-hs=tv]) .mode{min-height:52px;padding-block:6px}.modes:has([data-hs=tv]){gap:8px}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -1944,7 +1985,7 @@ function rvStarred(text,type){const st=rvLoad(),d=rvDeck();for(let i=0;i<d.lengt
    it, and opens the editor on the click. */
 const rvReg=[],rvRegIx={};
 function rvIdOf(text,type){if(typeof text!=="string")return null;const d=rvDeck();for(let i=0;i<d.length;i++)if(d[i].type===type&&d[i].text===text)return d[i].id;return null}
-function rvBtnId(id,type){if(!REVIEW_TOOLS)return "";let ix=rvRegIx[id];if(ix==null){ix=rvReg.length;rvRegIx[id]=ix;rvReg.push(id)}if(!type){const dk=rvDeck();for(let i=0;i<dk.length;i++)if(dk[i].id===id){type=dk[i].type;break}}const lb="Edit "+(type==="Chat"?"Chat":"Reply");return `<span class="rved" data-rved="${ix}" role="button" aria-label="${lb}" title="${lb}">✎<span class="rvl"> ${lb}</span></span>`}
+function rvBtnId(id,type){if(!REVIEW_TOOLS)return "";let ix=rvRegIx[id];if(ix==null){ix=rvReg.length;rvRegIx[id]=ix;rvReg.push(id)}if(!type){const dk=rvDeck();for(let i=0;i<dk.length;i++)if(dk[i].id===id){type=dk[i].type;break}}const lb="Edit "+(type==="Chat"?"Chat":"Reply");return `<span class="rved${type==="Chat"?"":" rvr"}" data-rved="${ix}" role="button" aria-label="${lb}" title="${lb}">✎<span class="rvl"> ${lb}</span></span>`}
 function rvBtn(text,type){const id=rvIdOf(text,type);return id?rvBtnId(id,type):""}
 function rvAfford(text,type){if(!REVIEW_TOOLS)return "";const id=rvIdOf(text,type);if(!id)return "";return (rvStarred(text,type)?RVSTAR:"")+rvBtnId(id,type)}
 function rvBadgeAny(texts){if(!REVIEW_TOOLS)return "";for(let i=0;i<texts.length;i++)if(rvStarred(texts[i],"Reply"))return RVSTAR;return ""}
@@ -4835,27 +4876,18 @@ const pick3=n=>Math.floor(Math.random()*n);
 /* ---- sfxmap.js ---- */
 
 /* where each recorded sound sits in app/sfx.mp3: start, length, in seconds (written by sounds/make_game_audio.py) */
-const SFXM={"deal0":[0.12,0.42],"deal1":[0.7,0.42],"deal2":[1.28,0.42],"deal3":[1.86,0.42],"deal4":[2.44,0.42],"deal5":[3.02,0.42],"deal6":[3.6,0.42],"land0":[4.18,0.55],"land1":[4.89,0.55],"land2":[5.6,0.55],"flip0":[6.31,0.6],"flip1":[7.07,0.6],"flip2":[7.83,0.6],"slot0":[8.59,0.7],"slot1":[9.45,0.7],"slot2":[10.31,0.7],"slot3":[11.1699,0.7],"slot4":[12.0299,0.7],"stamp":[12.8899,1.5],"point":[14.5499,0.95],"crown":[15.6599,1.15],"laugh":[16.9699,2.11],"finale":[19.24,8.2]};
+const SFXM={"deal0":[0.12,0.42],"deal1":[0.7,0.42],"deal2":[1.28,0.42],"deal3":[1.86,0.42],"deal4":[2.44,0.42],"deal5":[3.02,0.42],"deal6":[3.6,0.42],"land0":[4.18,0.55],"land1":[4.89,0.55],"land2":[5.6,0.55],"flip0":[6.31,0.6],"flip1":[7.07,0.6],"flip2":[7.83,0.6],"slot0":[8.59,0.7],"slot1":[9.45,0.7],"slot2":[10.31,0.7],"slot3":[11.1699,0.7],"slot4":[12.0299,0.7],"stamp":[12.8899,1.5],"point":[14.5499,0.95],"crown":[15.6599,1.15],"finale":[16.9699,8.2]};
 
 /* ---- laugh.js ---- */
 
-/* ---- the laugh: one sure round in a normal game and now and then a second, never within three rounds of each other, never on the last round (the big win has
-   its own moment). Longer games get about one more for every ten rounds, very short ones only a chance of one. Worked out from the game's own number, so every
-   screen at the table makes the same call without a word between them. ---- */
-const LAUGH_GAP=3,LAUGH_G=.7;
-const lrnd=(seed,r)=>{let h=2166136261;for(const c of seed+"/"+r){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return (h>>>0)/4294967296};
-function laughPlan(seed,total){const out=[],free=r=>out.every(x=>Math.abs(x-r)>LAUGH_GAP),m=total-1;let want=total>=5?Math.max(1,Math.round(total/10)):lrnd(seed,"few")<total/10?1:0;if(total>=9&&lrnd(seed,"more")<.5)want++;
-  for(let k=0;k<200&&out.length<want;k++){const r=Math.floor(lrnd(seed,"p"+k)*m);if(r<m&&free(r))out.push(r)}return out.sort((x,y)=>x-y)}
-function laughRound(seed,r,total){if(total>0)return laughPlan(seed,total).includes(r);let last=-9;for(let b=0;b*8<=r;b++){const x=Math.max(last+LAUGH_GAP+1,b*8+Math.floor(lrnd(seed,"b"+b)*8));if(x===r)return true;last=x}return false}
 /* ---- the recorded set: real cards, a real table, a real domino, cut from one small file. Until it is in, or if it never comes, the drawn sounds stand in. ---- */
 const REAL={};let RLD=0;
 function realLoad(){if(RLD||typeof fetch!=="function"||typeof window==="undefined")return;const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!C)return;RLD=1;
-  fetch("app/sfx.mp3").then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((y,n)=>{const p=new C(1,1,44100).decodeAudioData(b,y,n);if(p&&p.then)p.then(y,n)})).then(B=>{const sr=B.sampleRate,ch=B.numberOfChannels,D=[];for(let c=0;c<ch;c++)D.push(B.getChannelData(c));
+  fetch("app/sfx.mp3?v=3").then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((y,n)=>{const p=new C(1,1,44100).decodeAudioData(b,y,n);if(p&&p.then)p.then(y,n)})).then(B=>{const sr=B.sampleRate,ch=B.numberOfChannels,D=[];for(let c=0;c<ch;c++)D.push(B.getChannelData(c));
     for(const k in SFXM){let i=Math.floor((SFXM[k][0]-.05)*sr);const n=Math.floor(SFXM[k][1]*sr),top=i+Math.floor(.13*sr);/* browsers pad an mp3 differently: start each cut where its sound starts */while(i<top&&Math.abs(D[0][i])<.004&&Math.abs(D[ch-1][i])<.004)i++;i=Math.max(0,i-24);
       const o=new AudioBuffer({length:n,sampleRate:sr,numberOfChannels:ch});for(let c=0;c<ch;c++)o.getChannelData(c).set(D[c].subarray(i,Math.min(D[c].length,i+n)));o.real=1;REAL[k]=o}Object.assign(SFXB,REAL)}).catch(()=>{RLD=0})}
 const dl=k=>"deal"+k%(REAL.deal6?7:4);
 if(typeof window!=="undefined"&&!window.__noClock)setTimeout(realLoad,900);
-function laughNow(){try{const d=M&&M.st;if(d)return laughRound(d.code+":"+d.ep+":"+(d.gm|0),d.r|0,d.t|0);if(!S||S.tie)return false;if(!S.lg)S.lg=1+Math.floor(Math.random()*1e9);return laughRound("one:"+S.lg,S.round|0,S.total|0)}catch(e){return false}}
 
 /* ---- icons.js ---- */
 /* The players: ten things that only mean one place. Full colour, drawn for this game, each one also the name a blank seat plays under. */
@@ -4913,11 +4945,11 @@ function demoHTML(i){const [c,a,b,n]=DEMO[i%DEMO.length];return `<div class="car
 if(typeof setInterval==="function"&&typeof window!=="undefined"&&!window.__noClock)setInterval(()=>{try{if(S||M||homeStep!=="home"||document.hidden||reduceMo())return;const f=app.querySelector(".fan");if(!f||Date.now()-demoT<5600)return;demoT=Date.now();demoI++;demoDeck();f.classList.add("swapout");setTimeout(()=>{const g=app.querySelector(".fan");if(g){g.classList.remove("swapout","deal");g.innerHTML=demoHTML(demoI);g.classList.add("again")}},420)}catch(e){}},300);
 const logoHTML=()=>{let k=0;const w=t=>[...t].map(c=>c===" "?" ":`<i style="--i:${k++}">${c}</i>`).join("");return `<div class="logo-wrap"><h1 class="logo" aria-label="Dead Wid Laugh"><span class="l1" aria-hidden="true">${w("Dead Wid")}</span><span class="l2" aria-hidden="true">${w("Laugh")}</span></h1>${REVIEW_TOOLS?`<p class="note buildtag">Test build ${BUILD}</p>`:""}</div>`};
 function vSetup(){
-  if(ROOM&&!roomUsed)homeStep="many";
+  if(ROOM&&!roomUsed&&homeStep==="home")homeStep=tvAsk()?"ask":"many";if(TVON&&(homeStep==="tv"||homeStep==="ask"))return vTVset();
   if(homeStep==="home"){const h=store.get("cg-host",null),resume=h&&h.code&&h.phase!=="end";
     return `<div class="top home"><span></span><span class="tright">${soundBtn()}</span></div>${logoHTML()}<div class="fan deal" aria-hidden="true">${demoHTML(demoI)}</div><div class="grow"></div>
     <div class="modes"><button class="mode go2" data-hs="many" aria-label="Multiple devices. Everybody plays on their own phone"><svg class="mi m3" viewBox="0 0 64 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="12" width="15" height="27" rx="4" transform="rotate(-9 11 25)"/><rect x="24.5" y="6" width="16" height="30" rx="4"/><rect x="45" y="12" width="15" height="27" rx="4" transform="rotate(9 52 25)"/></g></svg><span><b>Multiple devices</b></span></button>
-    <button class="mode" data-hs="one" aria-label="One device. Pass the phone round the table"><svg class="mi m1" viewBox="0 0 64 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect class="mph" x="23" y="5" width="18" height="33" rx="4"/><path d="M12 12a17 17 0 0 0 0 20M8 27l4 6 5-5M52 12a17 17 0 0 1 0 20M56 17l-4-6-5 5"/></g></svg><span><b>One device</b></span></button></div>
+    <button class="mode" data-hs="one" aria-label="One device. Pass the phone round the table"><svg class="mi m1" viewBox="0 0 64 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect class="mph" x="23" y="5" width="18" height="33" rx="4"/><path d="M12 12a17 17 0 0 0 0 20M8 27l4 6 5-5M52 12a17 17 0 0 1 0 20M56 17l-4-6-5 5"/></g></svg><span><b>One device</b></span></button>${tvMode()}</div>
     <div class="bar floatbar homebar">${resume?"":rejoinBtn()}${resume?`<button class="btn ghost small" id="resume">Resume ${esc(String(h.code).toUpperCase())}</button>`:""}<button class="btn ghost small" id="rules">How to play</button>${REVIEW_TOOLS?'<button class="btn ghost small" id="review">Edit cards</button>':""}</div>`}
   const many=homeStep==="many";
   return `<div class="top home"><button class="homebtn" data-hs="home" aria-label="Back to the start">‹ Back</button><span class="tright">${soundBtn()}</span></div><h1 class="sech">${many?"Multiple devices":"One device"}</h1>
@@ -4925,7 +4957,7 @@ function vSetup(){
   ${many?vManySetup():vOneSetup()}`}
 function vManySetup(){const h=store.get('cg-host',null);const resume=h&&h.code&&h.phase!=="end";
   return `<div class="panel mepanel">${faceBtn(av(mFace({pl:[]},myPid),"big"),"me")}<label for="me">Your name</label><input type="text" id="me" value="${esc(setup.me)}" placeholder="Name the table will see" maxlength="16" autocomplete="off"></div>
-  <div class="panel"><h2>Join a game</h2><div class="join"><input type="text" id="jcode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button class="btn small" id="join">Join</button></div>${tvJoinBtn()}</div>
+  <div class="panel"><h2>Join a game</h2><div class="join"><input type="text" id="jcode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button class="btn small" id="join">Join</button></div></div>
   <div class="bar floatbar"><button class="btn ghost small" id="rules">How to play</button>${REVIEW_TOOLS?'<button class="btn ghost small" id="review">Review the deck</button>':""}${resume?`<button class="btn ghost small" id="resume">Resume ${esc(String(h.code).toUpperCase())}</button>`:""}<button class="btn" id="host">Host a game</button></div>`}
 
 /* ---- one phone ---- */
@@ -5018,7 +5050,7 @@ function vWon(){const R=S.R,w=R.subs[R.win],a=actor(w.p);
     rest:rest.length?`<div class="list rlist">${rest.map(x=>`<div class="mini">${av(x.p,"sm")}<span>${esc(x.texts.map(t=>rvDisp(t,"Reply")).join(" / "))}<small>${esc(actor(x.p).name)}</small></span></div>`).join("")}</div>`:""})}
   <div class="bar"><button class="btn" id="next">${S.tie||(S.total>0&&S.round+1>=S.total)?"Final scores":"Next round"}</button></div>`}
 function winShow(seat,name){try{ /* sting on the pick, stamp on the drum, then the point flies up to their seat */
-  const g=tableGain(),lol=laughNow()&&SX("laugh",{gain:LAUGH_G*g,t:1.88,rev:0,tag:"laugh"});duck(.22,0,lol?3.9:2.1);SX("stamp",{gain:(REAL.stamp?.95:.55)*g,t:.73,tag:"stamp"});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
+  const g=tableGain();duck(.22,0,2.1);SX("stamp",{gain:(REAL.stamp?.95:.55)*g,t:.73,tag:"stamp"});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
   if(dragRM())return;const pt=app.querySelector('.rail [data-seat="'+seat+'"] .pts');const v=pt?+pt.textContent:0;if(pt)pt.textContent=Math.max(0,v-1);
   setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const s=app.querySelector("[data-stamp]"),m=s&&midOf(s);if(m){FX.dust(m[0],m[1]+m[3]*.4,18,m[2]);FX.ring(m[0],m[1],m[2]*.6,"#ffe07a",.55);FX.pop(m[0],m[1]+20,32);if(M&&seat===myPid){const W=window.innerWidth,H=window.innerHeight;setTimeout(()=>{FX.pop(0,H*.8,26,1.2);FX.pop(W,H*.8,26,1.2)},260)}}SCN.beat(1);buzz([22,30,40]);},730);
   setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const a=app.querySelector("[data-wincard]"),b=app.querySelector('.rail [data-seat="'+seat+'"]'),x=a&&midOf(a),y=b&&midOf(b);const land=()=>{if(document.body.dataset.ph!=="won")return;const p=app.querySelector('.rail [data-seat="'+seat+'"] .pts');if(p)p.textContent=v;const q=app.querySelector('.rail [data-seat="'+seat+'"]');if(q)q.classList.add("scored");SX("point",{gain:.9*g});buzz(12);if(y)FX.sparks(y[0],y[1],18,"#FED100",.6)};if(x&&y)FX.comet([x[0],x[1]-x[3]*.2],[y[0],y[1]],520,land);else land()},1000)}catch(e){}}
@@ -5072,8 +5104,8 @@ function vMPlay(d){halfBack(d);
   ${handHTML(hand.map(c=>RP[c]||""),u.sel,d.n,"data-mcard",thrOf(u,manyThr(d,u)))}${quiet}</div>
   <div class="bar">${leaveCtl()}${hostCtl}<button class="btn${ready?" gold":""}" id="mplay" ${ready?"":"disabled"}>Play it</button></div>`}
 function selRev(d){const n=d.sb.length;if(d.sel===myPid)return {i:M.ui.rev|0,ko:[],pd:-1,fl:M.ui.fl||[]};
-  const p=(M.peers||[]).find(x=>x.presence&&x.presence.pid===d.sel&&x.presence.code===M.code),v=p&&p.presence.rev;if(!(v&&v.r===d.r&&v.ep===d.ep))return {i:0,ko:[],pd:-1,fl:[],none:1};
-  const ok=k=>Number.isInteger(k)&&k>=0&&k<n;return {i:ok(v.i)?v.i:0,ko:[],pd:-1,fl:Array.isArray(v.fl)?v.fl.filter(ok).slice(0,20):d.sb.map((_,k)=>k)}}
+  const p=(M.peers||[]).find(x=>x.presence&&x.presence.pid===d.sel&&x.presence.code===M.code),v=p&&p.presence.rev,kk=mKeyR(d);/* cards that have been turned stay turned: the Selecta's phone clears its note as the round is decided, or drops off for a moment, and nobody's table may flip back */if(!(v&&v.r===d.r&&v.ep===d.ep))return M.rvS&&M.rvS.k===kk?M.rvS.v:{i:0,ko:[],pd:-1,fl:[],none:1};
+  const ok=k=>Number.isInteger(k)&&k>=0&&k<n,o={i:ok(v.i)?v.i:0,ko:[],pd:-1,fl:Array.isArray(v.fl)?v.fl.filter(ok).slice(0,20):d.sb.map((_,k)=>k)};M.rvS={k:kk,v:o};return o}
 const mKeyR=d=>"m:"+d.ep+":"+d.r+":"+(d.rs|0);
 function flSave0(d){store.set("wys-fl",{k:mKeyR(d),c:M.code,fl:M.ui.fl,i:M.ui.rev|0})}
 function vMJudge(d){const chat=(d.q||CH[d.c]),sel=d.sel===myPid,n=d.sb.length,list=d.sb.map(subTexts),key=mKeyR(d),prog=d.t?`Round ${d.r+1} of ${d.t}`:`Round ${d.r+1}`;
@@ -5094,7 +5126,7 @@ function vMEnd(d){const wn=mWinners(d),tops=wn.tops,head=tops.length===1?`<h1>${
 /* ---- wiring ---- */
 function bind(){bind0();tvBind();
   {const r=document.getElementById("rejoin"),c=r&&lastRoom();if(c)r.onclick=()=>{buzz(8);connect("player",c)};}
-  app.querySelectorAll("[data-hs]").forEach(b=>b.onclick=()=>{homeStep=b.dataset.hs;if(homeStep!=="home"){setup.play=homeStep;store.set('cg-setup',setup)}buzz(8);render()});
+  app.querySelectorAll("[data-hs]").forEach(b=>b.onclick=()=>{homeStep=b.dataset.hs;if(homeStep==="many"||homeStep==="one"){setup.play=homeStep;store.set('cg-setup',setup)}buzz(8);render()});
   if(S&&(S.screen==="reveal"||S.screen==="pick")){const R=S.R;bindFlips({n:R.subs.length,need:R.need,key:oneKey(),can:true,cur:()=>ui.rev|0,set:k=>{ui.rev=k},fl:()=>ui.fl,open:k=>ui.fl.push(k)})}
   if(S&&S.screen==="hand"){const p=document.getElementById("play");if(p)p.onclick=()=>flyPicks("[data-card].sel",()=>playOne())}}
 function bindM(){bindM0();tvBind();const d=M&&M.st;if(!d)return;
@@ -5158,7 +5190,7 @@ function wordBroke(c){try{const w=document.createTreeWalker(c,4),r=document.crea
 const FITC=new Map(),FITQ=".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard,.stage>.card.hero,.fan .card,.tcards .tc,.tvreel .tc";
 /* Winner screen: the other Replies always show as whole rows. The card gives up some of its size first, on a short phone Share moves beside the card,
    and if a big table still has more than fits, the rows stop at a clean edge with a small arrow under them. */
-const fitWho=()=>app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;/* the TV has a side of the screen for the name: a long one takes two lines before it gets smaller */if(isTV()){b.style.whiteSpace="normal";for(let i=0;i<14&&w>0;i++){const z=parseFloat(getComputedStyle(b).fontSize),n=b.scrollWidth,m=b.clientWidth;if(n<=m+1&&b.offsetHeight<z*2.5)break;b.style.fontSize=(n>m+1?Math.min(z*.96,z*m/n):z*.9).toFixed(1)+"px"}return}b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w&&w>0?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
+const fitWho=()=>app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const pc=getComputedStyle(b.parentElement),w=b.parentElement.clientWidth-(parseFloat(pc.paddingLeft)||0)-(parseFloat(pc.paddingRight)||0)-8;/* the TV has a side of the screen for the name: a long one takes two lines before it gets smaller */if(isTV()){b.style.whiteSpace="normal";for(let i=0;i<14&&w>0;i++){const z=parseFloat(getComputedStyle(b).fontSize),n=b.scrollWidth,m=b.clientWidth;if(n<=m+1&&b.offsetHeight<z*2.5)break;b.style.fontSize=(n>m+1?Math.min(z*.96,z*m/n):z*.9).toFixed(1)+"px"}return}b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w&&w>0?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
 function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector(".rlist"),c=st&&st.querySelector(".wcard");if(isTV()){fitWho();return}if(!st||!c)return;
   st.style.removeProperty("--ww");st.classList.remove("more","tight","short","tiny");fitWho();if(!l)return;l.style.maxHeight="";const top=l.scrollTop,rows=[...l.children],wide=window.innerWidth>=900,px=v=>parseFloat(v)||0,ARW=18;rows.forEach(r=>r.style.minHeight="");
   st.classList.toggle("tight",rows.length>(wide?4:2));const g=px(getComputedStyle(st).rowGap),lg=px(getComputedStyle(l).rowGap),pad=l.offsetHeight-l.clientHeight;let h,room;
@@ -5166,18 +5198,20 @@ function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector
   if(wide)room=st.clientHeight-l.offsetTop-4;
   else{const max=c.offsetWidth,cs=getComputedStyle(st),free=()=>st.clientHeight-px(cs.paddingBottom)-px(getComputedStyle(l).marginBottom)-l.offsetTop+c.offsetHeight-3;
     const want=()=>sum(Math.min(3,rows.length))+(rows.length>3?ARW:0);let F=free();
-    if(F-want()<158*1.4){st.classList.add("short","tight");fitWho();read();F=free();/* the smallest phones: the winner is on the card and in the row above already, so the big name gives way */if((F-sum(1)-(rows.length>1?ARW:0))/1.4<128){st.classList.add("tiny");read();F=free()}}
-    const least=sum(1)+(rows.length>1?ARW:0),w=Math.min(max,Math.max(Math.min(150,(F-least)/1.4),(F-want())/1.4));st.style.setProperty("--ww",w.toFixed(1)+"px");room=F-w*1.4}
+    if(F-want()<Math.min(max,215)*1.4){st.classList.add("short","tight");fitWho();read();F=free();/* the smallest phones: the winner is on the card and in the row above already, so the big name gives way */if((F-sum(1)-(rows.length>1?ARW:0))/1.4<128){st.classList.add("tiny");read();F=free()}}
+    const least=sum(1)+(rows.length>1?ARW:0),w=Math.min(max,Math.max(Math.min(210,(F-least)/1.4),(F-want())/1.4));st.style.setProperty("--ww",w.toFixed(1)+"px");room=F-w*1.4}
   let k=rows.length;if(sum(k)>room+1){const rh=Math.max(...h);rows.forEach(r=>r.style.minHeight=rh+"px");k=Math.max(1,Math.min(rows.length-1,Math.floor((room-ARW+lg)/(rh+lg))));l.style.maxHeight=(rh*k+lg*(k-1)+pad)+"px"}
   else l.style.maxHeight=(sum(k)+pad+1)+"px";
   l.scrollTop=top;if(k<rows.length){st.classList.add("more");const end=()=>st.classList.toggle("ended",l.scrollTop>l.scrollHeight-l.clientHeight-6);l.onscroll=end;end()}}
-function fitCards(){try{if(!app.querySelectorAll)return;try{fitWon()}catch(e){}app.querySelectorAll(FITQ).forEach(c=>{if(c.classList.contains("down")||c.classList.contains("pile")||!c.offsetWidth)return;
-  c.style.fontSize="";const w=c.offsetWidth,key=w+"|"+innerHeight+"|"+c.className.replace(/\b(sel|cur|flnow|jin|enter|pickd?)\b/g,"")+"|"+(c.parentElement||c).className+"|"+c.textContent;let f=FITC.get(key);
+/* the reader's name stays on one line while it can, so the card under it keeps its size */
+function fitName(){app.querySelectorAll(".fin h1").forEach(b=>{/* the winner's name on the last screen: a long word gets smaller before it can run off the side */b.style.fontSize="";const m=b.parentElement.clientWidth-(stripW()?2*(stripW()-16):0),r=document.createRange();let n=0;r.selectNodeContents(b);const cs=getComputedStyle(b),x=FITX||(FITX=document.createElement("canvas").getContext("2d"));x.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;for(const k of b.textContent.split(/\s+/))n=Math.max(n,x.measureText(k).width);if(n>m-10)b.style.fontSize=Math.max(20,parseFloat(cs.fontSize)*(m-10)/n).toFixed(1)+"px"});app.querySelectorAll(".whob .who").forEach(b=>{b.style.fontSize="";b.style.whiteSpace="";const p=b.closest(".whob"),f=p.querySelector(".faces"),v=p.querySelector(".snd"),wide=innerWidth-32-2*(stripW()?stripW()-16:0),w=wide-(f?f.offsetWidth+16:0)-(v&&!stripW()?v.getBoundingClientRect().width+16:0),z=parseFloat(getComputedStyle(b).fontSize);b.style.whiteSpace="nowrap";const n=b.scrollWidth;if(n>w){const k=z*w/n;if(k>=26)b.style.fontSize=k.toFixed(1)+"px";else{b.style.whiteSpace="";b.style.fontSize=Math.min(z,30)+"px"}}})}
+function fitCards(){try{if(!app.querySelectorAll)return;try{stripSet();fitName()}catch(e){}try{fitWon()}catch(e){}app.querySelectorAll(FITQ).forEach(c=>{if(c.classList.contains("down")||c.classList.contains("pile")||!c.offsetWidth)return;
+  c.style.fontSize="";/* a tight screen squeezes the big reading card shorter than 5:7: it gets narrower too, and keeps its shape */if(c.matches(".stage>.card.hero")){c.style.width="";const h0=c.offsetHeight,w0=c.offsetWidth;if(h0<w0*1.4-2)c.style.width=Math.max(110,Math.floor(h0/1.4))+"px"}const w=c.offsetWidth,H=Math.min(w*1.4,c.offsetHeight),key=w+"x"+Math.round(H)+"|"+innerHeight+"|"+c.className.replace(/\b(sel|cur|flnow|jin|enter|pickd?)\b/g,"")+"|"+(c.parentElement||c).className+"|"+c.textContent;let f=FITC.get(key);
   if(f===undefined){const base=parseFloat(getComputedStyle(c).fontSize)||16,st=c.style;
-    const ok=z=>{st.fontSize=z+"px";st.setProperty("aspect-ratio","auto","important");st.alignSelf="flex-start";const h=c.offsetHeight;return h<=w*1.4+1};
+    const fx=st.flex,wd=st.width,ok=z=>{st.fontSize=z+"px";st.setProperty("aspect-ratio","auto","important");st.setProperty("flex","none","important");st.width=w+"px";st.alignSelf="flex-start";const h=c.offsetHeight;return h<=H+1};
     f=0;const cap=wordCap(c,base);if(cap<base||!ok(base)){let lo=8,hi=Math.max(8.25,cap);if(cap<base&&ok(cap))lo=hi;else for(let k=0;k<6;k++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}f=Math.floor(lo*4)/4}
-    for(let k=0;k<7&&(f||base)>8.5&&wordBroke(c);k++){f=Math.max(8,Math.floor((f||base)*.95*4)/4);ok(f)}
-    st.removeProperty("aspect-ratio");st.alignSelf="";st.fontSize="";if(FITC.size>600)FITC.clear();FITC.set(key,f)}
+    for(let k=0;k<14&&(f||base)>8.25&&wordBroke(c);k++){f=Math.max(8,Math.floor((f||base)*.95*4)/4);ok(f)}
+    st.removeProperty("aspect-ratio");st.removeProperty("flex");st.flex=fx;st.width=wd;st.alignSelf="";st.fontSize="";if(FITC.size>600)FITC.clear();FITC.set(key,f)}
   if(f)c.style.fontSize=f+"px";c.toggleAttribute("data-tight",f===8)});
   app.querySelectorAll(".rail .msc b").forEach(b=>{b.style.fontSize="";const w=b.clientWidth,n=b.scrollWidth;if(w&&n>w+1)b.style.fontSize=Math.max(9.5,parseFloat(getComputedStyle(b).fontSize)*w/(n+1)).toFixed(1)+"px"})}catch(e){}}
 try{document.fonts.ready.then(()=>{FITC.clear();fitCards()})}catch(e){}
@@ -5236,7 +5270,7 @@ function afterRender(fresh){afterRender0(fresh);try{facesBind();
   /* everyone is in: one beat of noise before the cards come up */
   if(d&&d.ph==="judge"){const k=mKeyR(d);if(AK!==k){const was=AK;AK=k;if(PN.k===d.ep+":"+d.r+":"+(d.rs|0)&&!dragRM()){const o=document.createElement("div");o.className="allin";o.setAttribute("aria-hidden","true");o.innerHTML="<b>All in</b>";document.body.appendChild(o);setTimeout(()=>o.remove(),1250);SX("allin",{gain:.7*tableGain(),duck:.3,hold:.9});setTimeout(()=>SCN.beat(1),740)}}}
   if(fresh&&scr==="toSel"&&!M){SX("allin",{gain:.7,duck:.3,hold:.9});setTimeout(()=>SCN.beat(1),740)}
-  if(ph!=="won"){hush("win");hush("stamp");hush("laugh")}
+  if(ph!=="won"){hush("win");hush("stamp")}
   realLoad();
   if(ph!==PHW.p){PHW.p=ph;PHW.t=Date.now()}
   if(fresh&&ph!=="won"&&ph!=="end"&&ph!=="review")FX.sweep();
@@ -5281,6 +5315,12 @@ function tossLand(pr,cx,cy,vx,vy,tilt,o){if(!pr||!pr.width||!pr.height||!isFinit
   /* nor does it come to rest on the bottle, or on anything at all where the table is wide; on a phone it may lie across the dominoes or the patty, as a real one would */
   try{for(const e of document.querySelectorAll(window.innerWidth<900?"#props .pbeer":"#props svg")){const b=e.getBoundingClientRect();if(!b.width||getComputedStyle(e).opacity==="0")continue;const l=b.left-pr.left-pw*.3,rt=b.right-pr.left+pw*(window.innerWidth<900?.16:.36),t=b.top-pr.top-pw*.5,bt=b.bottom-pr.top+pw*.5;if(x>l&&x<rt&&y>t&&y<bt)[x,y]=box((l+rt)/2<W/2?rt:l,y)}}catch(e){}
   return {x:Math.round(x/W*1000)/10,y:Math.round(y/H*1000)/10,r:Math.round(Math.max(-16,Math.min(16,(+tilt||0)+vx*8)))}}
+/* Some phones keep the clock and battery in a strip down one side of the screen. The page asks the phone how wide it is; a phone app on that shape that says nothing gets the width of the strip it is known to have. */
+let STW=0,stP=null;const stripW=()=>STW;
+function stripSet(){try{const R=document.documentElement;if(!stP){stP=document.createElement("i");stP.setAttribute("aria-hidden","true");stP.style.cssText="position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)";document.body.appendChild(stP)}
+  const c=getComputedStyle(stP),l=parseFloat(c.paddingLeft)||0;let r=window.__sr!=null?+window.__sr:parseFloat(c.paddingRight)||0;const w=innerWidth,h=innerHeight;if(window.__sr==null&&r<20&&/iPhone/.test(navigator.userAgent)&&apIn()&&w<h&&w>=440&&w<=500&&h/w<1.55)r=84;
+  /* upright: only the top of the page gives way, the rest keeps its width. On its side the whole page does */
+  const up=w<h&&r>l+20;STW=up?Math.round(r):0;R.classList.toggle("strip",up);R.style.setProperty("--sr",(up?r:0)+"px");R.style.setProperty("--pr",(up?16:Math.max(16,r))+"px")}catch(e){}}
 
 /* ---- faces.js ---- */
 /* ---- your icon ---- */
@@ -5384,7 +5424,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
    It listens to one feed only, made for it by the host's phone: no hands, no face-down words, and nobody's name on a Reply until the pick.
    Each phone chooses for itself: the whole table as always, or just the hand while the TV carries the table and the sound.
    If the TV drops out, every phone gets its table back by itself. ===== */
-const TVON=REVIEW_TOOLS;
+const TVON=false;
 const TVI='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2.6"/><path d="M8 21h8"/></g></svg>';
 /* the switch on each phone: a table with cards, or a hand of cards */
 const TBLI='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><rect x="6" y="2.2" width="12" height="19.6" rx="2.6"/><path d="M6 9.6h12"/><rect x="9.6" y="4.4" width="4.8" height="0.6" rx=".3" fill="currentColor" stroke="none"/><g fill="currentColor" stroke="none"><rect x="8" y="12" width="3.4" height="6" rx=".8"/><rect x="12.6" y="12" width="3.4" height="6" rx=".8"/></g></g></svg>',
@@ -5406,13 +5446,19 @@ function tvPub(){const d=pub0(),j=d.ph==="judge",w=d.ph==="won",v=j||w?selRev(d)
 function tvEmit(o){tvV=Math.max(tvV+1,Date.now());tvAt=Date.now();o.ver=tvV;if(M&&M.rm)M.rm.emit("tv",o).catch(()=>{})}
 function tvSend(force){try{if(!TVON||!H||!M||M.role!=="host"||!H.tv||!M.st)return;const o=tvPub(),k=JSON.stringify(Object.assign({},o,{tc:o.tc?1:0}));if(!force&&k===tvK)return;tvK=k;tvEmit(o)}catch(e){try{console.warn("tv",e.message)}catch(_){}}}
 /* a TV that blinks off for a moment is not gone: phones only take the table back after six seconds */
-function tvCount(){if(!TVON||!H||!M||M.role!=="host"||!H.tv)return;const n=(M.peers||[]).filter(p=>p.presence&&p.presence.tv===1&&p.presence.code===H.code).length;
-  if(n<TVN){if(!tvGone){tvGone=Date.now();return}if(Date.now()-tvGone<6000)return}tvGone=0;if(n!==TVN){TVN=n;send()}}
+const tvPeers=()=>(M.peers||[]).filter(p=>p.presence&&p.presence.tv===1&&p.presence.code===H.code);
+function tvCount(){if(!TVON||!H||!M||M.role!=="host")return;const l=tvPeers(),n=l.length;
+  /* a screen that sat in the game before it became the TV gives its seat up: a TV never holds cards */
+  for(const t of l){const w=t.presence.was;if(typeof w!=="string"||w===myPid||!H.players.some(p=>p.pid===w)||M.peers.some(p=>p.presence&&p.presence.pid===w))continue;if(H.phase==="lobby")hostKick(w);else if(H.phase!=="end"&&hLeave(w))send()}
+  /* a TV with the right code switches the host's TV on by itself. If the host turned it off it stays off until that TV has gone */
+  if(!H.tv){if(n>0){tvGone=0;if(!H.tvno)tvSet(true)}else if(H.tvno){if(!tvGone)tvGone=Date.now();else if(Date.now()-tvGone>6000){tvGone=0;H.tvno=false;render()}}return}
+  if(n<TVN||(!n&&!TVN)){if(!tvGone){tvGone=Date.now();return}if(Date.now()-tvGone<6000)return}tvGone=0;if(n!==TVN||!n){TVN=n;if(!n)H.tv=false;send()}}
 function send(){send0();tvSend()}
 function hostPeers(ch){hostPeers0(ch);tvCount();tvSend()}
 function flSave(d){flSave0(d);if(M&&M.role==="host")tvSend()}
-if(TVON&&typeof setInterval==="function"&&typeof window!=="undefined"&&!window.__noClock)setInterval(()=>{if(!H||!H.tv)return;tvCount();if(Date.now()-tvAt>3800)tvSend(1)},1000);
-function tvSet(on){if(!H||M.role!=="host")return;H.tv=!!on;TVN=0;tvGone=0;tvK="";if(on&&nearOf(H.code)==null)nearSet(H.code,true);if(on)tvCount();else tvEmit({code:H.code,ep:H.epoch,off:1});send()}
+if(TVON&&typeof setInterval==="function"&&typeof window!=="undefined"&&!window.__noClock)setInterval(()=>{if(!H||!M||M.role!=="host")return;tvCount();if(H&&Date.now()-tvAt>3800){if(H.tv)tvSend(1);else if(H.tvno&&tvPeers().length)tvOff()}},1000);
+const tvOff=()=>tvEmit({code:H.code,ep:H.epoch,off:1,hn:hostNm(M.st||{pl:[]})||""});
+function tvSet(on){if(!H||M.role!=="host")return;H.tv=!!on;H.tvno=!on;TVN=0;tvGone=0;tvK="";if(on)TVN=tvPeers().length;else tvOff();send()}
 function tvBye(){if(H&&H.tv&&M&&M.role==="host"){const o=tvPub();o.cl=1;tvEmit(o)}}
 
 /* ---- each phone's own choice ---- */
@@ -5420,10 +5466,10 @@ const nearOf=c=>{const n=store.get("wys-near",null);return n&&n.c===c?!!n.v:null
 const tvLive=()=>!!(TVON&&M&&M.role!=="tv"&&M.st&&M.st.tv>0);
 function honly(){return tvLive()&&nearOf(M.code)===true}
 let tvOpen=false;
-function tvBtn(d){if(!TVON||!d||isTV())return "";const host=M.role==="host",live=d.tv>0,near=honly();if(!host)return live?`<button class="mute tvsw" data-near aria-pressed="${near}" aria-label="${near?"Hand only. Show the whole table":"Whole table. Show only my hand"}">${near?HNDI:TBLI}</button>`:"";
+function tvBtn(d){if(!TVON||!d||isTV())return "";const host=M.role==="host",live=d.tv>0,near=honly();if(host&&d.tv==null&&!(H&&H.tvno))return "";if(!host)return live?`<button class="mute tvsw" data-near aria-pressed="${near}" aria-label="${near?"Hand only. Show the whole table":"Whole table. Show only my hand"}">${near?HNDI:TBLI}</button>`:"";
   return `<span class="tvwrap"><button class="mute tvsw${d.tv!=null?live?" tvok":" on":""}" data-tvmenu aria-haspopup="true" aria-expanded="${tvOpen}" aria-label="TV">${TVI}</button><div class="tvpop" role="group" aria-label="TV" ${tvOpen?"":"hidden"}>${tvSw("data-tvtog",d.tv!=null,TVI,"TV")}${live?tvSw("data-near",near,HNDI,"Hand only"):""}</div></span>`}
 const tvSw=(a,on,ic,t)=>`<button class="sw" role="switch" ${a} aria-checked="${!!on}"><span class="tvl">${ic}${t}</span><i class="knob" aria-hidden="true"></i></button>`;
-const tvRow=d=>TVON&&M.role==="host"?`<div class="setrow tvrow"><span>TV</span><i class="tvst${d.tv!=null?d.tv>0?" tvok":" on":""}" aria-hidden="true">${TVI}</i><button class="chip tg" data-tvtog aria-pressed="${d.tv!=null}">${d.tv!=null?"On":"Off"}</button></div>`:"";
+const tvRow=d=>TVON&&M.role==="host"&&(d.tv!=null||H&&H.tvno)?`<div class="setrow tvrow"><span>TV</span><i class="tvst${d.tv!=null?d.tv>0?" tvok":" on":""}" aria-hidden="true">${TVI}</i><button class="chip tg" data-tvtog aria-pressed="${d.tv!=null}">${d.tv!=null?"On":"Off"}</button></div>`:"";
 if(TVON&&typeof document!=="undefined"&&document.addEventListener)document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest||!M)return;
   if(t.closest("[data-tvmenu]")){e.preventDefault();tvOpen=!tvOpen;render();return}
   if(t.closest("[data-tvtog]")){e.preventDefault();buzz(8);tvSet(!(H&&H.tv));return}
@@ -5442,17 +5488,18 @@ function honlyView(d){const me=mFace(d,myPid),sel=d.sel,f=(p,x)=>`<div class="hf
   return null}
 
 /* ---- the TV itself ---- */
+const TVWAIT=9000;
 async function connectTV(code){if(!TVON)return;code=String(code||"").toLowerCase();if(!/^[a-z0-9]{4}$/.test(code))return;
-  if(M&&M.rm){try{M.rm.leave&&M.rm!==M.lobby&&M.rm.leave()}catch(e){}}clearInterval(hb);myPid=TVPID;
-  M={role:"tv",code,name:"",st:null,ui:mui(),conn:false,err:"",peers:[],rm:null};try{sessionStorage.setItem(SEAT+"wys-tv",code+"|"+Date.now())}catch(e){}render();
+  if(M&&M.rm){try{M.rm.leave&&M.rm!==M.lobby&&M.rm.leave()}catch(e){}}clearInterval(hb);homeStep="home";roomUsed=true;store.set("wys-last",null);const was=realPid;myPid=TVPID;
+  M={role:"tv",code,name:"",st:null,ui:mui(),conn:false,err:"",peers:[],rm:null,at:Date.now()};try{sessionStorage.setItem(SEAT+"wys-tv",code+"|"+Date.now())}catch(e){}render();
   const room=await getRoom();if(!room){M.err="none";render();return}let rm;try{rm=await room.join(ROOM_NS+code,{tv:1})}catch(e){rm=room}if(!M||M.role!=="tv")return;M.rm=rm;M.lobby=room;
   rm.on("tv",msg=>{const d=msg.data;if(!isTV()||!d||typeof d!=="object"||d.code!==M.code)return;M.lastSt=Date.now();if(!hwT)hwT=setInterval(hostWaitTick,1500);hostWaitTick();
     if(M.tvv&&d.ver<=M.tvv&&!(d.ep>(M.tve||0)))return;M.tvv=d.ver;M.tve=d.ep;
-    if(d.off){if(M.st){M.st=null;render()}return}
+    if(d.off){M.off=clean(d.hn,16)||1;if(M.st||!M.offs){M.offs=1;M.st=null;render()}return}M.off=0;M.offs=0;
     if(!Array.isArray(d.pl)||!Array.isArray(d.sb)||!d.rv)return;
-    d.h={};d.rj=[];d.ta=[];d.au=d.au||[];M.peers=[{presence:{pid:d.sel,code:M.code,rev:{r:d.r,ep:d.ep,i:d.rv.i,fl:d.rv.fl}}}];applyState0(d)},e=>{if(M){M.err=e.code;render()}});
+    d.h={};d.rj=[];d.ta=[];d.au=d.au||[];M.peers=[{presence:{pid:d.sel,code:M.code,rev:{r:d.r,ep:d.ep,i:d.rv.i,fl:d.rv.fl}}}];const first=!M.hi;M.hi=1;applyState0(d);if(first)tvHello(d)},e=>{if(M){M.err=e.code;render()}});
   rm.onConnection(c=>{if(!M)return;M.conn=c;const el=document.querySelector(".live");if(el)el.classList.toggle("off",!c)},()=>{});
-  rm.presence({tv:1,code}).catch(()=>{});render()}
+  rm.presence({tv:1,code,was}).catch(()=>{});render();setTimeout(()=>{if(isTV()&&M.code===code&&!M.hi&&!M.off)render()},TVWAIT+50)}
 function tvLeave(){try{sessionStorage.removeItem(SEAT+"wys-tv")}catch(e){}clearInterval(tvSl);if(hwT){clearInterval(hwT);hwT=null}try{const e=document.getElementById("hostwait");if(e)e.remove()}catch(e){}if(M&&M.rm&&M.rm.leave)M.rm.leave().catch(()=>{});M=null;H=null;myPid=realPid;render()}
 const tvLogo='<div class="tvlogo" aria-label="Dead Wid Laugh"><span class="l1">Dead Wid</span><span class="l2">Laugh</span></div>';
 /* the browser needs one tap before it lets a page make sound */
@@ -5461,7 +5508,9 @@ function tvTop(d){return `<div class="tvtop">${tvLogo}<span class="tvr">${d&&/^(
 const tvEnd='<button class="tvx" id="tvx" aria-label="Leave">×</button>',tvSnd=()=>`<button class="tvsnd" id="tvsnd" aria-label="Turn the sound on"${tvMute()&&!muted()?"":" hidden"}>${sndIcon("off")}</button>`;
 function vTV(){const d=M.st,wrap=(b,c)=>`<div class="tv ${c||""}">${tvTop(d)}${b}${tvEnd}${tvSnd()}</div>`;
   if(M.err)return wrap(`<div class="tvc"><div class="who">${M.err==="offline"?"Can’t reach the game":"Lost the room"}</div></div>`);
-  if(!d)return wrap(`<div class="tvc tvwaitc"><div class="who code">${esc(M.code.toUpperCase())}</div>${DOTS}${SR("Waiting for the host to turn the TV on.")}</div>`);
+  if(!d&&M.off)return wrap(`<div class="tvc"><span class="tvbigi">${TVI}</span><div class="who">Turned off${typeof M.off==="string"?" on "+esc(M.off)+"’s phone":""}</div></div>`);
+  if(!d&&!M.hi&&Date.now()-M.at>TVWAIT)return wrap(`<div class="tvc"><div class="who">No game called ${esc(M.code.toUpperCase())}</div><button class="btn" id="tvagain">Try another code</button></div>`);
+  if(!d)return wrap(`<div class="tvc tvwaitc"><div class="who code">${esc(M.code.toUpperCase())}</div>${DOTS}${SR("Finding the game.")}</div>`);
   if(d.dv!==DV)return wrap(`<div class="tvc"><div class="who">Reload this page</div></div>`);
   if(d.cl&&d.ph!=="end")return wrap(`<div class="tvc"><div class="who">${esc(hostNm(d))} closed the room</div></div>`);
   const chat=d.q||CH[d.c],sp=(cls)=>`<div class="tvsel ${cls||""}"><span class="faces">${av(mFace(d,d.sel),"big")}${CROWN}</span><b>${esc(nameOf(d,d.sel))}</b></div>`;
@@ -5477,14 +5526,34 @@ function vTV(){const d=M.st,wrap=(b,c)=>`<div class="tv ${c||""}">${tvTop(d)}${b
   return wrap(`<div class="tvend"><div class="fin">${RAYS}${wn.tops.length===1?`<h1>${esc(wn.tops[0][1])}</h1>`:SR("Shared win")}${podium(sorted,p=>f[p[2]])}${restOf(sorted)}</div>${W.length?`<div class="tvreel"><div class="card win tc" data-reel>${esc(W[tvRi%W.length])}</div></div>`:""}</div>`,"fini")}
 /* the last screen deals tonight's winners one at a time */
 let tvRi=0,tvSl=0,tvEk="";
-function tvAfter(){const d=M&&M.st;try{const s=document.getElementById("tvsnd");if(s)s.hidden=!(tvMute()&&!muted());
+function tvAfter(){const d=M&&M.st;try{if(TVON)tvAskNear();const s=document.getElementById("tvsnd");if(s)s.hidden=!(tvMute()&&!muted());
   /* whose turn it is to talk shows on their own face along the bottom */
   if(isTV()&&d&&d.ph==="judge"){const f=app.querySelector(".rail .issel");if(f&&!f.querySelector(".tvtalk")){const w=document.createElement("span");w.className="tvtalk";w.innerHTML=selRev(d).fl.length>=d.sb.length?DOTS:WAVES;f.appendChild(w)}}
   if(!d||d.ph!=="end"){clearInterval(tvSl);tvSl=0;tvEk="";return}const k=d.ep+":"+(d.gm|0);if(tvEk===k)return;tvEk=k;tvRi=0;clearInterval(tvSl);const W=d.rc&&d.rc.w||[];if(W.length<2)return;
   tvSl=setInterval(()=>{const c=app.querySelector("[data-reel]");if(!c||!isTV()){clearInterval(tvSl);tvSl=0;return}c.classList.add("out");setTimeout(()=>{if(!c.isConnected)return;tvRi++;c.textContent=W[tvRi%W.length];c.classList.remove("out");c.classList.add("inn");setTimeout(()=>c.classList.remove("inn"),600);fitCards()},360)},5200)}catch(e){}}
 function tvGo(code){try{ac();const de=document.documentElement,q=de.requestFullscreen||de.webkitRequestFullscreen;if(q&&!apIn()){const p=q.call(de,{navigationUI:"hide"});if(p&&p.catch)p.catch(()=>{})}}catch(e){}connectTV(code)}
-const tvJoinBtn=()=>TVON?`<button class="btn ghost small tvjoinb" id="jtv" aria-label="Use this screen as the TV">${TVI}<span>Join as a TV</span></button>`:"";
-function tvBind(){const j=document.getElementById("jtv");if(j)j.onclick=()=>{const i=document.getElementById("jcode"),c=(i&&i.value||"").toLowerCase();if(!/^[a-z0-9]{4}$/.test(c)){if(i)i.focus();alertNote("Type the four-letter code from the host's phone.");return}tvGo(c)};
+/* ---- the way in: TV is its own choice on the front page, then one code box and nothing else ---- */
+const TVBIG='<svg class="mi mtv" viewBox="0 0 64 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="50" height="30" rx="4.5"/><path d="M22 41h20"/></g><g class="tvc3" fill="currentColor"><rect x="19" y="11" width="11" height="16" rx="2.4" transform="rotate(-7 24 19)"/><rect x="34" y="11" width="11" height="16" rx="2.4" transform="rotate(7 40 19)"/></g></svg>';
+const tvMode=()=>TVON?`<button class="mode" data-hs="tv" aria-label="TV. Make this screen the TV for a game on phones">${TVBIG}<span><b>TV</b></span></button>`:"";
+/* an invite opened on a big screen: is it somebody playing, or is it the TV? Ask before it takes a seat */
+const tvAsk=()=>TVON&&!TVQ.via&&typeof window!=="undefined"&&window.innerWidth>=900;
+function vTVset(){const ask=homeStep==="ask";
+  return `<div class="top home"><button class="homebtn" ${ask?"data-tvno":'data-hs="home"'} aria-label="Back to the start">‹ Back</button><span class="tright">${soundBtn()}</span></div>
+  ${ask?`<h1 class="sech">Join ${esc(ROOM.toUpperCase())}</h1><div class="modes tvask2"><button class="mode go2" data-hs="many"><svg class="mi" viewBox="0 0 64 44" aria-hidden="true"><g fill="currentColor" stroke="#14131b" stroke-width="2"><rect x="14" y="10" width="17" height="25" rx="3.4" transform="rotate(-16 22 34)"/><rect x="24" y="6" width="17" height="25" rx="3.4"/><rect x="34" y="10" width="17" height="25" rx="3.4" transform="rotate(16 42 34)"/></g></svg><span><b>Play</b></span></button><button class="mode" data-tvroom>${TVBIG}<span><b>TV</b></span></button></div>`
+  :`<div class="tvset"><div class="tvframe"><input type="text" id="tvcode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="The four-letter code on the host’s phone"><i class="tvslots" aria-hidden="true"><b></b><b></b><b></b><b></b></i></div><p class="tvhint"><svg viewBox="0 0 30 44" aria-hidden="true"><rect x="3" y="2" width="24" height="40" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><text x="15" y="26" text-anchor="middle" font-size="8.5" font-weight="900" fill="currentColor">CODE</text></svg><span>Type the code on the host’s phone</span></p></div>`}`}
+/* the TV found its game: the host's face and a tick, big, then out of the way */
+function tvPop(cls,html,ms){try{document.querySelectorAll("."+cls).forEach(e=>e.remove());const o=document.createElement("div");o.className=cls;o.innerHTML=html;document.body.appendChild(o);if(ms)setTimeout(()=>o.remove(),ms);return o}catch(e){return null}}
+const TICK3='<svg class="tk3" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#19a35b"/><path d="M13 25l8 8 15-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function tvHello(d){const h=(d.pl||[]).find(p=>p[0]===d.host)||(d.pl||[])[0];if(!h)return;tvPop("tvhi",`<div>${av(mFace(d,h[0]),"huge")}${TICK3}</div><b>${esc(h[1])}’s game</b>`,2600)}
+/* and every phone hears about it once: a person in the room gets just their hand, a person at home keeps the whole table */
+function tvAskNear(){const d=M&&M.st,open=document.querySelector(".tvnew");if(!tvLive()||nearOf(M.code)!=null||d.cl||d.ph==="end"||!d.pl.some(p=>p[0]===myPid)){if(open)open.remove();return}if(open||document.querySelector(".facesheet,.thov"))return;
+  const o=tvPop("tvnew",`<div class="tvcard" role="dialog" aria-modal="true" aria-label="The TV is on"><span class="tvbigi">${TVBIG}${TICK3}</span><h2>Can you see the TV?</h2><div class="tvyn"><button class="btn" data-see="1">${HNDI}<span>Yes</span></button><button class="btn ghost" data-see="0">${TBLI}<span>No</span></button></div></div>`);if(!o)return;buzz(12);
+  o.onclick=e=>{const b=e.target.closest("[data-see]");if(!b||!M)return;buzz(8);nearSet(M.code,b.dataset.see==="1");o.remove();document.body.classList.add("nearflip");setTimeout(()=>document.body.classList.remove("nearflip"),600);render()}}
+function tvBind(){const i=document.getElementById("tvcode");if(i){const show=()=>{const v=i.value=i.value.replace(/[^a-z0-9]/gi,"").slice(0,4).toUpperCase();document.querySelectorAll(".tvslots b").forEach((b,k)=>{b.textContent=v[k]||"";b.className=k===v.length?"cur":""});return v};
+    show();i.oninput=()=>{if(show().length===4)tvGo(i.value)};i.onkeydown=e=>{if(e.key!=="Enter")return;if(show().length===4)tvGo(i.value);else{const f=i.parentNode;f.classList.remove("no");void f.offsetWidth;f.classList.add("no")}};try{i.focus({preventScroll:true})}catch(e){}}
+  const r=app.querySelector("[data-tvroom]");if(r)r.onclick=()=>{const c=ROOM;roomUsed=true;try{history.replaceState(null,"",location.pathname)}catch(e){}tvGo(c)};
+  const n=app.querySelector("[data-tvno]");if(n)n.onclick=()=>{roomUsed=true;try{history.replaceState(null,"",location.pathname)}catch(e){}homeStep="home";render()};
+  const g=document.getElementById("tvagain");if(g)g.onclick=()=>{tvLeave();homeStep="tv";render()};
   const x=document.getElementById("tvx");if(x)x.onclick=tvLeave;const s=document.getElementById("tvsnd");if(s)s.onclick=()=>{ac();try{AC.resume().then(()=>{syncLobbyMusic();s.hidden=true})}catch(e){}}}
 if(TVON&&typeof window!=="undefined"&&window.addEventListener){window.addEventListener("pointerdown",()=>{if(!isTV())return;ac();setTimeout(()=>{const s=document.getElementById("tvsnd");if(s)s.hidden=!(tvMute()&&!muted());syncLobbyMusic()},250)},true);
   setTimeout(()=>{try{const w=String(sessionStorage.getItem(SEAT+"wys-tv")||"").split("|"),c=TVQ.code||(Date.now()-(+w[1]||0)<108e5?w[0]:"");if(TVQ.code)history.replaceState(null,"",location.pathname);if(c&&!M&&!S)connectTV(c)}catch(e){}},0)}
@@ -5492,11 +5561,11 @@ if(TVON&&typeof window!=="undefined"&&window.addEventListener){window.addEventLi
 /* ---- hooks ---- */
 function vM(){if(isTV())return vTV();const d=M.st;if(!M.err&&d&&!d.cl&&d.dv===DV&&honly()){const v=honlyView(d);if(v)return v}return vM0()}
 function setScene(){setScene0();try{const c=document.body.classList;c.toggle("tv",isTV());c.toggle("honly",honly())}catch(e){}}
-async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code===ROOM&&nearOf(code)==null)nearSet(code,true);TVN=0;tvK="";return connect0(role,code)}
+async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEAT+"wys-tv")}catch(e){}if(role!=="host"&&TVQ.via&&code===ROOM&&nearOf(code)==null)nearSet(code,true);TVN=0;tvK="";return connect0(role,code)}
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="624660cf028b";
+const REL="fc262b8a1888";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
