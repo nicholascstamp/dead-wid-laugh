@@ -1349,6 +1349,10 @@ body[data-ph=end] .rays{position:fixed;top:36dvh}
 .pc b{white-space:normal;line-height:1.1;overflow:visible}
 /* the Chat on the table is as big as the table has room for, whatever its words */
 @supports (container-type:size){@media (max-width:899px){.handstage .table{container-type:size;min-height:150px}.handstage .table>.card:not(.pile){flex:0 0 clamp(96px,calc((100cqh - 6px)*.714),min(44vw,180px))!important;max-width:none}}}
+/* card editor: plain page, nothing floats over anything */
+body[data-ph=review] #app{background:rgba(12,11,18,.78)}body[data-ph=review] .bar,body[data-ph=review] .top{position:static!important;margin:0!important;background:none!important;padding:8px 0 0!important}
+body[data-ph=review] #app .stage{flex:none;gap:8px;padding:6px 0}body[data-ph=review] .stage>.card{width:min(46vw,190px)!important;aspect-ratio:5/7;min-height:0!important;margin:0 auto;font-size:15px;padding:14px 13px 30px}
+body[data-ph=review] .rvcardcut{opacity:.5}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
