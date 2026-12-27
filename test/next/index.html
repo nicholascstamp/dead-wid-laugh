@@ -898,7 +898,7 @@ html.sliding,html.sliding body{overflow-x:hidden}
 </style>
 <style id="session">
 /* ===== Session build. One stage from the first tap to the podium: a lit scene, a real table, faces round it. ===== */
-:root{--hw:min(41vw,172px,calc(30dvh*.714));--jw:min(80vw,350px,calc((100dvh - 268px)*.714));--ww:min(66vw,290px,calc((100dvh - 372px)*.714));--ease:cubic-bezier(.2,.9,.25,1);--back:cubic-bezier(.2,1.5,.35,1)}
+:root{--hw:min(41vw,172px,calc(30dvh*.714));--jw:min(80vw,350px,calc((100dvh - 268px)*.714));--ww:min(66vw,290px,calc((100dvh - 392px)*.714));--ease:cubic-bezier(.2,.9,.25,1);--back:cubic-bezier(.2,1.5,.35,1)}
 #gl,#fg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #fg{transform-origin:50% 100%;will-change:transform,opacity;pointer-events:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
@@ -1080,6 +1080,8 @@ body.inround[data-ph=play] .stage,body.inround[data-ph=judge] .stage{min-height:
 .table>.card{flex:0 0 38%;max-width:158px;align-self:center;font-size:clamp(13.5px,3.9vw,16px);padding:12px 12px 28px;border-width:5px}
 .table>.card.hero,.table.big>.card{flex-basis:46%;max-width:210px;font-size:clamp(16px,4.7vw,20px);padding:15px 14px 34px}
 .table>.card .tag{left:12px;bottom:9px}
+.table>.card.fit1{font-size:13px}.table>.card.fit2{font-size:12px;line-height:1.2}.table>.card.fitwide{flex-basis:47%;max-width:190px;font-size:12.5px}
+.stage .wcard .card.win.fit1{font-size:18px}.stage .wcard .card.win.fit2{font-size:15.5px;line-height:1.2}
 .table>.pile{--pw:92px}.table>.pile .pcard{width:92px;height:129px;margin:-64.5px 0 0 -46px}
 .hint{text-align:center;margin:6px 0 0;font-weight:700;color:var(--cream);text-shadow:0 1px 4px rgba(0,0,0,.8);min-height:20px;flex:none}
 .hand{align-items:flex-start;flex:none;gap:0;padding:50px calc(50vw - var(--hw)/2) 22px;margin:-24px -16px 0;position:relative;z-index:31;pointer-events:none;scroll-snap-type:x proximity;scroll-padding-inline:0}
@@ -1099,7 +1101,7 @@ body.inround[data-ph=play] .stage,body.inround[data-ph=judge] .stage{min-height:
 body.inround .jstage .note,body.inround .jhint{background:none;padding:0;text-shadow:0 1px 4px rgba(0,0,0,.85)}
 .jstage{gap:8px;justify-content:center}
 .jwho{display:flex;gap:11px;align-items:center;justify-content:center;font-weight:750;font-size:16px;color:var(--cream);margin:0}
-.jud{gap:6px}
+.jud{gap:6px;width:100%}.stage .jud .jstrip{width:calc(100% + 32px)}
 .jstrip{gap:14px;padding:16px calc((100% + 32px - var(--jw))/2) 20px;perspective:1400px;overflow-y:clip;overflow-x:auto}
 .jstrip .jcard{flex:0 0 var(--jw);font-size:clamp(23px,min(6.9vw,4dvh),33px);line-height:1.22;padding:26px 24px 40px;overflow:visible;transform-style:preserve-3d;transition:filter .3s,border-color .2s}
 .jstrip .jcard .cback{display:none!important}
@@ -1167,6 +1169,8 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
 .fin h1{margin-bottom:46px}
 .tcards{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:8px 16px 18px;scroll-snap-type:x proximity;scrollbar-width:none}.tcards::-webkit-scrollbar{display:none}
 .tcards .tc{flex:0 0 min(46vw,190px);aspect-ratio:5/7;font-size:clamp(14.5px,4.1vw,17px);line-height:1.24;padding:15px 14px 34px;scroll-snap-align:center;animation:none;box-shadow:0 0 0 2px var(--ink),0 10px 20px rgba(0,0,0,.4);overflow:hidden}
+.extra{display:flex;justify-content:center;gap:10px;margin:12px 0 4px;flex-wrap:wrap}.extra .recapshare,.extra .sharerow{margin:0}.extra .sharebtn{margin:0;min-height:48px;border-radius:15px}
+.fin+.score{margin-bottom:10px}
 .score div{border-radius:15px;background:rgba(14,13,20,.7)}
 /* coach marks */
 .cring{box-shadow:0 0 0 200vmax rgba(6,5,10,.5)}
@@ -1174,7 +1178,7 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
 .ctip h3{font:400 25px/1 WysSign,Impact,sans-serif;color:#0b0d0b;margin:6px 0 8px}.ctip p{color:#2b281f}.ctip .hstep{color:#6b6350;opacity:1}
 .ctip .btn.ghost{color:#2b281f;background:none;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25);-webkit-backdrop-filter:none;backdrop-filter:none}
 /* short phones: Safari with its bars showing */
-@media (max-height:700px){.rail .av{width:33px;height:33px}.rail .pts{top:26px}.rail{margin-bottom:4px}.reads{gap:14px}.passer .av.huge{width:88px;height:88px}.wonstage{gap:8px}.top{margin-bottom:0}.rbar{margin-bottom:4px}:root{--jw:min(78vw,350px,calc((100dvh - 246px)*.714))}.fan{min-height:140px}.fan .card{font-size:13.5px}.tagline{margin-top:10px;font-size:14px}.modes{gap:9px}.homebar{padding-top:8px}.homebar .btn{min-height:42px;padding:8px 14px}.handstage .table{min-height:158px}.table>.card{max-width:128px}.hand{padding-top:44px;margin-top:-22px;padding-bottom:18px}.mode{min-height:68px}}
+@media (max-height:700px){.rail .av{width:33px;height:33px}.rail .pts{top:26px}.rail{margin-bottom:4px}.reads{gap:14px}.passer .av.huge{width:88px;height:88px}.wonstage{gap:8px}.top{margin-bottom:0}.rbar{margin-bottom:4px}:root{--jw:min(78vw,350px,calc((100dvh - 272px)*.714))}.fan{min-height:140px}.fan .card{font-size:13.5px}.tagline{margin-top:10px;font-size:14px}.modes{gap:9px}.homebar{padding-top:8px}.homebar .btn{min-height:42px;padding:8px 14px}.handstage .table{min-height:158px}.table>.card{max-width:128px}.hand{padding-top:44px;margin-top:-22px;padding-bottom:18px}.mode{min-height:68px}}
 /* a laptop or a TV: the whole table, the whole hand */
 @media (min-width:900px){
  #app{max-width:640px}
@@ -1190,6 +1194,7 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
  body.inround .bar{justify-content:center}body.inround .bar .btn:not(.small){flex:0 1 340px}
  .rail .seatc{max-width:118px}.rail .av{width:50px;height:50px}.rail .pts{top:42px;margin-left:12px}.rail .msc{font-size:14px}.rail .crn{width:34px;margin-left:-17px;top:-9px}.rail .tick{margin-left:-34px;width:22px;height:22px}
  .table>.card{flex-basis:min(230px,calc((100dvh - 560px)*.68));max-width:none;font-size:clamp(14px,2.2dvh,20px);padding:15px 16px 32px}
+ .table>.card.fit1{font-size:clamp(13px,1.9dvh,17px)}.table>.card.fit2{font-size:clamp(12px,1.7dvh,15px)}.table>.card.fitwide{flex-basis:min(270px,calc((100dvh - 560px)*.82));max-width:none;font-size:clamp(12px,1.7dvh,15px)}
  .table>.card.hero,.table.big>.card{flex-basis:260px;max-width:260px;font-size:24px}
  .waits .table.big{min-height:390px}.waitl{width:460px}
  .table>.pile{--pw:128px}.table>.pile .pcard{width:128px;height:179px;margin:-89.5px 0 0 -64px}.table .pback{font-size:21px}
@@ -1197,7 +1202,7 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
  .hand{--hw:min(172px,calc(27dvh*.714));justify-content:center;padding:34px 0 40px;margin:0;overflow:visible;pointer-events:auto}
  .hand>.reply{margin-inline:min(0px,calc((min(1330px,100vw - 130px) - 10*var(--hw))/20));font-size:16.5px}
  .hand>.reply:hover{z-index:6;transform:translateY(-22px) scale(1.08)}.hand>.reply.sel{transform:translateY(-34px) scale(1.1)}
- .jstrip{margin:0 auto;padding-inline:calc((100% - var(--jw))/2)}
+ .stage .jud .jstrip{width:100%;margin:0;padding-inline:calc((100% - var(--jw))/2)}
  :root{--jw:min(400px,calc((100dvh - 330px)*.714));--ww:min(330px,calc((100dvh - 420px)*.714))}
  .stage>.card.hero{width:min(340px,calc((100dvh - 400px)*.714));font-size:32px}
  .wonstage .rlist{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));width:min(100%,860px);margin:6px auto 0}
@@ -1209,6 +1214,7 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
 
 .fan .dnew{animation:deal .5s 2.5s var(--back) both!important}
 .fan .r1{z-index:1}.fan .dplay{z-index:3}
+.nb{white-space:nowrap}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4452,10 +4458,13 @@ function flTrack(key,fl,need,seeded){ // note a card turning, once, and line up 
   const seen=FL_SEEN[key];if(!seen){FL_SEEN={[key]:new Set(seeded?fl:[])};if(seeded){fl.forEach(i=>FLAT[key+"#"+i]=1);return}}
   const s=FL_SEEN[key];fl.forEach(i=>{if(s.has(i))return;s.add(i);FLAT[key+"#"+i]=Date.now();const g=tableGain(),ord=s.size-1;
     SX("flip"+pick3(3),{gain:.9*g,t:.05});buzz(8);
-    const hit=k=>{try{const c=app.querySelector('[data-jc="'+i+'"]'),f=c&&c.querySelectorAll("b.fill")[k],m=f&&midOf(f)||c&&midOf(c);if(m){FX.sparks(m[0],m[1],16,null,.62);FX.dust(m[0],m[1]+m[3]/2,7,m[2]*.5)}SCN.beat(.8);buzz(18)}catch(e){}};
+    const hit=k=>{try{const c=app.querySelector('[data-jc="'+i+'"]'),f=c&&c.querySelectorAll("b.fill:not(.f2)")[k],m=f&&midOf(f)||c&&midOf(c);if(m){FX.sparks(m[0],m[1],16,null,.62);FX.dust(m[0],m[1]+m[3]/2,7,m[2]*.5)}SCN.beat(.8);buzz(18)}catch(e){}};
     for(let k=0;k<(need||1);k++){SX("slot"+Math.min(4,(ord+k)%5),{gain:.95*g,t:.52+k*.26,duck:.35,hold:.4,dub:.22});if(!dragRM())setTimeout(()=>hit(k),520+k*260)}})}
 const flCls=(key,i)=>{const t=FLAT[key+"#"+i];if(!t)return "";const e=Date.now()-t;return e<1500?` flnow" style="--fd:${-e}ms`:""};
-const slotWords=h=>{let q=0;return h.replace(/<b class="fill">([\s\S]*?)<\/b>/g,(m,x)=>{let w=0;return `<b class="fill" style="--q:${q++}">`+x.split(/(\s+)/).map(t=>/^\s*$/.test(t)?t:`<span class="fw" style="--wi:${w++}">${t}</span>`).join("")+"</b>"})};
+const slotWords=h=>{let q=0;const F=(x,q,c)=>{let w=c||0;return x.split(/(\s+)/).map(t=>/^\s*$/.test(t)?t:`<span class="fw" style="--wi:${w++}">${t}</span>`).join("")};
+  return h.replace(/<b class="fill">([\s\S]*?)<\/b>(?:(<span class="jq">)([.,!?;:”"’)…]+|&quot;|&#39;)+)?/g,(m,x,jq)=>{const k=q++,st=`style="--q:${k}"`;if(!jq)return `<b class="fill" ${st}>${F(x)}</b>`;
+    const pu=m.slice(m.lastIndexOf('<span class="jq">')+17),i=x.search(/\S+\s*$/),a=x.slice(0,i),z=x.slice(i);
+    return (a?`<b class="fill" ${st}>${F(a)}</b>`:"")+`<span class="nb"><b class="fill${a?" f2":""}" ${st}>${F(z,k,a?a.trim().split(/\s+/).length:0)}</b><span class="jq">${pu}</span></span><span class="jq">`})};
 const BACK='<span class="cback" aria-hidden="true"><span>Weh Yuh<br>Seh?</span></span>';
 function judgeHTML(o){
   const n=o.list.length,i=Math.max(0,Math.min(n-1,o.i)),fl=o.fl||o.list.map((_,k)=>k),up=k=>fl.includes(k),all=o.list.every((_,k)=>up(k)),left=n-o.list.filter((_,k)=>up(k)).length;
@@ -4500,14 +4509,15 @@ function winShow(seat,name){try{ /* sting on the pick, stamp on the drum, then t
 /* ---- the last screen ---- */
 function podium(list,face){const hi=list.length?list[0][1]:0;const top3=list.slice(0,3);const ord=top3.length===3?[1,0,2]:top3.length===2?[1,0]:[0];
   return `<div class="pod p${top3.length}">${ord.map(k=>{const p=top3[k],pl=1+list.filter(x=>x[1]>p[1]).length;return `<div class="pc pl${Math.min(3,pl)}" style="--d:${[1.5,.8,.3][Math.min(3,pl)-1]}s">${pl===1&&hi>0?`<span class="pcrown">${CROWN}</span>`:""}${av(face(p),"huge")}<b>${esc(p[0])}</b><div class="plinth"><span>${p[1]}</span></div></div>`}).join("")}</div>`}
+const restOf=l=>l.length>3?`<div class="score">${l.slice(3).map(p=>`<div><span>${esc(p[0])}</span><span>${p[1]}</span></div>`).join("")}</div>`:"";
 const lineCards=rc=>rc.w.length?`<h2>Tonight’s cards</h2><div class="tcards">${rc.w.map((x,i)=>`<div class="card win tc" style="--i:${i}">${esc(x)}<span class="tag">Round ${i+1}</span></div>`).join("")}</div>`:"";
 function vEnd(){const list=S.players,hi=Math.max(...list.map(p=>p.score)),tops=list.filter(p=>p.score===hi);
   const head=S.shared?`Shared win: ${S.shared.map(esc).join(" and ")}`:tops.length===1?`${esc(tops[0].name)} takes it`:"It's a tie",canTie=tops.length>1&&!S.shared&&!S.tieDone;
   const sorted=list.map((p,i)=>[p.name,p.score,i]).sort((a,b)=>b[1]-a[1]),rc=oneRecap();
-  return `${top("Final")}<div class="fin">${RAYS}<h1>${head}</h1>${podium(sorted,p=>p[2])}</div>${sorted.length>3?standings():""}
-  ${canTie?'<p class="muted tieline">Tied at the top. Settle it with one fresh card.</p>':""}${recapShare(oneRecapItem())}${lineCards(rc)}
+  return `${top("Final")}<div class="fin">${RAYS}<h1>${head}</h1>${podium(sorted,p=>p[2])}</div>${restOf(sorted)}
+  ${canTie?'<p class="muted tieline">Tied at the top. Settle it with one fresh card.</p>':""}<div class="extra">${recapShare(oneRecapItem())}<button class="btn ghost small" id="copy">Copy notes</button></div>${lineCards(rc)}
   <p class="note" id="saved" role="status">${esc(saveMsg)}</p><p class="note" id="copied"></p>
-  <div class="bar endbar">${canTie?'<button class="btn gold" id="tie">Tiebreak</button>':""}<button class="btn ghost small" id="copy">Copy notes</button><button class="btn ghost small" id="again">New game</button><button class="btn ${canTie?"ghost small":""}" id="rematch">Rematch</button></div>`}
+  <div class="bar endbar">${canTie?'<button class="btn gold" id="tie">Tiebreak</button>':""}<button class="btn ghost small" id="again">New game</button><button class="btn ${canTie?"ghost small":""}" id="rematch">Rematch</button></div>`}
 
 /* ---- phones ---- */
 function mTop(right){const d=M.st;return `<div class="top">${homeBtn()}${callBtn(d)}<span class="tright"><span class="pill"><i class="live ${M.conn?"":"off"}" aria-hidden="true"></i>${right?`${right} · `:""}<b class="rc">${esc((M.code||"").toUpperCase())}</b></span>${helpBtn()}${soundBtn()}</span></div>${d&&d.t&&/^(play|judge|won|write)$/.test(d.ph)?railBar(d.r,d.t):""}`}
@@ -4558,9 +4568,9 @@ function vMWon(d){const s=d.sb[d.w],chat=(d.q||CH[d.c]),last=d.t>0&&d.r+1>=d.t,a
     rest:others.length?`<div class="list rlist">${others.map(k=>`<div class="mini">${au[k]?av(mFace(d,au[k]),"sm"):""}<span>${esc(subTexts(d.sb[k]).map(t=>rvDisp(t,"Reply")).join(" / "))}<small>${au[k]?esc(nameOf(d,au[k])):""}</small></span></div>`).join("")}</div>`:""})}
   <div class="bar">${leaveCtl()}${M.role==="host"?`<button class="btn" id="hnext">${last?"Final scores":"Next round"}</button>`:`<p class="note barnote">${esc(nameOf(d,d.host))} deals the next card.</p>`}</div>`}
 function vMEnd(d){const wn=mWinners(d),tops=wn.tops,head=tops.length===1?`${esc(tops[0][1])} takes it`:`Shared win: ${tops.map(p=>esc(p[1])).join(" and ")}`,f=faceMap(d.pl.map(p=>p[0])),sorted=d.pl.map(p=>[p[1],p[2],p[0]]).sort((a,b)=>b[1]-a[1]);
-  return `${mTop("Final")}<div class="fin">${RAYS}<h1>${head}</h1>${podium(sorted,p=>f[p[2]])}</div>${sorted.length>3?mStand(d):""}${recapShare(mRecapItem(d))}${d.rc?lineCards(d.rc):""}
+  return `${mTop("Final")}<div class="fin">${RAYS}<h1>${head}</h1>${podium(sorted,p=>f[p[2]])}</div>${restOf(sorted)}<div class="extra">${recapShare(mRecapItem(d))}${M.role==="host"?`<button class="btn ghost small" id="hcopy">Copy notes</button>`:""}</div>${d.rc?lineCards(d.rc):""}
   ${M.role==="host"?`<p class="note" id="saved" role="status">${esc(saveMsg)}</p><p class="note" id="copied"></p>`:`<p class="note rmline">${d.cl?`${esc(hostNm(d))} has left. Thanks for playing.`:`Stay on this screen. If ${esc(hostNm(d))} starts a rematch, your phone joins in by itself.`}</p>`}
-  <div class="bar endbar"><button class="btn ghost small" id="mleave">Leave</button>${M.role==="host"?'<button class="btn ghost small" id="hcopy">Copy notes</button><button class="btn" id="hagain">Rematch</button>':""}</div>`}
+  <div class="bar endbar"><button class="btn ghost small" id="mleave">Leave</button>${M.role==="host"?'<button class="btn" id="hagain">Rematch</button>':""}</div>`}
 
 /* ---- wiring ---- */
 function bind(){bind0();
