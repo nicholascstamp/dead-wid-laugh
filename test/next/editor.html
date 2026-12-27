@@ -4778,11 +4778,14 @@ const SFXM={"deal0":[0.12,0.42],"deal1":[0.7,0.42],"deal2":[1.28,0.42],"deal3":[
 
 /* ---- laugh.js ---- */
 
-/* ---- the laugh: about one round win in eight, never within three rounds of the last one, never on the last round (the big win has its own moment).
-   Worked out from the game's own number, so every phone at the table makes the same call without a word between them. ---- */
-const LAUGH_GAP=3,LAUGH_P=.2,LAUGH_G=.7;/* three rounds off, then one in five: one in eight overall */
+/* ---- the laugh: one sure round in a normal game and now and then a second, never within three rounds of each other, never on the last round (the big win has
+   its own moment). Longer games get about one more for every ten rounds, very short ones only a chance of one. Worked out from the game's own number, so every
+   screen at the table makes the same call without a word between them. ---- */
+const LAUGH_GAP=3,LAUGH_G=.7;
 const lrnd=(seed,r)=>{let h=2166136261;for(const c of seed+"/"+r){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return (h>>>0)/4294967296};
-function laughRound(seed,r,total){if(total>0&&r+1>=total)return false;let last=-9;for(let k=0;k<=r;k++)if(k-last>LAUGH_GAP&&lrnd(seed,k)<LAUGH_P)last=k;return last===r}
+function laughPlan(seed,total){const out=[],free=r=>out.every(x=>Math.abs(x-r)>LAUGH_GAP),m=total-1;let want=total>=5?Math.max(1,Math.round(total/10)):lrnd(seed,"few")<total/10?1:0;if(total>=9&&lrnd(seed,"more")<.5)want++;
+  for(let k=0;k<200&&out.length<want;k++){const r=Math.floor(lrnd(seed,"p"+k)*m);if(r<m&&free(r))out.push(r)}return out.sort((x,y)=>x-y)}
+function laughRound(seed,r,total){if(total>0)return laughPlan(seed,total).includes(r);let last=-9;for(let b=0;b*8<=r;b++){const x=Math.max(last+LAUGH_GAP+1,b*8+Math.floor(lrnd(seed,"b"+b)*8));if(x===r)return true;last=x}return false}
 /* ---- the recorded set: real cards, a real table, a real domino, cut from one small file. Until it is in, or if it never comes, the drawn sounds stand in. ---- */
 const REAL={};let RLD=0;
 function realLoad(){if(RLD||typeof fetch!=="function"||typeof window==="undefined")return;const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!C)return;RLD=1;
@@ -4948,7 +4951,7 @@ function vWon(){const R=S.R,w=R.subs[R.win],a=actor(w.p);
     rest:rest.length?`<div class="list rlist">${rest.map(x=>`<div class="mini">${av(x.p,"sm")}<span>${esc(x.texts.map(t=>rvDisp(t,"Reply")).join(" / "))}<small>${esc(actor(x.p).name)}</small></span></div>`).join("")}</div>`:""})}
   <div class="bar"><button class="btn" id="next">${S.tie||(S.total>0&&S.round+1>=S.total)?"Final scores":"Next round"}</button></div>`}
 function winShow(seat,name){try{ /* sting on the pick, stamp on the drum, then the point flies up to their seat */
-  const g=tableGain(),lol=laughNow()&&SX("laugh",{gain:LAUGH_G*g,t:1.15,rev:0,tag:"laugh"});duck(.22,0,lol?3.0:2.1);SX("stamp",{gain:(REAL.stamp?.95:.55)*g,t:.73,tag:"stamp"});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
+  const g=tableGain(),lol=laughNow()&&SX("laugh",{gain:LAUGH_G*g,t:1.48,rev:0,tag:"laugh"});duck(.22,0,lol?3.5:2.1);SX("stamp",{gain:(REAL.stamp?.95:.55)*g,t:.73,tag:"stamp"});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
   if(dragRM())return;const pt=app.querySelector('.rail [data-seat="'+seat+'"] .pts');const v=pt?+pt.textContent:0;if(pt)pt.textContent=Math.max(0,v-1);
   setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const s=app.querySelector("[data-stamp]"),m=s&&midOf(s);if(m){FX.dust(m[0],m[1]+m[3]*.4,18,m[2]);FX.ring(m[0],m[1],m[2]*.6,"#ffe07a",.55);FX.pop(m[0],m[1]+20,32);if(M&&seat===myPid){const W=window.innerWidth,H=window.innerHeight;setTimeout(()=>{FX.pop(0,H*.8,26,1.2);FX.pop(W,H*.8,26,1.2)},260)}}SCN.beat(1);buzz([22,30,40]);},730);
   setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const a=app.querySelector("[data-wincard]"),b=app.querySelector('.rail [data-seat="'+seat+'"]'),x=a&&midOf(a),y=b&&midOf(b);const land=()=>{if(document.body.dataset.ph!=="won")return;const p=app.querySelector('.rail [data-seat="'+seat+'"] .pts');if(p)p.textContent=v;const q=app.querySelector('.rail [data-seat="'+seat+'"]');if(q)q.classList.add("scored");SX("point",{gain:.9*g});buzz(12);if(y)FX.sparks(y[0],y[1],18,"#FED100",.6)};if(x&&y)FX.comet([x[0],x[1]-x[3]*.2],[y[0],y[1]],640,land);else land()},1450)}catch(e){}}
@@ -5337,7 +5340,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="2132401922ce";
+const REL="de774c9c5d44";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
