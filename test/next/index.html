@@ -898,7 +898,7 @@ html.sliding,html.sliding body{overflow-x:hidden}
 </style>
 <style id="session">
 /* ===== Session build. One stage from the first tap to the podium: a lit scene, a real table, faces round it. ===== */
-:root{--hw:min(41vw,172px,calc(30dvh*.714));--jw:min(80vw,350px,calc((100dvh - 268px)*.714));--ww:min(66vw,290px,calc((100dvh - 392px)*.714));--ease:cubic-bezier(.2,.9,.25,1);--back:cubic-bezier(.2,1.5,.35,1)}
+:root{--hw:min(41vw,172px,calc(30dvh*.714));--jw:min(80vw,350px,calc((100dvh - 268px)*.714));--ww:min(66vw,290px,max(168px,calc((100dvh - 392px)*.714)));--ease:cubic-bezier(.2,.9,.25,1);--back:cubic-bezier(.2,1.5,.35,1)}
 #gl,#fg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #fg{transform-origin:50% 100%;will-change:transform,opacity;pointer-events:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
@@ -1075,6 +1075,7 @@ body.inround[data-ph=play] .stage,body.inround[data-ph=judge] .stage{min-height:
 @keyframes allinb{0%{transform:rotate(-16deg) scale(3);opacity:0}22%{transform:rotate(-6deg) scale(.95);opacity:1}30%{transform:rotate(-6deg) scale(1)}72%{transform:rotate(-6deg) scale(1.05);opacity:1}100%{transform:rotate(-6deg) scale(.7) translateY(60px);opacity:0}}
 /* the hand */
 .handstage{justify-content:flex-end!important;gap:0!important;padding:0}
+.table{display:flex;align-items:center;justify-content:center}
 .handstage .table{flex:1 1 auto;min-height:172px;align-items:center}
 .waits .table.big{width:100%;flex:0 1 auto;min-height:250px;align-items:center}
 .table>.card{flex:0 0 38%;max-width:158px;align-self:center;font-size:clamp(13.5px,3.9vw,16px);padding:12px 12px 28px;border-width:5px}
@@ -1111,7 +1112,7 @@ body.inround .jstage .note,body.inround .jhint{background:none;padding:0;text-sh
 @keyframes breathe{50%{transform:translateY(-5px) rotate(.5deg)}}
 .jcard .jsent .jq{opacity:1;color:#5b5444;font-weight:700}
 .jcard .jsent b.fill{color:#0b0d0b;text-decoration:none;background:linear-gradient(var(--green),var(--green)) 0 100%/100% 4px no-repeat;padding-bottom:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.jsent .fw{display:inline-block}
+.jsent .fw{display:inline-block;max-width:100%;overflow-wrap:anywhere;white-space:normal}
 .jstrip .jcard.flnow{animation:turn .5s var(--fd,0ms) cubic-bezier(.45,.05,.3,1) both;z-index:3}
 .jstrip .jcard.flnow .cback{animation:backgone .5s var(--fd,0ms) linear both;z-index:4}
 @keyframes turn{0%{transform:rotateY(180deg)}50%{transform:rotateY(90deg) scale(1.1)}100%{transform:none}}
@@ -1219,6 +1220,8 @@ body.gl.inround #scene .scrim{background:linear-gradient(rgba(9,8,14,.5),rgba(9,
 .rail .msc b{text-shadow:0 0 5px rgba(0,0,0,.9),0 1px 2px #000}
 .lseats{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
 body[data-ph=won] .bar,body[data-ph=end] .bar{background:linear-gradient(rgba(9,8,14,0),rgba(9,8,14,.94) 34%)}
+@media (max-width:389px){.mode small{font-size:12.5px}}
+@media (max-height:600px){.wonstage .stamp{font-size:34px;padding:6px 13px 2px}.wonstage .burst .who{font-size:30px;margin-top:6px}.wonstage{gap:4px}.fan{min-height:116px;margin:2px 0 6px}.fan .card{width:min(38%,104px);font-size:12px;padding:9px 9px 24px}.fan .chat{margin-left:-52px}.fan .r1{left:9%}.fan .r2{right:9%}.mode{min-height:58px;padding:8px 16px}.homebar{padding-top:6px}.homebar .btn{min-height:38px;padding:6px 12px}body[data-scr=home] .top{position:absolute;right:0}.table>.card{flex-basis:30%;max-width:104px;font-size:12px;padding:9px 9px 22px}.handstage .table{min-height:138px}.hint{margin-top:2px}.hand{padding-top:40px;margin-top:-20px;padding-bottom:12px}.passer .av.huge{width:70px;height:70px}.passer .who{font-size:40px}.allin1{font-size:44px;margin-bottom:4px}.passer>.pile,.riffle .pile{height:112px}.btn{min-height:50px;padding:12px 18px 8px}.stage>.card.hero{width:min(60vw,190px);font-size:18px;padding:16px 16px 36px}.whob .av.big{width:46px;height:46px}.whob .who{font-size:28px}.reads{gap:8px}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4411,7 +4414,7 @@ function railBar(r,t){return t>0?`<div class="rbar" aria-hidden="true"><i style=
 
 /* ---- home: the title lands, then the game plays itself ---- */
 let homeStep="home";const DEMO=[["Granny cure fi every sickness: ___","Vicks fi fever, heartbreak an exam","Bush tea weh wake up duppy",""]];
-function demoDeck(){if(DEMO.x)return DEMO;DEMO.x=1;try{const one=shuffle(DECK.chat.filter(c=>blanks(c)===1&&c.length<44)).slice(0,5),rp=shuffle(DECK.reply.filter(r=>r.length<28));one.forEach((c,i)=>DEMO.push([c,rp[i*3],rp[i*3+1],rp[i*3+2]]))}catch(e){}return DEMO}
+function demoDeck(){if(DEMO.x)return DEMO;DEMO.x=1;try{const one=shuffle(DECK.chat.filter(c=>blanks(c)===1&&c.length<40)).slice(0,5),rp=shuffle(DECK.reply.filter(r=>r.length<28));one.forEach((c,i)=>DEMO.push([c,rp[i*3],rp[i*3+1],rp[i*3+2]]))}catch(e){}return DEMO}
 let demoI=0,demoT=0;
 function demoHTML(i){const [c,a,b,n]=DEMO[i%DEMO.length];return `<div class="card chat" data-demo="${i}">${compose(c,[a]).replace('class="fill"','class="fill dfill"')}<span class="tag">Chat</span></div><div class="card reply r1 dnew"><span class="atext">${esc(n||b)}</span><span class="tag">Reply</span></div><div class="card reply r1 dplay"><span class="atext">${esc(a)}</span><span class="tag">Reply</span></div><div class="card reply r2"><span class="atext">${esc(b)}</span><span class="tag">Reply</span></div>`}
 if(typeof setInterval==="function"&&typeof window!=="undefined"&&!window.__noClock)setInterval(()=>{try{if(S||M||homeStep!=="home"||document.hidden||reduceMo())return;const f=app.querySelector(".fan");if(!f||Date.now()-demoT<5600)return;demoT=Date.now();demoI++;demoDeck();f.classList.add("swapout");setTimeout(()=>{const g=app.querySelector(".fan");if(g){g.classList.remove("swapout","deal");g.innerHTML=demoHTML(demoI);g.classList.add("again")}},420)}catch(e){}},300);
