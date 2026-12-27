@@ -1325,7 +1325,7 @@ body[data-ph=end] #app .tcards{padding-bottom:10px}
 .jstrip{align-items:flex-start}
 /* the card in your fingers */
 .hand.flyer{position:fixed!important;display:block!important;margin:0!important;padding:0!important;overflow:visible!important;z-index:90!important;pointer-events:none!important;transform-origin:50% 50%}
-.hand.flyer>.reply{pointer-events:none!important;rotate:none!important;translate:none!important;transform-origin:50% 50%!important;box-shadow:0 18px 44px rgba(0,0,0,.55)!important;aspect-ratio:auto!important}.hand.flyer>.reply::after{display:none!important}
+.hand.flyer>.reply{pointer-events:none!important;rotate:none!important;translate:none!important;transform-origin:50% 50%!important;box-shadow:0 18px 44px rgba(0,0,0,.55)!important;aspect-ratio:auto!important;height:100%!important}.hand.flyer>.reply::after{display:none!important}
 /* players */
 .av svg{width:78%;height:78%}
 .row.seat .av{flex:none;width:44px;height:44px}.row.seat{flex-wrap:nowrap!important}
@@ -1341,6 +1341,7 @@ body.inround:not([data-ph=end],[data-ph=review]) #app>.stage{flex-shrink:1;min-h
 body.long .top{position:sticky;top:calc(-1*max(16px,env(safe-area-inset-top)));z-index:30;margin-inline:-16px;padding:14px 16px 12px;background:linear-gradient(rgba(12,11,18,.96) 72%,rgba(12,11,18,0))!important}
 body.long:not([data-ph=end]) .bar{position:sticky;bottom:calc(-1*max(16px,env(safe-area-inset-bottom)));z-index:30;margin-inline:-16px;margin-bottom:calc(-1*max(16px,env(safe-area-inset-bottom)));padding:22px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(rgba(12,11,18,0),rgba(12,11,18,.96) 34%)}
 body[data-ph=end] .rays{position:fixed;top:36dvh}
+@media (max-width:899px){.table>.card:not(.hero):not(.pile){flex:0 0 clamp(126px,calc((100dvh - 550px)*.714),min(44vw,180px));max-width:none}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4829,11 +4830,12 @@ function hostSelPicker(d){if(!M||M.role!=="host"||d.duo||d.sel===myPid||["write"
 const FITC=new Map(),FITQ=".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard,.stage>.card.hero,.fan .card,.tcards .tc";
 function fitCards(){try{if(!app.querySelectorAll)return;app.querySelectorAll(FITQ).forEach(c=>{if(c.classList.contains("down")||c.classList.contains("pile")||!c.offsetWidth)return;
   c.style.fontSize="";const w=c.offsetWidth,key=w+"|"+innerHeight+"|"+c.className.replace(/\b(sel|cur|flnow|jin|enter|pickd?)\b/g,"")+"|"+(c.parentElement||c).className+"|"+c.textContent;let f=FITC.get(key);
-  if(f===undefined){const base=parseFloat(getComputedStyle(c).fontSize)||16,st=c.style,a=st.aspectRatio,b=st.alignSelf,mh=st.minHeight;
-    const ok=z=>{st.fontSize=z+"px";st.aspectRatio="auto";st.alignSelf="flex-start";st.minHeight="0";const h=c.offsetHeight;return h<=w*1.4+1};
+  if(f===undefined){const base=parseFloat(getComputedStyle(c).fontSize)||16,st=c.style;
+    const ok=z=>{st.fontSize=z+"px";st.setProperty("aspect-ratio","auto","important");st.alignSelf="flex-start";const h=c.offsetHeight;return h<=w*1.4+1};
     f=0;if(!ok(base)){let lo=8,hi=base;for(let k=0;k<6;k++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}f=Math.floor(lo*4)/4}
-    st.aspectRatio=a;st.alignSelf=b;st.minHeight=mh;st.fontSize="";if(FITC.size>600)FITC.clear();FITC.set(key,f)}
-  if(f)c.style.fontSize=f+"px"})}catch(e){}}
+    st.removeProperty("aspect-ratio");st.alignSelf="";st.fontSize="";if(FITC.size>600)FITC.clear();FITC.set(key,f)}
+  if(f)c.style.fontSize=f+"px"});
+  app.querySelectorAll(".rail .msc b").forEach(b=>{b.style.fontSize="";const w=b.clientWidth,n=b.scrollWidth;if(w&&n>w+1)b.style.fontSize=Math.max(9.5,parseFloat(getComputedStyle(b).fontSize)*w/(n+1)).toFixed(1)+"px"})}catch(e){}}
 try{document.fonts.ready.then(()=>{FITC.clear();fitCards()})}catch(e){}
 /* The card in your fingers IS the card from your hand: same words, same size, same place, only it straightens up as it lifts. */
 function flightClone(el){
