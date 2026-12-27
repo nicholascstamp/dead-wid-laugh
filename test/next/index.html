@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nuff Chat</title>
+<title>Dead Wid Laugh</title>
 <!-- LIVE GAME. Auto-save of finished rounds is on here, and off on any /test/ address. The card editor is a separate build at /test/. -->
-<meta name="description" content="Nuff Chat Play on one phone or everyone’s phones.">
-<meta property="og:title" content="Nuff Chat">
+<meta name="description" content="Dead Wid Laugh Play on one phone or everyone’s phones.">
+<meta property="og:title" content="Dead Wid Laugh">
 <meta property="og:description" content="Play on one phone or everyone’s phones.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2b1042">
@@ -16,7 +16,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Nuff Chat">
+<meta name="apple-mobile-web-app-title" content="DWL">
 <style>
 /* VOICE occasion: a loud yard party game, played on one phone passed round the table
    IDEA a hand-painted sound system sign: flag saltire on deep green, gold Chat cards, white Reply cards
@@ -105,7 +105,7 @@ p{margin:0 0 10px}
 @keyframes deal{from{opacity:0;translate:0 40px;rotate:6deg;scale:.92}to{opacity:1;translate:none;rotate:none;scale:none}}
 .reply:not(.sel):active{scale:.97;transition:scale .08s}
 .flip{animation:flip .72s cubic-bezier(.25,.7,.3,1) both;transform-style:preserve-3d}
-.flip::before{content:"Nuff Chat";position:absolute;inset:0;z-index:3;border-radius:inherit;display:grid;place-items:center;font:28px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;color:var(--gold);background:linear-gradient(33deg,transparent 45%,rgba(255,199,44,.35) 45%,rgba(255,199,44,.35) 55%,transparent 55%),linear-gradient(-33deg,transparent 45%,rgba(255,199,44,.35) 45%,rgba(255,199,44,.35) 55%,transparent 55%),var(--green);box-shadow:inset 0 0 0 6px var(--paper);opacity:0;animation:cardback .72s both;pointer-events:none}
+.flip::before{content:"Dead Wid Laugh";position:absolute;inset:0;z-index:3;border-radius:inherit;display:grid;place-items:center;font:28px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;color:var(--gold);background:linear-gradient(33deg,transparent 45%,rgba(255,199,44,.35) 45%,rgba(255,199,44,.35) 55%,transparent 55%),linear-gradient(-33deg,transparent 45%,rgba(255,199,44,.35) 45%,rgba(255,199,44,.35) 55%,transparent 55%),var(--green);box-shadow:inset 0 0 0 6px var(--paper);opacity:0;animation:cardback .72s both;pointer-events:none}
 @keyframes flip{0%{transform:perspective(1000px) rotateY(180deg) scale(.94)}40%{transform:perspective(1000px) rotateY(90deg) scale(.97)}75%{transform:perspective(1000px) rotateY(-7deg) scale(1.02)}100%{transform:none}}
 @keyframes cardback{0%,40%{opacity:1;transform:scaleX(-1)}40.1%,100%{opacity:0}}
 .combo{background:var(--gold);color:var(--ink)}
@@ -1003,7 +1003,7 @@ body[data-scr=home] #app{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .logo i{font-style:normal;display:inline-block;animation:letter .62s calc(var(--i)*48ms + 80ms) var(--back) both}
 @keyframes letter{0%{opacity:0;transform:translateY(-70px) rotate(-16deg) scale(1.5)}60%{opacity:1}100%{transform:none}}
 #app.still .logo i{animation:none}
-.logo .l1{font-size:clamp(56px,min(20vw,11.6dvh),110px)}.logo .l2{font-size:clamp(62px,min(22vw,13dvh),122px)}
+.logo .l1{font-size:clamp(44px,min(14.8vw,9.4dvh),84px)}.logo .l2{font-size:clamp(60px,min(20.4vw,12.6dvh),116px)}
 .tagline{margin-top:14px;font-size:15px;animation:enter .5s .8s both}
 .fan{height:auto;flex:1 1 230px;min-height:200px;max-height:300px;margin:6px 0 8px;transition:opacity .35s,transform .35s}
 .fan .card{width:min(45%,176px,calc(.26*var(--vh)*.72));font-size:15.5px;top:50%!important}
@@ -1195,7 +1195,7 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
  body[data-scr=home] .fan .card{width:240px;font-size:22px;padding:20px 20px 46px;border-radius:28px}
  body[data-scr=home] .fan .chat{margin-left:-120px}body[data-scr=home] .fan .r1{left:-2%}body[data-scr=home] .fan .r2{right:-2%}
  body[data-scr=home] .modes{grid-column:1;grid-row:4;margin-top:34px}body[data-scr=home] .homebar{grid-column:1;grid-row:5;align-self:start;justify-content:flex-start}
- .logo .l1{font-size:116px}.logo .l2{font-size:128px}
+ .logo .l1{font-size:88px}.logo .l2{font-size:122px}
  body.inround .bar{justify-content:center}body.inround .bar .btn:not(.small){flex:0 1 340px}
  .rail .seatc{max-width:118px}.rail .av{width:50px;height:50px}.rail .pts{top:42px;margin-left:12px}.rail .msc{font-size:14px}.rail .crn{width:34px;margin-left:-17px;top:-9px}.rail .tick{margin-left:-34px;width:22px;height:22px}
  .table>.card{flex-basis:min(230px,calc((var(--vh) - 538px)*.714));max-width:none;font-size:clamp(14px,calc(.022*var(--vh)),20px);padding:15px 16px 32px}
@@ -1419,7 +1419,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 /* the other Replies under the winner: whole rows only, an arrow when there are more */
 .wonstage .rlist{scroll-snap-type:y mandatory;align-content:start}.wonstage .rlist .mini{scroll-snap-align:start;flex:none}
 .wonstage.tight .rlist{gap:5px}.wonstage.tight .rlist .mini{padding:6px 11px;gap:10px;font-size:14px;line-height:1.2;border-radius:13px}.wonstage.tight .rlist .mini small{display:none}
-.wonstage.short .burst .who{font-size:clamp(34px,10vw,46px)}.wonstage.short .sharebtn{position:absolute;left:0;top:50%;width:48px;height:48px;min-width:0;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0;gap:0;margin:-60px 0 0!important;z-index:4}.wonstage.short .sharebtn svg{width:20px;height:20px;margin:0}
+.wonstage.tiny .burst{display:none!important}.wonstage.short .burst .who{font-size:clamp(34px,10vw,46px)}.wonstage.short .sharebtn{position:absolute;left:0;top:50%;width:48px;height:48px;min-width:0;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0;gap:0;margin:-60px 0 0!important;z-index:4}.wonstage.short .sharebtn svg{width:20px;height:20px;margin:0}
 .wonstage.more::after{content:"";flex:none;width:11px;height:11px;margin:-8px auto 0;border:solid var(--gold);border-width:0 3px 3px 0;border-radius:2px;transform:rotate(45deg);animation:morebob 1.2s ease-in-out infinite;transition:opacity .2s}.wonstage.more.ended::after{opacity:0}
 @keyframes morebob{50%{translate:0 4px}}@media (prefers-reduced-motion:reduce){.wonstage.more::after{animation:none}}
 @media (min-width:900px){.wonstage.more::after{position:absolute;left:auto;right:calc(50% - 300px);bottom:-2px;margin:0}}
@@ -2050,10 +2050,10 @@ function ghostOut(){try{const r=app.getBoundingClientRect();if(!r||!r.width)retu
   g.style.cssText="left:"+r.left.toFixed(1)+"px;top:"+r.top.toFixed(1)+"px;width:"+r.width.toFixed(1)+"px";document.body.appendChild(g);
   const h=document.documentElement;h.classList.add("sliding");slideUntil=Date.now()+420;
   setTimeout(()=>{try{g.remove()}catch(e){}if(Date.now()>=slideUntil-10)h.classList.remove("sliding")},440)}catch(e){}}
-function top(right){return `<div class="top">${M||(S&&S.R)?homeBtn():`<span class="brand">Nuff Chat</span>`}<span class="tright">${right?`<span class="pill">${right}</span>`:""}${helpBtn()}${soundBtn()}</span></div>`}
+function top(right){return `<div class="top">${M||(S&&S.R)?homeBtn():`<span class="brand">Dead Wid Laugh</span>`}<span class="tright">${right?`<span class="pill">${right}</span>`:""}${helpBtn()}${soundBtn()}</span></div>`}
 function vSetup(){
   return `<div class="top home"><span></span><span class="tright">${soundBtn()}</span></div>
-  <div class="logo-wrap"><h1 class="logo" aria-label="Nuff Chat"><span class="l1">Nuff</span><span class="l2">Chat</span></h1><p class="tagline">The Jamaican party card game</p>${REVIEW_TOOLS?`<p class="note buildtag">Test build ${BUILD}</p>`:""}</div>
+  <div class="logo-wrap"><h1 class="logo" aria-label="Dead Wid Laugh"><span class="l1">Dead Wid</span><span class="l2">Laugh</span></h1><p class="tagline">The Jamaican party card game</p>${REVIEW_TOOLS?`<p class="note buildtag">Test build ${BUILD}</p>`:""}</div>
   <div class="fan deal" aria-hidden="true">
     <div class="card chat">Granny cure fi every sickness: <span class="blank"></span><span class="tag">Chat</span></div>
     <div class="card reply r1">Vicks fi fever, heartbreak an exam<span class="tag">Reply</span></div>
@@ -2488,7 +2488,7 @@ function bind0(){
    then also drop anything matching a private card from the whole game, not only the last 40 written cards. */
 function oneNotes(){
       const rc=oneRecap();
-      const lines=["Nuff Chat game notes","Mode: "+("Yaad Style")+", heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[S.heat||"mixed"])+", hand "+S.hand+", "+S.log.length+" rounds","Replies read aloud: "+(S.read?`${S.read.clean} clean, ${S.read.cheeky} cheeky, ${S.read.raw} raw, ${S.read.own} written`:"none"),"","Winners:"].concat(S.log.filter(l=>!l.ns).map(l=>{const cr=(l.crowd||[]).filter((_,j)=>!(l.cns||[])[j]);return "- "+fillWith(rvDisp(l.chat,"Chat"),(k,before)=>"[ "+(l.reply==null?"Duppy":adj(before,rvDisp((l.t&&l.t[k])||l.reply,"Reply")))+" ]")+(cr.length?"  (table laughed: "+cr.join("; ")+")":"")}),recapLines(rc),["","Big up / bun it so far:"],Object.entries(fb).filter(([k,v])=>v.up||v.bun).map(([k,v])=>"- ["+tier(k)+"] "+k+": "+v.up+" up, "+v.bun+" bun"));
+      const lines=["Dead Wid Laugh game notes","Mode: "+("Yaad Style")+", heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[S.heat||"mixed"])+", hand "+S.hand+", "+S.log.length+" rounds","Replies read aloud: "+(S.read?`${S.read.clean} clean, ${S.read.cheeky} cheeky, ${S.read.raw} raw, ${S.read.own} written`:"none"),"","Winners:"].concat(S.log.filter(l=>!l.ns).map(l=>{const cr=(l.crowd||[]).filter((_,j)=>!(l.cns||[])[j]);return "- "+fillWith(rvDisp(l.chat,"Chat"),(k,before)=>"[ "+(l.reply==null?"Duppy":adj(before,rvDisp((l.t&&l.t[k])||l.reply,"Reply")))+" ]")+(cr.length?"  (table laughed: "+cr.join("; ")+")":"")}),recapLines(rc),["","Big up / bun it so far:"],Object.entries(fb).filter(([k,v])=>v.up||v.bun).map(([k,v])=>"- ["+tier(k)+"] "+k+": "+v.up+" up, "+v.bun+" bun"));
       const sec=nsMatch(rc);return lines.filter(l=>!sec(l)).join("\n");
 }
 function alertNote(t){let n=document.getElementById("warn");if(!n){app.querySelector(".bar").insertAdjacentHTML("beforebegin",'<p class="note" id="warn" role="alert"></p>');n=document.getElementById("warn")}n.textContent=t}
@@ -2578,8 +2578,8 @@ async function shDraw(item){
   else{const g=ctx.createLinearGradient(0,0,0,Hh);g.addColorStop(0,"#009B3A");g.addColorStop(.55,"#0b0d0b");g.addColorStop(1,"#0b0d0b");ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh)}
   const sh=ctx.createLinearGradient(0,0,0,Hh);sh.addColorStop(0,"rgba(11,13,11,.35)");sh.addColorStop(.5,"rgba(11,13,11,.55)");sh.addColorStop(1,"rgba(11,13,11,.85)");ctx.fillStyle=sh;ctx.fillRect(0,0,W,Hh);
   // logo
-  ctx.textAlign="center";ctx.textBaseline="alphabetic";let lf=150;ctx.font=lf+"px WysSign, Impact, sans-serif";while(lf>70&&ctx.measureText("Nuff Chat").width>W-220){lf-=6;ctx.font=lf+"px WysSign, Impact, sans-serif"}ctx.lineJoin="round";
-  ctx.save();ctx.translate(W/2,300);ctx.rotate(-.05);ctx.fillStyle="#009B3A";ctx.fillText("Nuff Chat",8,10);ctx.lineWidth=14;ctx.strokeStyle="#0b0d0b";ctx.strokeText("Nuff Chat",0,0);ctx.fillStyle="#FED100";ctx.fillText("Nuff Chat",0,0);ctx.restore();
+  ctx.textAlign="center";ctx.textBaseline="alphabetic";let lf=150;ctx.font=lf+"px WysSign, Impact, sans-serif";while(lf>70&&ctx.measureText("Dead Wid Laugh").width>W-220){lf-=6;ctx.font=lf+"px WysSign, Impact, sans-serif"}ctx.lineJoin="round";
+  ctx.save();ctx.translate(W/2,300);ctx.rotate(-.05);ctx.fillStyle="#009B3A";ctx.fillText("Dead Wid Laugh",8,10);ctx.lineWidth=14;ctx.strokeStyle="#0b0d0b";ctx.strokeText("Dead Wid Laugh",0,0);ctx.fillStyle="#FED100";ctx.fillText("Dead Wid Laugh",0,0);ctx.restore();
   if(item.o&&item.o.recap)shRecapBody(ctx,W,Hh,item.o.recap);else{
   // card: black, thick green edge, text sized to fit
   const cx=90,cw=W-180,pad=70,maxW=cw-pad*2,maxH=900;let size=86,L;
@@ -2599,7 +2599,7 @@ async function shDraw(item){
   ctx.save();ctx.translate(W/2,ty+45);ctx.rotate(-.04);ctx.translate(-W/2,-(ty+45));ctx.fillStyle="#0b0d0b";shRound(ctx,tx+8,ty+8,tw,90,18);ctx.fill();ctx.fillStyle="#FED100";shRound(ctx,tx,ty,tw,90,18);ctx.fill();
   ctx.fillStyle="#0b0d0b";ctx.textAlign="center";ctx.fillText(tag,W/2,ty+66);ctx.restore();}
   // footer
-  ctx.textAlign="center";ctx.fillStyle="#FED100";ctx.font="70px WysSign, Impact, sans-serif";ctx.fillText("Nuff Chat",W/2,Hh-190);
+  ctx.textAlign="center";ctx.fillStyle="#FED100";ctx.font="70px WysSign, Impact, sans-serif";ctx.fillText("Dead Wid Laugh",W/2,Hh-190);
   ctx.fillStyle="rgba(246,239,220,.6)";ctx.font="500 30px WysText, -apple-system, system-ui, sans-serif";ctx.fillText("© 2026 Nicholas Stamp",W/2,Hh-90);
   return await new Promise(r=>{try{cv.toBlob(b=>r(b),"image/png")}catch(e){r(null)}});
 }
@@ -2615,20 +2615,20 @@ async function shareCard(item){
     const note=sheet.querySelector("[data-shnote]"),go=sheet.querySelector("[data-shgo]");
     if(!blob){sheet.querySelector(".shwait").textContent="This phone couldn't make the image. Take a screenshot instead.";return}
     const url=URL.createObjectURL(blob),img=new Image();img.alt="Share card";img.src=url;sheet.querySelector(".shwait").replaceWith(img);
-    const file=typeof File==="function"?new File([blob],"nuff-chat.png",{type:"image/png"}):null;
+    const file=typeof File==="function"?new File([blob],"dead-wid-laugh.png",{type:"image/png"}):null;
     const canFiles=!!(file&&navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]})));
     go.disabled=false;go.textContent=canFiles?"Share":"Save image";
     note.textContent=canFiles?"Send it to the group chat or your story.":"Saving the picture. On iPhone you can also press and hold the image to save it.";
     go.onclick=()=>{
-      if(canFiles){navigator.share({files:[file],title:"Nuff Chat"}).then(()=>{note.textContent="Shared. Big up!";},e=>{if(e&&e.name!=="AbortError")note.textContent="Sharing didn't work here. Press and hold the image to save it."})}
-      else{const a=document.createElement("a");a.href=url;a.download="nuff-chat.png";document.body.appendChild(a);a.click();a.remove();note.textContent="Saved. Check your downloads or photos."}
+      if(canFiles){navigator.share({files:[file],title:"Dead Wid Laugh"}).then(()=>{note.textContent="Shared. Big up!";},e=>{if(e&&e.name!=="AbortError")note.textContent="Sharing didn't work here. Press and hold the image to save it."})}
+      else{const a=document.createElement("a");a.href=url;a.download="dead-wid-laugh.png";document.body.appendChild(a);a.click();a.remove();note.textContent="Saved. Check your downloads or photos."}
     };
   }catch(e){}
 }
 if(window.addEventListener){window.addEventListener("click",e=>{const t=e.target&&e.target.closest;if(!t)return;
   const b=e.target.closest("[data-share]");if(b){e.preventDefault();e.stopPropagation();const it=SH[+b.dataset.share];if(it)shareCard(it);return}
   if(e.target.closest("[data-shclose]")||e.target.classList&&e.target.classList.contains("shsheet")){e.preventDefault();shClose()}},true)}
-/* ===== Nuff Chat v2: scenes, sound, swipe judging, winner stamps ===== */
+/* ===== Dead Wid Laugh v2: scenes, sound, swipe judging, winner stamps ===== */
 const STAMPS=["Big up","Jah know","No sah this serious","Dat you pick?","Yah gwan man","Soup Soup","Pressure Pressure"];
 const stampFor=(r,again)=>again?"Again?":STAMPS[(((r|0)%STAMPS.length)+STAMPS.length)%STAMPS.length];
 /* Round clock (Dec 5, Nick: "some kind of time limit"). 60 seconds to play a Reply (fixed51: blank cards are gone, so no 90-second case).
@@ -3270,7 +3270,7 @@ function pileHTML(n,ord,lands){
   if(!(n>0))return "";
   const o=Array.isArray(ord)&&ord.length===5?ord:[0,1,2,3,4];
   let out=`<div class="pile" data-ord="${o.join(",")}" aria-label="${n} ${n===1?"Reply":"Replies"} in the pile">`;
-  for(let k=0;k<n;k++){const c=lands&&lands[k];const L=c?(Array.isArray(c)?{x:c[0],y:c[1],r:c[2]||0}:c):LANDINGS[pileSlot(o,k)];out+=`<div class="pcard" style="left:${L.x}%;top:${L.y}%;--pr:${L.r}deg;z-index:${k+1}" aria-hidden="true"><span class="pback">Nuff<br>Chat</span></div>`}
+  for(let k=0;k<n;k++){const c=lands&&lands[k];const L=c?(Array.isArray(c)?{x:c[0],y:c[1],r:c[2]||0}:c):LANDINGS[pileSlot(o,k)];out+=`<div class="pcard" style="left:${L.x}%;top:${L.y}%;--pr:${L.r}deg;z-index:${k+1}" aria-hidden="true"><span class="pback">Dead Wid<br>Laugh</span></div>`}
   return out+"</div>";
 }
 /* fixed27: the pile area is on screen from the start of the round, before
@@ -3683,7 +3683,7 @@ function hLike(pid,lk){
   return ch;
 }
 /* Dec 5 fix (dot): phone-play Copy notes, built from each line's own Don't save flag first. */
-function hNotes(){const rc=hRecap(),sec=nsMatch(rc);const r=H.read;const txt=["Nuff Chat game notes (phone play)","Heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[H.heat])+", "+H.players.length+" players, "+H.log.length+" rounds","Replies read aloud: "+`${r.clean} clean, ${r.cheeky} cheeky, ${r.raw} raw, ${r.own} written`,"","Winners:"].concat(H.log.filter(l=>!l.ns).map(l=>"- "+fillWith(rvDisp(l.chat,"Chat"),(k,before)=>"[ "+(l.reply==null?"Duppy":adj(before,rvDisp((l.t&&l.t[k])||l.reply,"Reply")))+" ]")),recapLines(rc)).filter(l=>!sec(l)).join("\n");return txt;}
+function hNotes(){const rc=hRecap(),sec=nsMatch(rc);const r=H.read;const txt=["Dead Wid Laugh game notes (phone play)","Heat "+({family:"Full deck, including After Dark",mixed:"Full deck, including After Dark",dark:"After Dark only"}[H.heat])+", "+H.players.length+" players, "+H.log.length+" rounds","Replies read aloud: "+`${r.clean} clean, ${r.cheeky} cheeky, ${r.raw} raw, ${r.own} written`,"","Winners:"].concat(H.log.filter(l=>!l.ns).map(l=>"- "+fillWith(rvDisp(l.chat,"Chat"),(k,before)=>"[ "+(l.reply==null?"Duppy":adj(before,rvDisp((l.t&&l.t[k])||l.reply,"Reply")))+" ]")),recapLines(rc)).filter(l=>!sec(l)).join("\n");return txt;}
 function hRecap(){
   const w=(H.log||[]).slice(-40).map(l=>plain(l.chat,l.t||[l.reply||"(written)"]));
   const wr=(H.wr||[]).slice(-40).map(x=>x.k==="a"?Object.assign({},x,{l:0}):x);
@@ -4249,10 +4249,10 @@ function bindM0(){
   on("mleave",askLeave);
   on("mrvbring",()=>{rvBring();buzz(8);render()});
     on("minvite",()=>{const code=(M.code||"").toUpperCase(),url=location.origin+location.pathname+(code?"?room="+code.toLowerCase():"");
-      const text=`Come play Nuff Chat with us. Open the link and you land straight in our room.`;
+      const text=`Come play Dead Wid Laugh with us. Open the link and you land straight in our room.`;
       const note=t=>{const n=document.getElementById("minvnote");if(n)n.textContent=t};
       const copy=()=>navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text+(code?" Room code "+code+".":"")+"\n"+url).then(()=>note("Invite copied. Paste it in your group chat."),()=>note(`Send this: ${url} · room ${code}`)):note(`Send this: ${url} · room ${code}`);
-      if(navigator.share)navigator.share({title:"Nuff Chat",text:text+(code?" Room code "+code+".":"")+"\n"+url}).catch(e=>{if(!e||e.name!=="AbortError")copy()});else copy()});
+      if(navigator.share)navigator.share({title:"Dead Wid Laugh",text:text+(code?" Room code "+code+".":"")+"\n"+url}).catch(e=>{if(!e||e.name!=="AbortError")copy()});else copy()});
       const d=M.st;if(!d)return;
   if(M.role==="host"){
     on("hstart",()=>{buzz(10);hStart()});app.querySelectorAll("[data-htimer]").forEach(b=>b.onclick=()=>{H.timer=H.timer===false;setup.timer=H.timer;store.set('cg-setup',setup);send()});app.querySelectorAll("[data-hround]").forEach(b=>b.onclick=()=>{H.rounds=Math.min(phoneMax(),Math.max(1,Math.min(H.rounds||10,phoneMax())+(+b.dataset.hround)));setup.rounds=H.rounds;store.set('cg-setup',setup);send()});app.querySelectorAll("[data-hrinf]").forEach(b=>b.onclick=()=>{H.roundsInf=!H.roundsInf;setup.roundsInf=H.roundsInf;store.set('cg-setup',setup);send()});{const hs=document.getElementById("hslider");if(hs){hs.oninput=()=>{H.rounds=+hs.value;const hb=document.getElementById("hrcount");if(hb)hb.textContent=hs.value};hs.onchange=()=>{H.rounds=+hs.value;setup.rounds=H.rounds;store.set('cg-setup',setup);send()}}}
@@ -4822,7 +4822,7 @@ function demoDeck(){if(DEMO.x)return DEMO;DEMO.x=1;try{const one=shuffle(DECK.ch
 let demoI=0,demoT=0;
 function demoHTML(i){const [c,a,b,n]=DEMO[i%DEMO.length];return `<div class="card chat" data-demo="${i}">${compose(c,[a]).replace('class="fill"','class="fill dfill"')}<span class="tag">Chat</span></div><div class="card reply r1 dnew"><span class="atext">${esc(n||b)}</span><span class="tag">Reply</span></div><div class="card reply r1 dplay"><span class="atext">${esc(a)}</span><span class="tag">Reply</span></div><div class="card reply r2"><span class="atext">${esc(b)}</span><span class="tag">Reply</span></div>`}
 if(typeof setInterval==="function"&&typeof window!=="undefined"&&!window.__noClock)setInterval(()=>{try{if(S||M||homeStep!=="home"||document.hidden||reduceMo())return;const f=app.querySelector(".fan");if(!f||Date.now()-demoT<5600)return;demoT=Date.now();demoI++;demoDeck();f.classList.add("swapout");setTimeout(()=>{const g=app.querySelector(".fan");if(g){g.classList.remove("swapout","deal");g.innerHTML=demoHTML(demoI);g.classList.add("again")}},420)}catch(e){}},300);
-const logoHTML=()=>{let k=0;const w=t=>[...t].map(c=>c===" "?" ":`<i style="--i:${k++}">${c}</i>`).join("");return `<div class="logo-wrap"><h1 class="logo" aria-label="Nuff Chat"><span class="l1" aria-hidden="true">${w("Nuff")}</span><span class="l2" aria-hidden="true">${w("Chat")}</span></h1>${REVIEW_TOOLS?`<p class="note buildtag">Test build ${BUILD}</p>`:""}</div>`};
+const logoHTML=()=>{let k=0;const w=t=>[...t].map(c=>c===" "?" ":`<i style="--i:${k++}">${c}</i>`).join("");return `<div class="logo-wrap"><h1 class="logo" aria-label="Dead Wid Laugh"><span class="l1" aria-hidden="true">${w("Dead Wid")}</span><span class="l2" aria-hidden="true">${w("Laugh")}</span></h1>${REVIEW_TOOLS?`<p class="note buildtag">Test build ${BUILD}</p>`:""}</div>`};
 function vSetup(){
   if(ROOM&&!roomUsed)homeStep="many";
   if(homeStep==="home"){const h=store.get("cg-host",null),resume=h&&h.code&&h.phase!=="end";
@@ -4859,7 +4859,7 @@ function vHand(){const R=S.R,a=actor(R.order[R.cur]);const picks=ui.sel.map(i=>a
   <div class="bar"><button class="btn${ready?" gold":""}" id="play" ${ready?"":"disabled"}>Play it</button></div>`}
 const handHint=(n,k,who)=>(who&&k===0?who+" is the Selecta. ":"")+(n>1?(k===0?`Pick ${n} in order.`:k<n?"Now the second one.":"Play it, or tap a card to change it."):k?"Play it, or flick it up to the pile.":who?"Tap a Reply.":"Tap a Reply, or flick it up to the pile.");
 /* your own thrown cards stay on the table where they hit, from the slam until the table has them (and the first of two after that) */
-const mineOn=(h,u,n)=>{const L=(u&&u.thrL||[]).slice(0,n).filter(Boolean);return L.length?h.replace(/^(<div class="pile"[^>]*>)/,(m,a)=>a+L.map(c=>`<div class="pcard mine" style="left:${c.x}%;top:${c.y}%;--pr:${c.r}deg;z-index:0" aria-hidden="true"><span class="pback">Nuff<br>Chat</span></div>`).join("")):h};
+const mineOn=(h,u,n)=>{const L=(u&&u.thrL||[]).slice(0,n).filter(Boolean);return L.length?h.replace(/^(<div class="pile"[^>]*>)/,(m,a)=>a+L.map(c=>`<div class="pcard mine" style="left:${c.x}%;top:${c.y}%;--pr:${c.r}deg;z-index:0" aria-hidden="true"><span class="pback">Dead Wid<br>Laugh</span></div>`).join("")):h};
 /* thrown cards: which ones, for this hand only. A play the table refused brings them back, with "Play that again" on screen */
 const oneThr=()=>S?"o"+S.round+":"+(S.tie?"t":"")+S.R.cur:"",manyThr=(d,u)=>"m"+d.ep+":"+d.r+":"+(d.rs|0)+":"+(u.tries|0),thrOf=(u,k)=>u&&u.thrK===k?u.thr:[];
 /* the card in the hand is the card that flies: its place in the hand closes up while it is in the air */
@@ -4893,7 +4893,7 @@ const slotWords=h=>{let q=0;const F=(x,q,c)=>{let w=c||0;return x.split(/(\s+)/)
   return h.replace(/<b class="fill">([\s\S]*?)<\/b>(?:(<span class="jq">)([.,!?;:”"’)…]+|&quot;|&#39;)+)?/g,(m,x,jq)=>{const k=q++,st=`style="--q:${k}"`;if(!jq)return `<b class="fill" ${st}>${F(x)}</b>`;
     const pu=m.slice(m.lastIndexOf('<span class="jq">')+17),i=x.search(/\S+\s*$/),a=x.slice(0,i),z=x.slice(i);
     return (a?`<b class="fill" ${st}>${F(a)}</b>`:"")+`<span class="nb"><b class="fill${a?" f2":""}" ${st}>${F(z,k,a?a.trim().split(/\s+/).length:0)}</b><span class="jq">${pu}</span></span><span class="jq">`})};
-const BACK='<span class="cback" aria-hidden="true"><span>Nuff<br>Chat</span></span>';
+const BACK='<span class="cback" aria-hidden="true"><span>Dead Wid<br>Laugh</span></span>';
 function judgeHTML(o){
   const n=o.list.length,i=Math.max(0,Math.min(n-1,o.i)),fl=o.fl||o.list.map((_,k)=>k),up=k=>fl.includes(k),all=o.list.every((_,k)=>up(k)),left=n-o.list.filter((_,k)=>up(k)).length;
   const dots=o.list.map((_,k)=>`<i class="${k===i?"on ":""}${up(k)?"up ":""}${o.ko.includes(k)?"ko ":""}${o.pend===k?"pd":""}"></i>`).join("");
@@ -5033,7 +5033,7 @@ function flyLand(fc,from,xy,go){const cl=fc.cl,r=fc.r;tossN++;if(fc.el&&fc.el.st
   /* it turns over in the air, so it slams face down and nobody across the table reads it */
   const SW=.62,dir=spin>=0?1:-1,turn=e=>e<.2?0:e<SW?90*(e-.2)/(SW-.2)*dir:-90*(1-(e-SW)/(1-SW))*dir,P=tossPath({x:x0,y:y0},{x:dx,y:dy-lift},{x:vx,y:vy},D,12);P.forEach(p=>{if(p.y<roof)p.y=roof});let pe=-1;
   const fly=(p,e,f)=>{const o=1-(1-e)*(1-e);at(D*e,T(p.x,p.y,r0+(ra-r0)*e+spin*Math.sin(Math.PI*e),1+(hi-1)*o,f))};P.forEach(p=>{const e=p.s;if(pe<SW&&e>=SW){const q=P[P.indexOf(p)-1],m=(SW-pe)/(e-pe),w={x:q.x+(p.x-q.x)*m,y:q.y+(p.y-q.y)*m};fly(w,SW-.001,90*dir);fly(w,SW+.001,-90*dir)}pe=e;fly(p,e,turn(e))});
-  try{const b=document.createElement("span");b.className="pback flyback";b.innerHTML="<span>Nuff<br>Chat</span>";b.style.fontSize=(r.width*.163).toFixed(1)+"px";cl.appendChild(b);b.animate([{opacity:0},{opacity:0,offset:SW*D/ALL-.0005},{opacity:1,offset:SW*D/ALL+.0005},{opacity:1}],{duration:ALL,fill:"both"})}catch(e){}
+  try{const b=document.createElement("span");b.className="pback flyback";b.innerHTML="<span>Dead Wid<br>Laugh</span>";b.style.fontSize=(r.width*.163).toFixed(1)+"px";cl.appendChild(b);b.animate([{opacity:0},{opacity:0,offset:SW*D/ALL-.0005},{opacity:1,offset:SW*D/ALL+.0005},{opacity:1}],{duration:ALL,fill:"both"})}catch(e){}
   at(D+HG,T(dx,dy-lift-7,ra,hi*1.02));for(const e of [.4,.7,1]){const q=e*e*e;at(D+HG+SL*e,T(dx,dy-(lift+7)*(1-q),ra+(rot-ra)*q,hi*1.02+(sc*.93-hi*1.02)*q))}
   at(hitAt+65,T(dx,dy,rot+.8,sc*1.03));at(hitAt+130,T(dx,dy,rot,sc));at(ALL-8,T(dx,dy,rot,sc));at(ALL,T(dx,dy,rot,sc),0);
   /* its shadow waits on the table and closes in as the card comes down */
@@ -5070,13 +5070,13 @@ const FITC=new Map(),FITQ=".table>.card,.hand .reply,.stage .card.win,.jstrip .j
 /* Winner screen: the other Replies always show as whole rows. The card gives up some of its size first, on a short phone Share moves beside the card,
    and if a big table still has more than fits, the rows stop at a clean edge with a small arrow under them. */
 function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector(".rlist"),c=st&&st.querySelector(".wcard");if(!st||!c||isTV())return;
-  st.style.removeProperty("--ww");st.classList.remove("more","tight","short");if(!l)return;l.style.maxHeight="";const top=l.scrollTop,rows=[...l.children],wide=window.innerWidth>=900,px=v=>parseFloat(v)||0,ARW=18;rows.forEach(r=>r.style.minHeight="");
+  st.style.removeProperty("--ww");st.classList.remove("more","tight","short","tiny");if(!l)return;l.style.maxHeight="";const top=l.scrollTop,rows=[...l.children],wide=window.innerWidth>=900,px=v=>parseFloat(v)||0,ARW=18;rows.forEach(r=>r.style.minHeight="");
   st.classList.toggle("tight",rows.length>(wide?4:2));const g=px(getComputedStyle(st).rowGap),lg=px(getComputedStyle(l).rowGap),pad=l.offsetHeight-l.clientHeight;let h,room;
   const read=()=>h=rows.map(r=>r.offsetHeight),sum=k=>h.slice(0,k).reduce((a,b)=>a+b,0)+lg*Math.max(0,k-1);read();
   if(wide)room=st.clientHeight-l.offsetTop-4;
   else{const max=c.offsetWidth,cs=getComputedStyle(st),mt=e=>{const q=getComputedStyle(e);return px(q.marginTop)+px(q.marginBottom)},free=()=>{const kids=[...st.children].filter(e=>e!==l&&e!==c&&getComputedStyle(e).position!=="absolute");return st.clientHeight-px(cs.paddingTop)-px(cs.paddingBottom)-kids.reduce((a,e)=>a+e.offsetHeight+mt(e),0)-g*(kids.length+1)-mt(l)-mt(c)-2};
     const want=()=>sum(Math.min(3,rows.length))+(rows.length>3?ARW:0);let F=free();
-    if(F-want()<158*1.4){st.classList.add("short","tight");read();F=free()}
+    if(F-want()<158*1.4){st.classList.add("short","tight");read();F=free();/* the smallest phones: the winner is on the card and in the row above already, so the big name gives way */if((F-sum(1)-(rows.length>1?ARW:0))/1.4<128){st.classList.add("tiny");F=free()}}
     const least=sum(1)+(rows.length>1?ARW:0),w=Math.min(max,Math.max(Math.min(150,(F-least)/1.4),(F-want())/1.4));st.style.setProperty("--ww",w.toFixed(1)+"px");room=F-w*1.4}
   let k=rows.length;if(sum(k)>room+1){const rh=Math.max(...h);rows.forEach(r=>r.style.minHeight=rh+"px");k=Math.max(1,Math.min(rows.length-1,Math.floor((room-ARW+lg)/(rh+lg))));l.style.maxHeight=(rh*k+lg*(k-1)+pad)+"px"}
   else l.style.maxHeight=(sum(k)+pad+1)+"px";
@@ -5365,7 +5365,7 @@ async function connectTV(code){if(!TVON)return;code=String(code||"").toLowerCase
   rm.onConnection(c=>{if(!M)return;M.conn=c;const el=document.querySelector(".live");if(el)el.classList.toggle("off",!c)},()=>{});
   rm.presence({tv:1,code}).catch(()=>{});render()}
 function tvLeave(){try{sessionStorage.removeItem(SEAT+"wys-tv")}catch(e){}clearInterval(tvSl);if(hwT){clearInterval(hwT);hwT=null}try{const e=document.getElementById("hostwait");if(e)e.remove()}catch(e){}if(M&&M.rm&&M.rm.leave)M.rm.leave().catch(()=>{});M=null;H=null;myPid=realPid;render()}
-const tvLogo='<div class="tvlogo" aria-label="Nuff Chat"><span class="l1">Nuff</span><span class="l2">Chat</span></div>';
+const tvLogo='<div class="tvlogo" aria-label="Dead Wid Laugh"><span class="l1">Dead Wid</span><span class="l2">Laugh</span></div>';
 /* the browser needs one tap before it lets a page make sound */
 const tvMute=()=>typeof AC==="undefined"||!AC||AC.state!=="running";
 function tvTop(d){return `<div class="tvtop">${tvLogo}<span class="tvr">${d&&/^(play|judge|won)$/.test(d.ph)&&d.t?`<b class="tvn">${d.r+1}<i>/${d.t}</i></b>`:""}<span class="tvcode"><i class="live ${M.conn?"":"off"}" aria-hidden="true"></i>${esc(M.code.toUpperCase())}</span></span></div>${d&&d.t&&/^(play|judge|won)$/.test(d.ph)?railBar(d.r,d.t):""}`}
@@ -5407,7 +5407,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="10c91b4ec382";
+const REL="4f3ab53f40e0";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
