@@ -1239,6 +1239,66 @@ body[data-scr=rules] #app>h1{font:400 38px/1 WysSign,Impact,sans-serif;text-shad
 .endbar{flex-wrap:wrap}.endbar .btn:first-child:nth-last-child(n+3).gold{flex:1 0 100%}.endbar .gold~.btn{flex:1 1 40%}
 @media (min-width:900px){.endbar .btn:first-child:nth-last-child(n+3).gold{flex:0 1 340px}.endbar .gold~.btn{flex:0 0 auto}}
 .card.win,.card.win.flood,.tcards .tc{color:var(--cream)}.card.win b.fill,.tcards .tc b.fill{color:var(--gold);text-decoration:none;font-weight:900}
+/* ---- shown, not told ---- */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px}
+.role{font:400 16px/1 WysSign,Impact,sans-serif;color:var(--gold);letter-spacing:.03em;text-transform:uppercase}
+.faces{position:relative;display:flex;gap:6px}.faces>.crn{position:absolute;left:50%;top:-15px;width:36px;margin-left:-18px}
+.snd{width:26px;height:38px;flex:none;overflow:visible}.snd path{opacity:.15;animation:wave 1.25s infinite}.snd path:nth-child(2){animation-delay:.16s}.snd path:nth-child(3){animation-delay:.32s}
+@keyframes wave{0%,70%,100%{opacity:.12}25%{opacity:1}}
+.jud>.snd{display:block;margin:4px auto 0;width:20px;height:28px;transform:rotate(-90deg)}
+.dots3{display:inline-flex;gap:5px;align-items:center;padding:4px}.dots3 i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:hop 1.1s infinite}.dots3 i:nth-child(2){animation-delay:.14s}.dots3 i:nth-child(3){animation-delay:.28s}
+@keyframes hop{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-7px);opacity:1}}
+.pend{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center}.pd1{display:inline-flex;align-items:center;gap:4px;background:rgba(14,13,20,.6);border-radius:99px;padding:4px 9px 4px 4px}.waitl2{min-height:44px}
+.barwait{flex:1;display:flex;justify-content:center}
+.bigok{text-align:center}.bigok .tick{position:static;width:58px;height:58px;animation:okin .5s var(--back) both}@keyframes okin{from{transform:scale(2.4);opacity:0}}#app.still .bigok .tick{animation:none}
+.jwho2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px}.jwho2 .snd{height:28px;width:20px}
+.oops{color:var(--gold);font:400 20px/1 WysSign,Impact,sans-serif}.hintgap{min-height:12px;text-align:center;flex:none;position:relative}
+.medal{position:relative;display:grid;place-items:center;animation:none!important}.medal .av{animation:none}
+.pto{position:relative;animation:ptoin .5s .75s var(--back) both}.pto .crn{position:absolute;left:50%;top:-24px;width:54px;margin-left:-27px}
+@keyframes ptoin{from{transform:scale(.72);filter:brightness(.55)}}
+.pfrom{position:absolute;left:-74px;bottom:0;animation:pfrom .9s .5s both}@keyframes pfrom{from{opacity:1}to{opacity:0;transform:translateX(-18px) scale(.8)}}
+.pph{position:absolute;width:44px;height:70px;right:-16px;bottom:-12px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));animation:pph 1.1s .2s cubic-bezier(.5,0,.2,1) both}
+@keyframes pph{0%{transform:translate(-128px,4px) rotate(-16deg)}45%{transform:translate(-62px,-46px) rotate(6deg) scale(1.12)}100%{transform:rotate(12deg)}}
+#app.still .pph,#app.still .pto{animation:none}#app.still .pfrom{animation:none;opacity:0}
+.eye{width:46px;height:34px;margin:6px auto 0;overflow:visible}.eye .eo{transform-origin:24px 16px;animation:eo 3.2s 1s infinite}.eye .ec{opacity:0;animation:ec 3.2s 1s infinite}
+@keyframes eo{0%,12%{transform:none;opacity:1}22%,86%{transform:scaleY(.05);opacity:0}96%,100%{transform:none;opacity:1}}@keyframes ec{0%,18%{opacity:0}24%,84%{opacity:1}92%,100%{opacity:0}}
+/* the hand */
+.gh{position:fixed;inset:0;z-index:60;pointer-events:none;transition:opacity .16s}.gh.bye{opacity:0}
+.gfing{position:absolute;width:62px;height:78px;margin:-4px 0 0 -26px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));transform-origin:42% 5%;will-change:transform,opacity}.gfing svg{width:100%;height:100%;display:block}
+.gr{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:5px solid var(--gold);opacity:0}
+.gcard{position:absolute;border-radius:16px;background:rgba(255,246,224,.9);border:5px solid var(--gold);opacity:0}
+/* the little show */
+.rulest{justify-content:center}.th{width:min(100%,430px);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;cursor:pointer}
+.thst{position:relative;width:100%;height:min(48dvh,370px)}.thst .card{position:absolute}
+.thcap{font:400 clamp(34px,10vw,48px)/1 WysSign,Impact,sans-serif;color:var(--gold);text-shadow:3px 3px 0 var(--green),6px 6px 0 var(--ink);animation:thcap .45s var(--back) both;white-space:nowrap}@keyframes thcap{from{transform:scale(1.5);opacity:0}}
+.thpips{display:flex;gap:4px}.thpips button{width:30px;height:30px;border:0;background:none;padding:9px;cursor:pointer}.thpips button::before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:rgba(246,239,220,.3)}.thpips .on::before{background:var(--gold)}
+.tha{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px}.tha .crn{position:absolute;left:0;top:-14px;width:38px;margin-left:9px}.tha .snd{position:absolute;left:calc(100% + 8px)}
+.thst .thq{left:50%;bottom:4px;width:min(52%,190px);margin-left:calc(min(52%,190px)/-2);font-size:19px;aspect-ratio:5/7}.thst .thq.sm{top:0;bottom:auto;width:112px;margin-left:-56px;font-size:12px;padding:10px 10px 20px}
+.thst.s0 .thq{height:auto;max-height:calc(100% - 92px);animation:enter .5s var(--back) both}
+.thfan .card{width:104px;aspect-ratio:5/7;bottom:2px;left:50%;margin-left:-52px;font-size:15px;padding:12px}.thfan .card:nth-child(1){transform:translateX(-92px) rotate(-9deg)}.thfan .card:nth-child(3){transform:translateX(92px) rotate(9deg)}
+.thfan .go{z-index:2;animation:thgo 1s 1.15s cubic-bezier(.4,0,.2,1) both}@keyframes thgo{0%{transform:translateY(-10px)}15%{transform:translateY(-14px) scale(.96)}80%{transform:translate(104px,-168px) rotate(8deg) scale(.78);opacity:1}100%{transform:translate(104px,-168px) rotate(8deg) scale(.78);opacity:1}}
+.thst .pback{width:80px;height:112px;border-radius:12px;left:50%;top:22px;background:repeating-conic-gradient(#0c9149 0 9deg,#006f32 9deg 18deg);border:3px solid var(--gold);opacity:0}
+.thst .t1{animation:tb1 .5s 2.1s var(--ease) both}.thst .t2{animation:tb2 .5s 2.4s var(--ease) both}@keyframes tb1{from{transform:translate(-240px,60px) rotate(-60deg);opacity:0}to{transform:translate(58px,-6px) rotate(-7deg);opacity:1}}@keyframes tb2{from{transform:translate(260px,80px) rotate(70deg);opacity:0}to{transform:translate(70px,2px) rotate(11deg);opacity:1}}
+.thf1{left:50%;bottom:0;z-index:4;animation:thf1 1.9s .2s cubic-bezier(.4,0,.2,1) both}@keyframes thf1{0%{transform:translate(30px,60px);opacity:0}35%{transform:translate(0,6px);opacity:1}48%{transform:scale(.87)}75%{transform:translate(40px,-88px) scale(.95);opacity:1}100%{transform:translate(48px,-104px);opacity:0}}
+.thflip{position:absolute;left:50%;top:0;height:100%;aspect-ratio:5/7;transform:translateX(-50%);perspective:900px}.thflip>*{position:absolute!important;inset:0;width:auto!important;border-radius:22px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.thflip .thfront{font-size:25px;line-height:1.25;padding:24px 20px;animation:thfr .7s 1.05s cubic-bezier(.3,.7,.2,1) both}.thflip .jq{color:#857b66}.thflip b.fill{color:#0b0d0b;text-decoration:none;background:none;font-weight:900;display:inline-block;animation:slot .34s 1.75s cubic-bezier(.2,1.35,.4,1) both}
+.thflip .thbk{animation:thbk .7s 1.05s cubic-bezier(.3,.7,.2,1) both}.thflip .thbk .cback{font-size:36px}@keyframes thfr{from{transform:rotateY(180deg)}to{transform:rotateY(360deg)}}@keyframes thbk{from{transform:none}to{transform:rotateY(180deg)}}
+.thf2{left:50%;top:58%;z-index:4;animation:thf2 1.4s .1s both}@keyframes thf2{0%{transform:translate(34px,60px);opacity:0}50%{transform:none;opacity:1}65%{transform:scale(.86);opacity:1}100%{transform:translate(30px,60px);opacity:0}}
+.thwin{left:50%;bottom:0;height:calc(100% - 96px);aspect-ratio:5/7;transform:translateX(-50%);font-size:20px!important;min-height:0!important;width:auto!important;animation:none!important}
+.tha.w2 .crn{animation:crdrop .5s .45s var(--back) both}@keyframes crdrop{from{transform:translateY(-50px) rotate(-30deg);opacity:0}}.tha em{position:absolute;left:calc(100% + 8px);font:400 34px/1 WysSign,Impact,sans-serif;color:var(--gold);text-shadow:2px 2px 0 var(--ink);animation:plus 1s .8s var(--back) both}@keyframes plus{from{transform:translateY(60px) scale(.4);opacity:0}}
+.thov{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:rgba(9,8,14,.86);animation:enter .25s both}.thov .btn{min-width:220px}
+.legal.rl{text-align:center;margin:0 0 6px}
+/* home buttons act out their own meaning */
+.mi{overflow:visible}.mode{min-height:70px}
+.m3 rect{transform-box:fill-box;transform-origin:center;animation:m3 2.6s infinite}.m3 rect:nth-child(2){animation-delay:.18s}.m3 rect:nth-child(3){animation-delay:.36s}@keyframes m3{0%,40%,100%{translate:0 0}16%{translate:0 -6px}}
+.m1 .mph{animation:m1 2.8s infinite cubic-bezier(.5,0,.3,1)}@keyframes m1{0%,18%{transform:none}38%,52%{transform:translateX(11px) rotate(5deg)}76%,100%{transform:none}}.m1 .mph{transform-box:fill-box;transform-origin:center}
+/* the win: the name is the hit */
+.wonstage .burst .who{margin:0;font-size:clamp(46px,15vw,84px);animation:namein .5s .42s cubic-bezier(.4,0,.5,1) both}@keyframes namein{0%{transform:scale(2.6);opacity:0}45%{opacity:1}62%{transform:scale(.94)}100%{transform:none}}#app.still .wonstage .burst .who{animation:none}
+.wav .crn{position:absolute;left:50%;top:-17px;width:40px;margin-left:-20px;animation:crdrop .5s 1.45s var(--back) both}#app.still .wav .crn{animation:none}
+.fin h1{font-size:clamp(52px,16vw,96px)}
+.gset{display:flex;gap:8px;justify-content:center}.gset span{font:400 17px/1 WysSign,Impact,sans-serif;background:rgba(14,13,20,.7);border-radius:99px;padding:9px 14px}
+.lseat.empty .av{animation:emp 1.8s ease-in-out infinite}@keyframes emp{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.snd path,.dots3 i,.m3 rect,.m1 .mph,.eye .eo{animation:none}.snd path{opacity:1}.eye .eo{opacity:0}.eye .ec{animation:none;opacity:1}.gh .gfing{opacity:1}.thst *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4436,13 +4496,13 @@ function demoDeck(){if(DEMO.x)return DEMO;DEMO.x=1;try{const one=shuffle(DECK.ch
 let demoI=0,demoT=0;
 function demoHTML(i){const [c,a,b,n]=DEMO[i%DEMO.length];return `<div class="card chat" data-demo="${i}">${compose(c,[a]).replace('class="fill"','class="fill dfill"')}<span class="tag">Chat</span></div><div class="card reply r1 dnew"><span class="atext">${esc(n||b)}</span><span class="tag">Reply</span></div><div class="card reply r1 dplay"><span class="atext">${esc(a)}</span><span class="tag">Reply</span></div><div class="card reply r2"><span class="atext">${esc(b)}</span><span class="tag">Reply</span></div>`}
 if(typeof setInterval==="function"&&typeof window!=="undefined"&&!window.__noClock)setInterval(()=>{try{if(S||M||homeStep!=="home"||document.hidden||reduceMo())return;const f=app.querySelector(".fan");if(!f||Date.now()-demoT<5600)return;demoT=Date.now();demoI++;demoDeck();f.classList.add("swapout");setTimeout(()=>{const g=app.querySelector(".fan");if(g){g.classList.remove("swapout","deal");g.innerHTML=demoHTML(demoI);g.classList.add("again")}},420)}catch(e){}},300);
-const logoHTML=()=>{let k=0;const w=t=>[...t].map(c=>c===" "?" ":`<i style="--i:${k++}">${c}</i>`).join("");return `<div class="logo-wrap"><h1 class="logo" aria-label="Weh Yuh Seh?"><span class="l1" aria-hidden="true">${w("Weh Yuh")}</span><span class="l2" aria-hidden="true">${w("Seh?")}</span></h1><p class="tagline">The Jamaican party card game</p>${REVIEW_TOOLS?`<p class="note buildtag">Test build ${BUILD}</p>`:""}</div>`};
+const logoHTML=()=>{let k=0;const w=t=>[...t].map(c=>c===" "?" ":`<i style="--i:${k++}">${c}</i>`).join("");return `<div class="logo-wrap"><h1 class="logo" aria-label="Weh Yuh Seh?"><span class="l1" aria-hidden="true">${w("Weh Yuh")}</span><span class="l2" aria-hidden="true">${w("Seh?")}</span></h1>${REVIEW_TOOLS?`<p class="note buildtag">Test build ${BUILD}</p>`:""}</div>`};
 function vSetup(){
   if(ROOM&&!roomUsed)homeStep="many";
   if(homeStep==="home"){const h=store.get("cg-host",null),resume=h&&h.code&&h.phase!=="end";
     return `<div class="top home"><span></span><span class="tright">${soundBtn()}</span></div>${logoHTML()}<div class="fan deal" aria-hidden="true">${demoHTML(demoI)}</div><div class="grow"></div>
-    <div class="modes"><button class="mode go2" data-hs="many"><svg viewBox="0 0 64 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="12" width="15" height="27" rx="4" transform="rotate(-9 11 25)"/><rect x="24.5" y="6" width="16" height="30" rx="4"/><rect x="45" y="12" width="15" height="27" rx="4" transform="rotate(9 52 25)"/></g></svg><span><b>Multiple devices</b><small>Everybody plays on their own phone</small></span></button>
-    <button class="mode" data-hs="one"><svg viewBox="0 0 64 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="23" y="5" width="18" height="33" rx="4"/><path d="M12 12a17 17 0 0 0 0 20M8 27l4 6 5-5M52 12a17 17 0 0 1 0 20M56 17l-4-6-5 5"/></g></svg><span><b>One device</b><small>Pass the phone round the table</small></span></button></div>
+    <div class="modes"><button class="mode go2" data-hs="many" aria-label="Multiple devices. Everybody plays on their own phone"><svg class="mi m3" viewBox="0 0 64 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="12" width="15" height="27" rx="4" transform="rotate(-9 11 25)"/><rect x="24.5" y="6" width="16" height="30" rx="4"/><rect x="45" y="12" width="15" height="27" rx="4" transform="rotate(9 52 25)"/></g></svg><span><b>Multiple devices</b></span></button>
+    <button class="mode" data-hs="one" aria-label="One device. Pass the phone round the table"><svg class="mi m1" viewBox="0 0 64 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect class="mph" x="23" y="5" width="18" height="33" rx="4"/><path d="M12 12a17 17 0 0 0 0 20M8 27l4 6 5-5M52 12a17 17 0 0 1 0 20M56 17l-4-6-5 5"/></g></svg><span><b>One device</b></span></button></div>
     <div class="bar floatbar homebar">${resume?`<button class="btn ghost small" id="resume">Resume ${esc(String(h.code).toUpperCase())}</button>`:""}<button class="btn ghost small" id="rules">How to play</button></div>`}
   const many=homeStep==="many";
   return `<div class="top home"><button class="homebtn" data-hs="home" aria-label="Back to the start">‹ Back</button><span class="tright">${soundBtn()}</span></div><h1 class="sech">${many?"Multiple devices":"One device"}</h1>
@@ -4450,30 +4510,31 @@ function vSetup(){
   ${many?vManySetup():vOneSetup()}`}
 function vManySetup(){const h=store.get('cg-host',null);const resume=h&&h.code&&h.phase!=="end";
   return `<div class="panel mepanel">${av(mFace({pl:[]},myPid),"big")}<label for="me">Your name</label><input type="text" id="me" value="${esc(setup.me)}" placeholder="Name the table will see" maxlength="16" autocomplete="off"></div>
-  <div class="panel"><h2>Join a game</h2><div class="join"><input type="text" id="jcode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button class="btn small" id="join">Join</button></div><p class="note">Get the code from the host’s phone, or point your camera at the square on it.</p></div>
-  <div class="panel"><h2>Or host it</h2><p class="note">Your phone runs the game. Everyone plays their hand on their own phone, and the Selecta reads out loud.</p></div>
+  <div class="panel"><h2>Join a game</h2><div class="join"><input type="text" id="jcode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button class="btn small" id="join">Join</button></div></div>
   <div class="bar floatbar"><button class="btn ghost small" id="rules">How to play</button>${REVIEW_TOOLS?'<button class="btn ghost small" id="review">Review the deck</button>':""}${resume?`<button class="btn ghost small" id="resume">Resume ${esc(String(h.code).toUpperCase())}</button>`:""}<button class="btn" id="host">Host a game</button></div>`}
 
 /* ---- one phone ---- */
+/* the phone leaves the last player's hand and lands in the next one's */
+const passArt=(a,b,crown)=>`<div class="medal"><span class="pfrom">${av(a,"big")}</span><span class="pto">${av(b,"huge")}${crown?CROWN:""}</span>${PHONE}</div>`;
 const words=h=>{let k=0;return h.replace(/(<[^>]+>)|([^<\s]+)/g,(m,t,w)=>t?(/class="blank"/.test(t)?t.replace('class="blank"',`class="blank w" style="--i:${k++}"`):t):`<span class="w" style="--i:${k++}">${w}</span>`)};
 function vRead(){const R=S.R,tie=!!S.tie,nm=tie?"Tiebreak":esc(S.players[R.selector].name);
-  return `${top(tie?"Tiebreak":progress())}${railBar(S.round,S.total)}${oneRail()}<div class="stage deal reads"><div class="whob">${tie?"":av(R.selector,"big")}<div><div class="note">${tie?"Fresh card. Tied players only. The rest of the table votes.":"You're the Selecta. Read it out loud."}</div><div class="who">${nm}</div></div></div>
+  return `${top(tie?"Tiebreak":progress())}${railBar(S.round,S.total)}${oneRail()}<div class="stage deal reads"><div class="whob rd"><span class="faces">${tie?R.order.map(x=>av(x,"big")).join(""):av(R.selector,"big")+CROWN}</span><div>${tie?"":'<div class="role">Selecta</div>'}<div class="who">${nm}</div></div>${WAVES}${SR(tie?"Tied players only. The rest of the table votes.":"Read it out loud.")}</div>
   <div class="card chat hero" data-qcard>${words(chatHTML(R.chat))}<span class="tag">Chat</span>${R.need>1?'<span class="ico">Pick 2</span>':""}${rvAfford(R.chat,"Chat")}</div></div>
   <div class="bar"><button class="btn" id="next">Start passing</button></div>`}
 function vPass(){const R=S.R,a=actor(R.order[R.cur]);
-  return `${top(S.tie?"Tiebreak":progress())}${railBar(S.round,S.total)}${oneRail()}<div class="handoff passer"><div class="medal">${av(R.order[R.cur],"huge")}</div><div class="note">Pass the phone to</div><div class="who">${esc(a.name)}</div><p class="muted">Nobody else look.</p>${pileZone(R.subs.length,R.pile,subLands(R.subs))}${tnoteHTML()}</div>
+  return `${top(S.tie?"Tiebreak":progress())}${railBar(S.round,S.total)}${oneRail()}<div class="handoff passer">${passArt(R.cur?R.order[R.cur-1]:R.selector,R.order[R.cur])}<div class="who">${esc(a.name)}</div>${EYE}${SR("Pass the phone. Nobody else look.")}${pileZone(R.subs.length,R.pile,subLands(R.subs))}${tnoteHTML()}</div>
   <div class="bar"><button class="btn" id="next">Show my hand</button></div>`}
 let popKey="";const fillPop=k=>{if(k===popKey)return "";popKey=k;return k?" fillpop":""};
 function vHand(){const R=S.R,a=actor(R.order[R.cur]);const picks=ui.sel.map(i=>a.hand[i]);const ready=ui.sel.length===R.need;
   return `${top(esc(a.name))}${railBar(S.round,S.total)}${oneRail()}<div class="stage handstage${ready?" rdy":""}">${ui.t0?clockHTML(ui.t0+TURN_MS,TURN_MS):""}
   <div class="table"><div class="card ${ui.sel.length?"combo":"chat"}${fillPop(ui.sel.join())}" data-qcard>${ui.sel.length?compose(R.chat,picks):chatHTML(R.chat)}<span class="tag">Chat</span>${R.need>1?'<span class="ico">Pick 2</span>':""}${rvAfford(R.chat,"Chat")}</div>${pileZone(R.subs.length,R.pile,subLands(R.subs))}</div>
-  <div class="note hint">${handHint(R.need,ui.sel.length,S.tie?"":esc(S.players[R.selector].name))}</div>
+  <div class="hintgap">${SR(handHint(R.need,ui.sel.length,S.tie?"":esc(S.players[R.selector].name)))}</div>
   ${handHTML(a.hand.map(c=>c),ui.sel,R.need,"data-card")}</div>
   <div class="bar"><button class="btn${ready?" gold":""}" id="play" ${ready?"":"disabled"}>Play it</button></div>`}
 const handHint=(n,k,who)=>(who&&k===0?who+" is the Selecta. ":"")+(n>1?(k===0?`Pick ${n} in order.`:k<n?"Now the second one.":"Play it, or tap a card to change it."):k?"Play it, or flick it up to the pile.":who?"Tap a Reply.":"Tap a Reply, or flick it up to the pile.");
 function handHTML(texts,sel,need,attr){return `<div class="hand deal" style="--n:${texts.length}">${texts.map((t,i)=>{const k=sel.indexOf(i);return `<button class="card reply ${k>-1?"sel":""}" ${attr}="${i}" aria-pressed="${k>-1}" style="--i:${i};animation-delay:${140+i*62}ms"><span class="atext">${esc(rvDisp(t,"Reply"))}</span><span class="tag">Reply</span>${k>-1&&need>1?`<span class="num">${k+1}</span>`:""}${rvAfford(t,"Reply")}</button>`}).join("")}</div>`}
-function vToSel(){const R=S.R;const tb=S.tie||R.everybody;const name=tb?"the whole table":esc(S.players[R.selector].name);
-  return `${top(S.tie?"Tiebreak":progress())}${railBar(S.round,S.total)}${oneRail()}<div class="handoff passer allhere"><div class="allin1">All in</div>${tb?"":`<div class="medal">${av(R.selector,"huge")}</div>`}<div class="note">Pass the phone to</div><div class="who">${name}</div><p class="muted">${R.subs.length} Replies in the pile. Read each one out.</p><div class="riffle">${pileHTML(R.subs.length,R.pile,subLands(R.subs))}</div>${tnoteHTML()}</div>
+function vToSel(){const R=S.R;const tb=S.tie||R.everybody;const name=tb?"Everybody":esc(S.players[R.selector].name);
+  return `${top(S.tie?"Tiebreak":progress())}${railBar(S.round,S.total)}${oneRail()}<div class="handoff passer allhere"><div class="allin1">All in</div>${tb?"":passArt(R.order[R.order.length-1],R.selector,1)}<div class="who">${name}</div>${SR("Pass the phone. Read each Reply out.")}<div class="riffle">${pileHTML(R.subs.length,R.pile,subLands(R.subs))}</div>${tnoteHTML()}</div>
   <div class="bar"><button class="btn gold" id="next">Reveal</button></div>`}
 
 /* ---- the reveal: every Reply comes up face down and the Selecta turns them, one at a time ---- */
@@ -4502,7 +4563,7 @@ function judgeHTML(o){
     const long=plain(o.chat,t).length>105;
     return `<div class="card reply ans jcard ${k===i?"cur ":""}${out?"out":""}${long?" jlong":""}${flCls(o.key,k)}" data-jc="${k}" role="listitem" aria-label="${lab}"><span class="atext jsent">${slotWords(sentHTML(o.chat,t))}</span>${o.own&&o.own(k)?'<span class="yours">Yours</span>':""}${rvBadgeAny(t)}${rvRow([[o.chat,"Chat"]].concat(t.map(x=>[x,"Reply"])))}${BACK}</div>`}).join("")}</div>
   ${act}<div class="jdots" aria-hidden="true">${dots}</div>
-  <p class="note jhint" role="status">${hint}</p></div>`}
+  ${o.pickBtn&&!all&&up(i)?WAVES:""}<p class="sr" role="status">${hint}</p></div>`}
 const oneKey=()=>"1:"+S.round+":"+(S.tie?"t":"")+":"+(S.gid||0);
 function vReveal(){const R=S.R,n=R.subs.length;ui.ko=[];ui.fl=ui.fl||[];const i=Math.max(0,Math.min(n-1,ui.rev|0));ui.rev=i;const key=oneKey();flTrack(key,ui.fl,R.need);
   return `${top(S.tie?"Table vote":progress())}${railBar(S.round,S.total)}${oneRail()}<div class="stage jstage">${judgeHTML({chat:R.chat,list:R.subs.map(x=>x.texts),i,ko:[],pend:-1,hint:"",pickBtn:true,fl:ui.fl,key,mk:key})}</div>
@@ -4518,8 +4579,8 @@ function bindFlips(A){const st=app.querySelector("[data-strip]");if(!st)return;c
 
 /* ---- the win ---- */
 const RAYS='<div class="rays" aria-hidden="true"></div>';
-function wonHTML(o){return `<div class="stage wonstage">${RAYS}<div class="burst"><div class="stamp${o.settled?" settled":""}" data-stamp>${esc(o.stamp)}</div><div class="who">${esc(o.name)}</div></div>
-  <div class="wcard"><div class="card combo win flood" data-wincard>${compose(o.chat,o.texts)}<span class="tag">Round winner</span>${rvRow([[o.chat,"Chat"]].concat(o.texts.map(t=>[t,"Reply"])))}</div><div class="wav">${av(o.face,"big")}</div></div>${o.share}${o.rest||""}</div>`}
+function wonHTML(o){return `<div class="stage wonstage">${RAYS}<div class="burst"><div class="who" data-stamp>${esc(o.name)}</div></div>
+  <div class="wcard"><div class="card combo win flood" data-wincard>${compose(o.chat,o.texts)}${rvRow([[o.chat,"Chat"]].concat(o.texts.map(t=>[t,"Reply"])))}</div><div class="wav">${av(o.face,"big")}${CROWN}</div></div>${o.share}${o.rest||""}</div>`}
 function vWon(){const R=S.R,w=R.subs[R.win],a=actor(w.p);
   const rest=R.subs.filter((_,k)=>k!==R.win);
   return `${top(S.tie?"Tiebreak":progress())}${railBar(S.round,S.total)}${oneRail()}${wonHTML({settled:R.landed,stamp:stampFor(S.round,R.again),name:a.name,face:w.p,chat:R.chat,texts:w.texts,share:shareBtn({chat:R.chat,texts:w.texts},"Round winner",!!w.ns||nsHit(S.written,[R.chat].concat(w.texts))),
@@ -4537,10 +4598,10 @@ function podium(list,face){const hi=list.length?list[0][1]:0;const top3=list.sli
 const restOf=l=>l.length>3?`<div class="score">${l.slice(3).map(p=>`<div><span>${esc(p[0])}</span><span>${p[1]}</span></div>`).join("")}</div>`:"";
 const lineCards=rc=>rc.w.length?`<h2>Tonight’s cards</h2><div class="tcards">${rc.w.map((x,i)=>`<div class="card win tc" style="--i:${i}">${esc(x)}<span class="tag">Round ${i+1}</span></div>`).join("")}</div>`:"";
 function vEnd(){const list=S.players,hi=Math.max(...list.map(p=>p.score)),tops=list.filter(p=>p.score===hi);
-  const head=S.shared?`Shared win: ${S.shared.map(esc).join(" and ")}`:tops.length===1?`${esc(tops[0].name)} takes it`:"It’s a tie",canTie=tops.length>1&&!S.shared&&!S.tieDone;
+  const head=!S.shared&&tops.length===1?`<h1>${esc(tops[0].name)}</h1>`:SR(S.shared?"Shared win":"It’s a tie"),canTie=tops.length>1&&!S.shared&&!S.tieDone;
   const sorted=list.map((p,i)=>[p.name,p.score,i]).sort((a,b)=>b[1]-a[1]),rc=oneRecap();
-  return `${top("Final")}<div class="fin">${RAYS}<h1>${head}</h1>${podium(sorted,p=>p[2])}</div>${restOf(sorted)}
-  ${canTie?'<p class="muted tieline">Tied at the top. Settle it with one fresh card.</p>':""}<div class="extra">${recapShare(oneRecapItem())}<button class="btn ghost small" id="copy">Copy notes</button></div>${lineCards(rc)}
+  return `${top("Final")}<div class="fin">${RAYS}${head}${podium(sorted,p=>p[2])}</div>${restOf(sorted)}
+  <div class="extra">${recapShare(oneRecapItem())}<button class="btn ghost small" id="copy">Copy notes</button></div>${lineCards(rc)}
   <p class="note" id="saved" role="status">${esc(saveMsg)}</p><p class="note" id="copied"></p>
   <div class="bar endbar">${canTie?'<button class="btn gold" id="tie">Tiebreak</button>':""}<button class="btn ghost small" id="again">New game</button><button class="btn ${canTie?"ghost small":""}" id="rematch">Rematch</button></div>`}
 
@@ -4549,32 +4610,32 @@ function mTop(right){const d=M.st;return `<div class="top">${homeBtn()}${callBtn
 const qrBox=u=>{try{return `<div class="qr" role="img" aria-label="Scan to join">${qrSVG(u)}</div>`}catch(e){return ""}};
 let lobN=0;
 function vMLobby(d,inGame){const host=M.role==="host",code=String(d.code).toUpperCase(),url=location.origin+location.pathname+"?room="+String(d.code).toLowerCase(),f=faceMap(d.pl.map(p=>p[0])),nw=d.pl.length>lobN?lobN:99;lobN=d.pl.length;
-  const seats=d.pl.map((p,i)=>`<div class="lseat${i>=nw?" new":""}${p[0]===myPid?" me":""}">${av(f[p[0]],"big")}<b>${esc(p[1])}</b><small>${p[0]===d.host?"Host":p[0]===myPid?"You":"Ready"}</small>${host&&p[0]!==myPid?`<button class="x kick" data-kick="${esc(p[0])}" aria-label="Remove ${esc(p[1])}">×</button>`:""}</div>`).join("")+Array.from({length:Math.max(0,3-d.pl.length)},()=>`<div class="lseat empty"><span class="av big"></span><b>Waiting</b><small>&nbsp;</small></div>`).join("");
+  const seats=d.pl.map((p,i)=>`<div class="lseat${i>=nw?" new":""}${p[0]===myPid?" me":""}">${av(f[p[0]],"big")}<b>${esc(p[1])}</b>${p[0]===myPid?"<small>You</small>":""}${host&&p[0]!==myPid?`<button class="x kick" data-kick="${esc(p[0])}" aria-label="Remove ${esc(p[1])}">×</button>`:""}</div>`).join("")+Array.from({length:Math.max(0,3-d.pl.length)},()=>`<div class="lseat empty"><span class="av big"></span></div>`).join("");
   return `${mTop()}<div class="stage lobby">
-  <div class="roomcard"><div class="rcl"><div class="note">${host?"Join with":"You're in room"}</div><div class="who code" aria-label="Room code ${esc(code.split("").join(" "))}">${[...code].map((c,i)=>`<i style="--i:${i}">${esc(c)}</i>`).join("")}</div><p class="note">${host?"Point a camera at the square, or open this page and tap Multiple devices.":inGame?`You're in. ${esc(nameOf(d,d.host))} deals when everyone's here.`:"Joining…"}</p></div>${host?qrBox(url):""}</div>
+  <div class="roomcard"><div class="rcl"><div class="who code" aria-label="Room code ${esc(code.split("").join(" "))}">${[...code].map((c,i)=>`<i style="--i:${i}">${esc(c)}</i>`).join("")}</div>${host?SR("Point a camera at the square to join."):DOTS+SR(inGame?`You are in. ${esc(nameOf(d,d.host))} deals when everyone is here.`:"Joining")}</div>${host?qrBox(url):""}</div>
   <div class="panel tablep"><h2>At the table · ${d.pl.length}</h2><div class="lseats">${seats}</div></div>
   ${host?`<div class="panel sets"><div class="setrow"><span>Rounds</span><div class="stepper${d.ti?" off":""}"><button class="chip" data-hround="-1" aria-label="Fewer rounds"${d.ti?" disabled":""}>−</button><b id="hrcount" aria-live="polite">${d.ti?"∞":d.t}</b><button class="chip" data-hround="1" aria-label="More rounds"${d.ti?" disabled":""}>+</button></div><button class="chip tg" data-hrinf aria-pressed="${!!d.ti}">Unlimited</button></div>
   <div class="setrow"><span>Clock</span><div class="stepper${d.tm===false?" off":""}"><button class="chip" data-hcstep="-5" aria-label="Shorter clock"${d.tm===false?" disabled":""}>−</button><b id="hccount" aria-live="polite">${d.tm===false?"off":Math.round((d.tn||60000)/1000)+"s"}</b><button class="chip" data-hcstep="5" aria-label="Longer clock"${d.tm===false?" disabled":""}>+</button></div><button class="chip tg" data-htimer aria-pressed="${d.tm!==false}">${d.tm!==false?"On":"Off"}</button></div>
-  <p class="note">${d.ti?"No round limit. Played cards shuffle back in as you go.":`Enough cards for ${d.mx} rounds before any repeat.`}${d.tm!==false?" The clock starts from round 2.":""}</p></div>`:`<p class="note">${d.ti?"Unlimited rounds":d.t+" rounds"} · ${d.tm!==false?Math.round((d.tn||60000)/1000)+" seconds a turn from round 2":"No clock this game"} · Selecta moves round the table</p>`}
+</div>`:`<div class="gset"><span>${d.ti?"∞":d.t} rounds</span>${d.tm!==false?`<span>${Math.round((d.tn||60000)/1000)}s</span>`:""}</div>`}
   ${rvBringHTML("mrvbring")}<p class="note" id="minvnote" role="status"></p></div>
   <div class="bar"><button class="btn ghost small" id="mleave">Leave</button><button class="btn ghost small" id="minvite">Invite</button>${host?`<button class="btn${d.pl.length>=3?" gold":""}" id="hstart" ${d.pl.length<3?"disabled":""}>${d.pl.length<3?`Need ${3-d.pl.length} more`:"Deal"}</button>`:""}</div>`}
-const waitLine=d=>{const w=d.ex.filter(x=>!d.in.includes(x)),k=w.length;return `<div class="waitl" role="status"><span class="wbar"><i style="width:${(100*d.in.length/Math.max(1,d.ex.length)).toFixed(0)}%"></i></span><b>${d.in.length} of ${d.ex.length} in</b><span>${k===0?"":k===1?`Waiting on ${esc(nameOf(d,w[0]))}`:`${k} still choosing`}</span></div>`};
+const waitLine=d=>{const w=d.ex.filter(x=>!d.in.includes(x));return `<div class="waitl2" role="status">${w.length?waitDots(d,w):""}${SR(`${d.in.length} of ${d.ex.length} in`)}</div>`};
 function vMPlay(d){
   const chat=(d.q||CH[d.c]),sel=d.sel===myPid,rej=!!(M.ui.sent&&M.ui.sent.r===d.r&&(d.rj||[]).some(x=>x[0]===myPid&&x[1]===M.ui.sent.k)),inn=d.in.includes(myPid)||(M.ui.sent&&M.ui.sent.r===d.r&&!rej),exp=d.ex.includes(myPid);
   const waiting=d.ex.filter(x=>!d.in.includes(x)),prog=`${d.t?`Round ${d.r+1} of ${d.t}`:`Round ${d.r+1}`}`;
-  const rsNote=d.rs?`<div class="note" role="status">New Selecta. The round starts over.</div>`:"";
+  const rsNote=d.rs?`<div class="note" role="status">New Selecta</div>`:"";
   const hostCtl=hostBar(`${d.in.length===0?'<button class="btn ghost small" id="hcard">New card</button>':""}${d.in.length>0&&waiting.length?`<button class="btn ghost small" id="hgo">Go with ${d.in.length} in</button>`:""}`);
   const pile=pileZone(d.in.length,d.po,d.lx),chatC=(cls,h,tag)=>`<div class="table big"><div class="card ${cls}" data-mq>${h}<span class="tag">${tag||"Chat"}</span>${d.n>1&&!tag?'<span class="ico">Pick 2</span>':""}</div>${pile}</div>`;
   const quiet=hostSelPicker(d);
-  if(sel)return `${mTop(prog)}<div class="stage deal waits"><div class="whob">${av(mFace(d,myPid),"big")}<div><div class="note">You're the Selecta. Read it out loud.</div><div class="who">${esc(nameOf(d,myPid))}</div></div></div>${rsNote}${chatC("chat hero",words(chatHTML(chat)))}${waitLine(d)}</div><div class="bar">${hostCtl}${leaveCtl()}</div>`;
-  if(!exp)return `${mTop(prog)}<div class="stage deal waits"><div class="note">Sit this one out. You're in from the next card.</div>${chatC("chat",chatHTML(chat))}${waitLine(d)}${rsNote}${quiet}</div><div class="bar">${hostCtl}${leaveCtl()}</div>`;
+  if(sel)return `${mTop(prog)}<div class="stage deal waits"><div class="whob rd"><span class="faces">${av(mFace(d,myPid),"big")}${CROWN}</span><div><div class="role">Selecta</div><div class="who">${esc(nameOf(d,myPid))}</div></div>${WAVES}${SR("Read it out loud.")}</div>${rsNote}${chatC("chat hero",words(chatHTML(chat)))}${waitLine(d)}</div><div class="bar">${hostCtl}${leaveCtl()}</div>`;
+  if(!exp)return `${mTop(prog)}<div class="stage deal waits"><div class="role">In next round</div>${chatC("chat",chatHTML(chat))}${waitLine(d)}${rsNote}${quiet}</div><div class="bar">${hostCtl}${leaveCtl()}</div>`;
   if(inn){const s=M.ui.sent,texts=s&&s.r===d.r?s.texts:null;
-    return `${mTop(prog)}<div class="stage waits"><div class="note"><span class="okchk" aria-hidden="true">✓</span> Locked in</div>${rsNote}${(d.ta||[]).includes(myPid)?'<p class="note tnote" role="status">Time up. A random card from your hand went in.</p>':""}
-    ${chatC(texts?"combo":"chat",texts?compose(chat,texts):chatHTML(chat),texts?"Your play":"")}${waitLine(d)}<p class="muted">${esc(nameOf(d,d.sel))} reads them all out once everyone's in.</p>${quiet}</div><div class="bar">${hostCtl}${leaveCtl()}</div>`}
+    return `${mTop(prog)}<div class="stage waits"><div class="bigok">${TICK}${SR("Locked in")}</div>${rsNote}${(d.ta||[]).includes(myPid)?'<p class="note tnote" role="status">Time up</p>':""}
+    ${chatC(texts?"combo":"chat",texts?compose(chat,texts):chatHTML(chat),texts?"Your play":"")}${waitLine(d)}${quiet}</div><div class="bar">${hostCtl}${leaveCtl()}</div>`}
   const hand=d.h[myPid]||[],u=M.ui,picks=u.sel.map(i=>rtext(hand[i],"")),ready=u.sel.length===d.n;
   return `${mTop(prog)}<div class="stage handstage${ready?" rdy":""}">${M.tb?clockHTML(M.tb,TURN_MS):""}${rsNote}
   <div class="table"><div class="card ${u.sel.length?"combo":"chat"}${fillPop("m"+d.r+u.sel.join())}" data-mq>${u.sel.length?compose(chat,picks):chatHTML(chat)}<span class="tag">Chat</span>${d.n>1?'<span class="ico">Pick 2</span>':""}</div>${pile}</div>
-  <div class="note hint">${(M.ui.sent&&M.ui.sent.r===d.r)?"That play didn't go through. Pick again.":handHint(d.n,u.sel.length,esc(nameOf(d,d.sel)))}</div>
+  <div class="hintgap">${(M.ui.sent&&M.ui.sent.r===d.r)?'<b class="oops">Play that again</b>':SR(handHint(d.n,u.sel.length,esc(nameOf(d,d.sel))))}</div>
   ${handHTML(hand.map(c=>RP[c]||""),u.sel,d.n,"data-mcard")}${quiet}</div>
   <div class="bar">${leaveCtl()}${hostCtl}<button class="btn${ready?" gold":""}" id="mplay" ${ready?"":"disabled"}>Play it</button></div>`}
 function selRev(d){const n=d.sb.length;if(d.sel===myPid)return {i:M.ui.rev|0,ko:[],pd:-1,fl:M.ui.fl||[]};
@@ -4587,14 +4648,14 @@ function vMJudge(d){const chat=(d.q||CH[d.c]),sel=d.sel===myPid,n=d.sb.length,li
     const locked=M.ui.picked!=null,i=Math.max(0,Math.min(n-1,locked?M.ui.picked:(M.ui.rev|0)));flTrack(key,M.ui.fl,d.n,!!M.ui.flBack);
     return `${mTop(prog)}<div class="stage jstage">${judgeHTML({chat,list,i,ko:[],pend:-1,hint:locked?"Locked in.":"",pickBtn:!locked,fl:M.ui.fl,key,mk:key})}${hostSelPicker(d)}<div class="row mini-ctl">${leaveCtl()}</div></div>${jBar({judge:true,i,n,out:false})}`}
   const sr=selRev(d),follow=M.ui.bi==null,i=Math.max(0,Math.min(n-1,follow?sr.i:M.ui.bi)),who=esc(nameOf(d,d.sel));flTrack(key,sr.fl,d.n,!FL_SEEN[key]&&sr.fl.length>1);const all=sr.fl.length>=n;
-  return `${mTop(prog)}<div class="stage jstage"><div class="note jwho">${av(mFace(d,d.sel),"sm")} ${who} is ${all?"choosing":"reading"}${follow?"":". You're looking around."}</div>${judgeHTML({chat,list,i,ko:[],pend:-1,own:k=>isMine(d,k),fl:sr.fl,key,mk:key,hint:all?"All of them are up. Who gets it?":`${sr.fl.length} of ${n} turned over`})}${hostSelPicker(d)}<div class="row mini-ctl">${leaveCtl()}</div></div>${follow?`<div class="jbar0" data-jzone="j" hidden></div>`:jBar({judge:false,i,n,follow,selName:nameOf(d,d.sel)})}`}
+  return `${mTop(prog)}<div class="stage jstage"><div class="jwho2">${av(mFace(d,d.sel),"sm")}${all?DOTS:WAVES}${SR(`${who} is ${all?"choosing":"reading"}`)}</div>${judgeHTML({chat,list,i,ko:[],pend:-1,own:k=>isMine(d,k),fl:sr.fl,key,mk:key,hint:all?"All of them are up. Who gets it?":`${sr.fl.length} of ${n} turned over`})}${hostSelPicker(d)}<div class="row mini-ctl">${leaveCtl()}</div></div>${follow?`<div class="jbar0" data-jzone="j" hidden></div>`:jBar({judge:false,i,n,follow,selName:nameOf(d,d.sel)})}`}
 function vMWon(d){const s=d.sb[d.w],chat=(d.q||CH[d.c]),last=d.t>0&&d.r+1>=d.t,au=d.au||[],others=d.sb.map((x,k)=>k).filter(k=>k!==d.w);
   return `${mTop(`${d.t?`Round ${d.r+1} of ${d.t}`:`Round ${d.r+1}`}`)}${mScores(d)}${wonHTML({settled:false,stamp:stampFor(d.r,d.ag),name:nameOf(d,d.wp),face:mFace(d,d.wp),chat,texts:subTexts(s),share:shareBtn({chat,texts:subTexts(s)},"Round winner",!!s.ns||!!d.qn),
     rest:others.length?`<div class="list rlist">${others.map(k=>`<div class="mini">${au[k]?av(mFace(d,au[k]),"sm"):""}<span>${esc(subTexts(d.sb[k]).map(t=>rvDisp(t,"Reply")).join(" / "))}<small>${au[k]?esc(nameOf(d,au[k])):""}</small></span></div>`).join("")}</div>`:""})}
-  <div class="bar">${leaveCtl()}${M.role==="host"?`<button class="btn" id="hnext">${last?"Final scores":"Next round"}</button>`:`<p class="note barnote">${esc(nameOf(d,d.host))} deals the next card.</p>`}</div>`}
-function vMEnd(d){const wn=mWinners(d),tops=wn.tops,head=tops.length===1?`${esc(tops[0][1])} takes it`:`Shared win: ${tops.map(p=>esc(p[1])).join(" and ")}`,f=faceMap(d.pl.map(p=>p[0])),sorted=d.pl.map(p=>[p[1],p[2],p[0]]).sort((a,b)=>b[1]-a[1]);
-  return `${mTop("Final")}<div class="fin">${RAYS}<h1>${head}</h1>${podium(sorted,p=>f[p[2]])}</div>${restOf(sorted)}<div class="extra">${recapShare(mRecapItem(d))}${M.role==="host"?`<button class="btn ghost small" id="hcopy">Copy notes</button>`:""}</div>${d.rc?lineCards(d.rc):""}
-  ${M.role==="host"?`<p class="note" id="saved" role="status">${esc(saveMsg)}</p><p class="note" id="copied"></p>`:`<p class="note rmline">${d.cl?`${esc(hostNm(d))} has left. Thanks for playing.`:`Stay on this screen. If ${esc(hostNm(d))} starts a rematch, your phone joins in by itself.`}</p>`}
+  <div class="bar">${leaveCtl()}${M.role==="host"?`<button class="btn" id="hnext">${last?"Final scores":"Next round"}</button>`:`<div class="barwait">${waitDots(d,[d.host])}${SR(`${esc(nameOf(d,d.host))} deals the next card.`)}</div>`}</div>`}
+function vMEnd(d){const wn=mWinners(d),tops=wn.tops,head=tops.length===1?`<h1>${esc(tops[0][1])}</h1>`:SR("Shared win"),f=faceMap(d.pl.map(p=>p[0])),sorted=d.pl.map(p=>[p[1],p[2],p[0]]).sort((a,b)=>b[1]-a[1]);
+  return `${mTop("Final")}<div class="fin">${RAYS}${head}${podium(sorted,p=>f[p[2]])}</div>${restOf(sorted)}<div class="extra">${recapShare(mRecapItem(d))}${M.role==="host"?`<button class="btn ghost small" id="hcopy">Copy notes</button>`:""}</div>${d.rc?lineCards(d.rc):""}
+  ${M.role==="host"?`<p class="note" id="saved" role="status">${esc(saveMsg)}</p><p class="note" id="copied"></p>`:`<p class="note rmline">${d.cl?`${esc(hostNm(d))} has left.`:waitDots(d,[d.host])+SR(`If ${esc(hostNm(d))} starts a rematch, your phone joins in by itself.`)}</p>`}
   <div class="bar endbar"><button class="btn ghost small" id="mleave">Leave</button>${M.role==="host"?'<button class="btn" id="hagain">Rematch</button>':""}</div>`}
 
 /* ---- wiring ---- */
@@ -4627,9 +4688,7 @@ function celebrate(){}
 function confetti(){FX.rain(3.4)}
 let hselOpen=false;
 function hostSelPicker(d){if(!M||M.role!=="host"||d.sel===myPid||["write","play","judge"].indexOf(d.ph)<0)return "";const o=d.pl.filter(p=>p[0]!==d.sel);if(!o.length)return "";
-  return `<details class="panel hsel"${hselOpen?" open":""}><summary>Selecta gone quiet?</summary><p class="note">Hand the reading to someone else. The round starts over with the same Chat.</p><div class="chips">${o.map(p=>`<button class="chip" data-hsel="${esc(p[0])}">${esc(p[1])}</button>`).join("")}</div></details>`}
-TOURS.judge=[{s:"[data-strip]",h:"Turn them over",t:"Every Reply comes up face down. Turn one, read it out loud, let the table laugh, then go to the next."},{s:".jpickrow",h:"Then pick",t:"Once they’re all up, swipe back to the funniest one and tap Pick."}];
-TOURS.hand[1].t="Swipe through your hand. Tap the one you want and Play it, or flick it straight up to the pile.";
+  return `<details class="panel hsel"${hselOpen?" open":""}><summary>Selecta gone quiet?</summary><div class="chips">${o.map(p=>`<button class="chip" data-hsel="${esc(p[0])}">${esc(p[1])}</button>`).join("")}</div></details>`}
 /* every card keeps its 5:7 shape and its words clear of the label: measure the natural height, then step the type down before it is ever allowed to grow */
 function fitCards(){try{if(!app.querySelectorAll)return;app.querySelectorAll(".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard,.stage>.card.hero,.fan .card,.tcards .tc").forEach(c=>{c.classList.remove("fit1","fit2","fitwide","fitgrow");if(c.classList.contains("down")||!c.offsetWidth)return;
   const over=()=>{const a=c.style.aspectRatio,b=c.style.alignSelf;c.style.aspectRatio="auto";c.style.alignSelf="flex-start";const h=c.offsetHeight;c.style.aspectRatio=a;c.style.alignSelf=b;return h>c.offsetWidth*1.4+2};
@@ -4653,6 +4712,7 @@ function afterRender(fresh){afterRender0(fresh);try{
   if(fresh&&ph==="judge"){const n=app.querySelectorAll(".jcard").length;for(let i=0;i<Math.min(n,6);i++)SX("deal"+(i%4),{gain:.7,t:(M?.55:.1)+i*.07})}
   if(fresh&&ph==="won"){const k=d?mKeyR(d):oneKey();if(WK!==k){WK=k;winShow(d?d.wp:S.R.subs[S.R.win].p)}}
   if(fresh&&(scr==="read"||(d&&d.ph==="play")))SX("flip1",{gain:.55,t:.18});
+  guideSync();
 }catch(e){try{console.warn("after",e.message)}catch(_){}}}
 /* arrow keys move, Enter or Space acts: a laptop at the table is a real player */
 if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener("keydown",e=>{try{if(e.metaKey||e.ctrlKey||e.altKey||/^(input|textarea)$/i.test((e.target||{}).tagName||""))return;const st=app.querySelector("[data-strip]"),dr=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
@@ -4660,15 +4720,68 @@ if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener(
   const h=app.querySelector(".hand");if(h&&dr){const c=[...h.children],at=c.indexOf(document.activeElement),k=Math.max(0,Math.min(c.length-1,at<0?(dr>0?0:c.length-1):at+dr));e.preventDefault();c[k].focus({preventScroll:true});c[k].scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});return}
   if((e.key==="Enter"||e.key===" ")&&(!document.activeElement||document.activeElement===document.body)){const b=app.querySelector("[data-flipbtn],[data-pickbtn],.bar .btn.gold:not(:disabled),#next,#hnext");if(b){e.preventDefault();b.click()}}}catch(_){}});
 
+/* ---- teach.js ---- */
+/* The game teaches by showing. A hand does the move on the real cards, then gets out of the way. Words stay on buttons, names and cards;
+   everything a screen reader needs is still there, just not drawn. */
+const SR=t=>`<span class="sr">${t}</span>`;
+const WAVES='<svg class="snd" viewBox="0 0 30 44" aria-hidden="true"><g fill="none" stroke="#FED100" stroke-width="4" stroke-linecap="round"><path d="M4 16q5 6 0 12"/><path d="M12 10q10 12 0 24"/><path d="M20 4q15 18 0 36"/></g></svg>';
+const DOTS='<span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span>';
+const PHONE='<svg class="pph" viewBox="0 0 40 64" aria-hidden="true"><rect x="3" y="3" width="34" height="58" rx="8" fill="#14131b" stroke="#f6efdc" stroke-width="4"/><rect x="9" y="10" width="22" height="38" rx="3" fill="#009B3A"/><circle cx="20" cy="29" r="7" fill="#0b0d0b" stroke="#FED100" stroke-width="2"/><path d="M16 55h8" stroke="#f6efdc" stroke-width="3" stroke-linecap="round"/></svg>';
+const EYE='<svg class="eye" viewBox="0 0 48 32" aria-hidden="true"><g class="eo"><path d="M3 16Q24-6 45 16 24 38 3 16z" fill="#f6efdc" stroke="#0b0d0b" stroke-width="3"/><circle cx="24" cy="16" r="7" fill="#0b0d0b"/></g><path class="ec" d="M4 14Q24 30 44 14M12 21l-4 6M24 24v7M36 21l4 6" fill="none" stroke="#f6efdc" stroke-width="4" stroke-linecap="round"/></svg>';
+const HANDV='<svg viewBox="0 0 64 80" aria-hidden="true"><path d="M20 10a7 7 0 0 1 14 0v21c1-4 10-4 11 2 1-4 9-3 9 3 1-3 7-2 7 3v15c0 14-8 22-21 22h-5c-9 0-14-4-18-11L6 48c-3-6 4-11 9-6l5 6z" fill="#fff6e0" stroke="#0b0d0b" stroke-width="4" stroke-linejoin="round"/><path d="M45 33v10M54 36v8" stroke="#0b0d0b" stroke-width="3" stroke-linecap="round"/></svg>';
+const waitDots=(d,ids)=>`<div class="pend">${ids.map(x=>`<span class="pd1">${av(mFace(d,x),"sm")}${DOTS}</span>`).join("")}</div>`;
+
+/* ---- the hand ---- */
+let GD=null,GKEY="",GTM=0;const GSEEN=Object.assign({},store.get("wys-g",{}));
+function guideWant(){try{if(typeof document==="undefined"||!app.querySelectorAll||document.querySelector(".thov"))return null;
+  const vis=e=>{const r=e&&e.getBoundingClientRect&&e.getBoundingClientRect();return r&&r.width?r:null};
+  const h=app.querySelector(".hand");if(h){const go=app.querySelector("#play:not(:disabled),#mplay:not(:disabled)"),W=window.innerWidth/2;
+    if(go){const s=h.querySelector(".sel"),p=app.querySelector(".pile");return s&&vis(s)&&p&&vis(p)?{k:"flick",el:s,to:p}:null}
+    const c=[...h.children].filter(x=>!x.classList.contains("sel")&&vis(x)).sort((a,b)=>Math.abs(vis(a).left+vis(a).width/2-W)-Math.abs(vis(b).left+vis(b).width/2-W))[0];return c?{k:"tap",el:c}:null}
+  if(app.querySelector("[data-flipbtn]")){const c=app.querySelector(".jcard.down.cur");return c&&vis(c)?{k:"turn",el:c}:null}
+  if(app.querySelector("[data-pickbtn]")&&app.querySelectorAll(".jcard").length>1&&window.innerWidth<900){const c=app.querySelector(".jstrip .cur");return c&&vis(c)?{k:"swipe",el:c}:null}
+  return null}catch(e){return null}}
+function guideOff(did){clearTimeout(GTM);if(GD){if(did){GSEEN[GD.k]=(GSEEN[GD.k]||0)+1;store.set("wys-g",GSEEN)}const o=GD.o;GD=null;o.classList.add("bye");setTimeout(()=>{try{o.remove()}catch(e){}},180)}}
+function guideSync(idle){const w=guideWant(),key=w?w.k+(w.el.dataset.card||w.el.dataset.mcard||w.el.dataset.jc||""):"";if(!idle&&key===GKEY&&(GD||!w))return;guideOff();GKEY=key;if(!w)return;
+  GTM=setTimeout(()=>{const x=guideWant();if(x&&!GD)guideShow(x)},idle||(GSEEN[w.k]||0)>=2?9000:w.k==="flick"?1100:1500)}
+function guideShow(w){const r=w.el.getBoundingClientRect(),o=document.createElement("div");o.className="gh "+w.k;o.setAttribute("aria-hidden","true");
+  const x=r.left+r.width/2,y=r.top+r.height*(w.k==="flick"?.5:.62);o.innerHTML=(w.k==="flick"?'<i class="gcard"></i>':"")+'<i class="gr"></i><span class="gfing">'+HANDV+"</span>";
+  document.body.appendChild(o);GD={o,k:w.k};const f=o.querySelector(".gfing"),g=o.querySelector(".gr"),A=(el,k,d)=>el.animate&&el.animate(k,{duration:d,iterations:3,easing:"cubic-bezier(.4,0,.2,1)",fill:"both"});
+  f.style.left=g.style.left=x+"px";f.style.top=g.style.top=y+"px";const T=(a,b,s,rt)=>`translate(${a}px,${b}px) rotate(${rt||0}deg) scale(${s})`;
+  if(dragRM()||!f.animate){return}
+  let an;if(w.k==="tap"||w.k==="turn"){an=A(f,[{transform:T(34,70,1,14),opacity:0},{transform:T(6,12,1,4),opacity:1,offset:.32},{transform:T(0,0,.86),opacity:1,offset:.44},{transform:T(2,6,1,2),opacity:1,offset:.56},{transform:T(20,50,1,10),opacity:0,offset:.86},{transform:T(20,50,1,10),opacity:0}],1900);
+    A(g,[{transform:"scale(.2)",opacity:0,offset:0},{transform:"scale(.2)",opacity:0,offset:.43},{transform:"scale(.5)",opacity:.95,offset:.46},{transform:"scale(1.7)",opacity:0,offset:.74},{transform:"scale(1.7)",opacity:0}],1900)}
+  else if(w.k==="flick"){const p=w.to.getBoundingClientRect(),dx=p.left+p.width/2-x,dy=p.top+p.height/2-y,c=o.querySelector(".gcard");c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+    an=A(f,[{transform:T(26,60,1,12),opacity:0},{transform:T(0,8,1),opacity:1,offset:.24},{transform:T(0,0,.87),opacity:1,offset:.34},{transform:T(dx*.35,dy*.55,.9,-6),opacity:1,offset:.56},{transform:T(dx*.45,dy*.7,1,-8),opacity:0,offset:.7},{transform:T(dx*.45,dy*.7,1,-8),opacity:0}],2300);
+    A(c,[{transform:T(0,0,1),opacity:0},{transform:T(0,0,1),opacity:0,offset:.33},{transform:T(0,0,1),opacity:.95,offset:.36},{transform:T(dx*.4,dy*.6,.86,-4),opacity:.95,offset:.56},{transform:T(dx,dy,.62,-10),opacity:.95,offset:.76},{transform:T(dx,dy,.62,-10),opacity:0,offset:.9},{transform:T(dx,dy,.62,-10),opacity:0}],2300)}
+  else{const s=r.width*.34;an=A(f,[{transform:T(-s,50,1),opacity:0},{transform:T(-s,0,.9),opacity:1,offset:.25},{transform:T(s,0,.9,8),opacity:1,offset:.62},{transform:T(s,40,1,8),opacity:0,offset:.8},{transform:T(s,40,1,8),opacity:0}],2100)}
+  if(an&&an.finished)an.finished.then(()=>{if(GD&&GD.o===o){guideOff(1);GTM=setTimeout(()=>{const x2=guideWant();if(x2&&!GD)guideShow(x2)},9000)}},()=>{})}
+if(typeof window!=="undefined"&&window.addEventListener){window.addEventListener("pointerdown",()=>{guideOff(1);GKEY="";GTM=setTimeout(()=>guideSync(1),50)},true);window.addEventListener("resize",()=>{guideOff();GKEY=""})}
+
+/* ---- how to play, acted out: read, play, turn, win ---- */
+let thI=0,thT=0;
+const TH=[["Read it",()=>`<span class="tha">${av(0,"big")}${CROWN}${WAVES}</span><div class="card chat thq">${words(chatHTML("Granny cure fi every sickness: ___"))}</div>`],
+ ["Play one",()=>`<div class="card chat thq sm">${chatHTML("Granny cure fi every sickness: ___")}</div><i class="pback t1"></i><i class="pback t2"></i><div class="thfan"><div class="card reply">Bush tea</div><div class="card reply go">Vicks</div><div class="card reply">Prayer</div></div><span class="gfing thf1">${HANDV}</span>`],
+ ["Turn them over",()=>`<div class="thflip"><div class="card reply ans thfront"><span class="jq">Granny cure fi every sickness:</span> <b class="fill">Vicks</b></div><div class="thbk">${BACK}</div></div><span class="gfing thf2">${HANDV}</span>`],
+ ["Funniest wins",()=>`<span class="tha w2">${av(2,"big")}${CROWN}<em>+1</em></span><div class="card combo win thwin">${compose("Granny cure fi every sickness: ___",["Vicks"])}</div>`]];
+const theatre=()=>`<div class="th" data-th="${thI}"><div class="thst s${thI}">${TH[thI][1]()}</div><b class="thcap">${TH[thI][0]}</b><div class="thpips">${TH.map((_,i)=>`<button data-thgo="${i}" class="${i===thI?"on":""}" aria-label="${TH[i][0]}"></button>`).join("")}</div>${SR("The Selecta reads the Chat card out loud. Everyone else plays one Reply from their hand. The Selecta turns the Replies over one at a time and picks the funniest. That player gets the point, and the Selecta moves round the table.")}</div>`;
+function thPaint(){const t=document.querySelector(".th");if(!t)return;thT=Date.now();const x=document.createElement("div");x.innerHTML=theatre();t.replaceWith(x.firstElementChild)}
+if(typeof setInterval==="function"&&typeof window!=="undefined"&&!window.__noClock)setInterval(()=>{try{const t=document.querySelector(".th");if(!t){thT=0;return}if(!thT){thT=Date.now();return}if(document.hidden||Date.now()-thT<(thI===2?4200:3600))return;thI=(thI+1)%TH.length;thPaint()}catch(e){}},200);
+if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest(".th");if(!t)return;const b=e.target.closest("[data-thgo]");thI=b?+b.dataset.thgo:(thI+1)%TH.length;thPaint();sfxClick()});
+function vRules(){thI=0;thT=0;return `${top()}<div class="stage rulest">${theatre()}</div><p class="legal rl">© 2026 Nicholas Stamp. All rights reserved.</p><div class="bar"><button class="btn" id="back">Back</button></div>`}
+/* the ? in a game opens the same little show over the table */
+function tourKind(){return null}
+function showHowto(){try{const old=document.querySelector(".thov");if(old){old.remove();return}guideOff();thI=0;thT=0;const o=document.createElement("div");o.className="thov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","How to play");o.innerHTML=theatre()+'<button class="btn gold" data-thx>Got it</button>';
+  o.addEventListener("click",e=>{if(e.target===o||(e.target.closest&&e.target.closest("[data-thx]"))){sfxClick();o.remove()}});document.body.appendChild(o)}catch(e){}}
+
 function vOneSetup(){return `
   <div class="panel"><h2 style="margin-top:0">Who's playing</h2>
-    <p class="note" style="margin:-4px 0 8px">Type a name, or leave it blank and play as the name shown. Tap Names to pick one.</p>
     <div class="names">${(()=>{const auto=seatNames(setup.names);const typed=setup.names.map(x=>String(x||"").trim().toLowerCase());return setup.names.map((n,i)=>`<div class="row seat"><input type="text" id="n${i}" value="${esc(n)}" placeholder="${esc(auto[i])}" maxlength="16" aria-label="Seat ${i+1} name. Blank plays as ${esc(auto[i])}"><button class="nkb" data-nk="${i}" aria-expanded="${nkOpen===i}" aria-label="Pick a name for seat ${i+1}">Names</button><button class="x" data-del="${i}" aria-label="Remove seat ${i+1}">×</button>${nkOpen===i?`<div class="nkpick" role="group" aria-label="Names for seat ${i+1}">${SEAT_NAMES.concat(PICK_NAMES).map(x=>`<button class="chip" data-nkp="${esc(x)}" ${typed.some((t,j)=>j!==i&&t===x.toLowerCase())?"disabled":""} aria-pressed="${typed[i]===x.toLowerCase()}">${esc(x)}</button>`).join("")}</div>`:""}</div>`).join("")})()}</div>
-    <div class="row" style="margin-top:8px"><button class="btn small ghost" id="add" ${setup.names.length>=10?"disabled":""}>Add player</button><span class="note">3 to 10 players</span></div>
+    <div class="row" style="margin-top:8px"><button class="btn small ghost" id="add" ${setup.names.length>=10?"disabled":""}>Add player</button></div>
   </div>
   <div class="panel">${gsetRow(gsetSummary(true))}${gsetOpen?`<div class="gbody" id="gbody">
-  <h3>Rounds</h3><div class="stepper${setup.roundsInf?" off":""}"><button class="chip" data-rstep="-1" aria-label="Fewer rounds"${setup.roundsInf?" disabled":""}>−</button><b id="rcount" aria-live="polite">${setup.roundsInf?"∞":Math.min(setup.rounds,oneMax())}</b><button class="chip" data-rstep="1" aria-label="More rounds"${setup.roundsInf?" disabled":""}>+</button></div><input type="range" id="rslider" min="3" max="${oneMax()}" step="1" value="${Math.min(setup.rounds,oneMax())}" aria-label="Rounds"${setup.roundsInf?" disabled":""}><div class="chips" style="margin-top:8px"><button class="chip" data-rinf aria-pressed="${!!setup.roundsInf}">Unlimited ${setup.roundsInf?"on":"off"}<small>Play until the host ends it</small></button></div><p class="note" style="margin:6px 0 0">${setup.roundsInf?"No round limit. Played cards shuffle back in as you go.":(oneRaw()>=Math.min(setup.rounds,oneMax())?`Enough cards for ${oneRaw()} rounds before any repeat.`:`<b>Cards come back after round ${oneRaw()}</b> with ${Math.max(3,setup.names.length)} players and ${setup.hand}-card hands. Played cards get shuffled back in. 7-card hands or the Full deck go longer.`)}</p>
-  <h3>Clock</h3><div class="stepper${setup.timer===false?" off":""}"><button class="chip" data-cstep="-5" aria-label="Shorter clock"${setup.timer===false?" disabled":""}>−</button><b id="ccount" aria-live="polite">${setup.timer===false?"off":setup.clockSec+"s"}</b><button class="chip" data-cstep="5" aria-label="Longer clock"${setup.timer===false?" disabled":""}>+</button></div><input type="range" id="cslider" min="30" max="120" step="5" value="${setup.clockSec}" aria-label="Clock seconds"${setup.timer===false?" disabled":""}><div class="chips" style="margin-top:8px"><button class="chip" data-timer aria-pressed="${setup.timer!==false}">Clock ${setup.timer!==false?"on":"off"}<small>${setup.timer!==false?setup.clockSec+" seconds a turn from round 2, 30 more for a Blank card":"No time limit"}</small></button></div>
+  <h3>Rounds</h3><div class="stepper${setup.roundsInf?" off":""}"><button class="chip" data-rstep="-1" aria-label="Fewer rounds"${setup.roundsInf?" disabled":""}>−</button><b id="rcount" aria-live="polite">${setup.roundsInf?"∞":Math.min(setup.rounds,oneMax())}</b><button class="chip" data-rstep="1" aria-label="More rounds"${setup.roundsInf?" disabled":""}>+</button></div><input type="range" id="rslider" min="3" max="${oneMax()}" step="1" value="${Math.min(setup.rounds,oneMax())}" aria-label="Rounds"${setup.roundsInf?" disabled":""}><div class="chips" style="margin-top:8px"><button class="chip" data-rinf aria-pressed="${!!setup.roundsInf}">Unlimited ${setup.roundsInf?"on":"off"}</button></div><p class="note" style="margin:6px 0 0">${setup.roundsInf?"No round limit. Played cards shuffle back in as you go.":(oneRaw()>=Math.min(setup.rounds,oneMax())?`Enough cards for ${oneRaw()} rounds before any repeat.`:`<b>Cards come back after round ${oneRaw()}</b> with ${Math.max(3,setup.names.length)} players and ${setup.hand}-card hands. Played cards get shuffled back in. 7-card hands or the Full deck go longer.`)}</p>
+  <h3>Clock</h3><div class="stepper${setup.timer===false?" off":""}"><button class="chip" data-cstep="-5" aria-label="Shorter clock"${setup.timer===false?" disabled":""}>−</button><b id="ccount" aria-live="polite">${setup.timer===false?"off":setup.clockSec+"s"}</b><button class="chip" data-cstep="5" aria-label="Longer clock"${setup.timer===false?" disabled":""}>+</button></div><input type="range" id="cslider" min="30" max="120" step="5" value="${setup.clockSec}" aria-label="Clock seconds"${setup.timer===false?" disabled":""}><div class="chips" style="margin-top:8px"><button class="chip" data-timer aria-pressed="${setup.timer!==false}">Clock ${setup.timer!==false?"on":"off"}</button></div>
   
 </div>`:""}</div>
   <div class="bar floatbar"><button class="btn ghost small" id="rules">How to play</button>${REVIEW_TOOLS?'<button class="btn ghost small" id="review">Review the deck</button>':""}<button class="btn" id="go">Deal</button></div>`}
