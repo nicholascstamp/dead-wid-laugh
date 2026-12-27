@@ -1451,7 +1451,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 /* the reader's face never stands on the beer */
 @media (max-width:899px){body:has(.whob) #props .pbeer{opacity:0}#props .pbeer{transition:opacity .4s}}
 /* the clock strip down the right side of the screen */
-.strip .top{padding-right:calc(var(--sr) - 16px)}.strip .rbar{margin-right:calc(var(--sr) - 16px)}.strip .rail{padding-right:calc(var(--sr) - 14px)}
+.strip .top,.strip body.long .top{padding-right:var(--sr)!important}.strip body:not(.long) .top{padding-right:calc(var(--sr) - 16px)!important}.strip .rbar{margin-right:calc(var(--sr) - 16px)!important}.strip .rail{padding-right:calc(var(--sr) - 14px)!important}
 .strip #props .ppat{right:var(--sr)}.strip #props .pdom{right:calc(var(--sr) + 8px);top:calc(35.4dvh - var(--dw)*.6)}
 .strip .wonstage .burst{box-sizing:border-box;padding-inline:calc(var(--sr) - 16px)}.strip:root{--jw:min(calc(100vw - 2*var(--sr) + 24px),350px,calc((var(--vh) - 286px)*.714))}.strip .hostwait{width:calc(100vw - 2*var(--sr))}
 .strip .whob .snd{display:none}
@@ -5105,7 +5105,7 @@ function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector
   else l.style.maxHeight=(sum(k)+pad+1)+"px";
   l.scrollTop=top;if(k<rows.length){st.classList.add("more");const end=()=>st.classList.toggle("ended",l.scrollTop>l.scrollHeight-l.clientHeight-6);l.onscroll=end;end()}}
 /* the reader's name stays on one line while it can, so the card under it keeps its size */
-function fitName(){app.querySelectorAll(".whob .who").forEach(b=>{b.style.fontSize="";b.style.whiteSpace="";const p=b.closest(".whob"),f=p.querySelector(".faces"),v=p.querySelector(".snd"),wide=innerWidth-32-2*(stripW()?stripW()-16:0),w=wide-(f?f.offsetWidth+16:0)-(v&&!stripW()?v.getBoundingClientRect().width+16:0),z=parseFloat(getComputedStyle(b).fontSize);b.style.whiteSpace="nowrap";const n=b.scrollWidth;if(n>w){const k=z*w/n;if(k>=26)b.style.fontSize=k.toFixed(1)+"px";else{b.style.whiteSpace="";b.style.fontSize=Math.min(z,30)+"px"}}})}
+function fitName(){app.querySelectorAll(".fin h1").forEach(b=>{/* the winner's name on the last screen: a long word gets smaller before it can run off the side */b.style.fontSize="";const m=b.parentElement.clientWidth-(stripW()?2*(stripW()-16):0),r=document.createRange();let n=0;r.selectNodeContents(b);const cs=getComputedStyle(b),x=FITX||(FITX=document.createElement("canvas").getContext("2d"));x.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;for(const k of b.textContent.split(/\s+/))n=Math.max(n,x.measureText(k).width);if(n>m-10)b.style.fontSize=Math.max(20,parseFloat(cs.fontSize)*(m-10)/n).toFixed(1)+"px"});app.querySelectorAll(".whob .who").forEach(b=>{b.style.fontSize="";b.style.whiteSpace="";const p=b.closest(".whob"),f=p.querySelector(".faces"),v=p.querySelector(".snd"),wide=innerWidth-32-2*(stripW()?stripW()-16:0),w=wide-(f?f.offsetWidth+16:0)-(v&&!stripW()?v.getBoundingClientRect().width+16:0),z=parseFloat(getComputedStyle(b).fontSize);b.style.whiteSpace="nowrap";const n=b.scrollWidth;if(n>w){const k=z*w/n;if(k>=26)b.style.fontSize=k.toFixed(1)+"px";else{b.style.whiteSpace="";b.style.fontSize=Math.min(z,30)+"px"}}})}
 function fitCards(){try{if(!app.querySelectorAll)return;try{stripSet();fitName()}catch(e){}try{fitWon()}catch(e){}app.querySelectorAll(FITQ).forEach(c=>{if(c.classList.contains("down")||c.classList.contains("pile")||!c.offsetWidth)return;
   c.style.fontSize="";/* a tight screen squeezes the big reading card shorter than 5:7: it gets narrower too, and keeps its shape */if(c.matches(".stage>.card.hero")){c.style.width="";const h0=c.offsetHeight,w0=c.offsetWidth;if(h0<w0*1.4-2)c.style.width=Math.max(110,Math.floor(h0/1.4))+"px"}const w=c.offsetWidth,H=Math.min(w*1.4,c.offsetHeight),key=w+"x"+Math.round(H)+"|"+innerHeight+"|"+c.className.replace(/\b(sel|cur|flnow|jin|enter|pickd?)\b/g,"")+"|"+(c.parentElement||c).className+"|"+c.textContent;let f=FITC.get(key);
   if(f===undefined){const base=parseFloat(getComputedStyle(c).fontSize)||16,st=c.style;
@@ -5437,7 +5437,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="32f1186d86fc";
+const REL="5b833cb84459";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
