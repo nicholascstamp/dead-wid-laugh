@@ -1348,6 +1348,8 @@ body[data-ph=review] .rvcardcut{opacity:.5}
 .hand>.reply:not(.sel),.jstrip .jcard:not(.down),.table>.card.chat,.stage>.card.hero{border-color:#0b6b36}
 .handstage.rdy .hand>.reply:not(.sel){background:radial-gradient(130% 90% at 30% 0%,#ddd3bb,#cfc4a8 70%,#c4b897)}
 .hand>.reply{transition:transform .3s var(--back),border-color .15s,box-shadow .2s}
+/* the blank is a line you write on: just under the letters, never through them */
+.chat .blank,.card .blank{display:inline-block;height:0!important;box-sizing:content-box;border-bottom:max(2px,.13em) solid var(--gold)!important;transform:none;vertical-align:baseline;position:relative;top:.2em;border-radius:1px}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
