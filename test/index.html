@@ -650,7 +650,7 @@ body.bshake::before,body.bshake #scene{animation:bangshake .5s cubic-bezier(.36,
 .table>.pile:empty{border:0}
 .table>.pile:empty::after{content:"";position:absolute;left:50%;top:50%;width:96px;height:134px;margin:-67px 0 0 -48px;border:2px dashed rgba(245,239,220,.22);border-radius:14px}
 .hand>.reply,.hand .hc{flex:0 0 min(36vw,148px);min-height:0;aspect-ratio:5/7}
-.hand>.reply,.hand .hc>.reply{min-height:0;font-size:clamp(13.5px,3.9vw,15.5px);line-height:1.28;padding:12px 12px 34px}
+.hand>.reply,.hand .hc>.reply{min-height:0;font-size:clamp(13.5px,3.9vw,15.5px);line-height:1.28;padding:12px 12px 34px;overflow-wrap:anywhere}
 .hand .card .tag{left:12px;bottom:10px}
 .stage>.card.chat,.stage>.card.combo:not(.win){width:min(64vw,250px);align-self:center;aspect-ratio:5/7;min-height:0}
 .stage .card.win{width:min(74vw,300px);align-self:center;aspect-ratio:5/7;min-height:0}
@@ -1018,7 +1018,7 @@ body[data-scr=home] #app{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .logo .l1{font-size:clamp(38px,min(14.8vw,calc(9.4dvh - 8px)),84px)}.logo .l2{font-size:clamp(52px,min(20.4vw,calc(12.6dvh - 8px)),116px)}
 .tagline{margin-top:14px;font-size:15px;animation:enter .5s .8s both}
 .fan{height:auto;flex:1 1 230px;min-height:200px;max-height:300px;margin:6px 0 8px;transition:opacity .35s,transform .35s}
-.fan .card{width:min(45%,176px,calc(.26*var(--vh)*.72));font-size:15.5px;top:50%!important}
+.fan .card{width:min(45%,176px,calc(.26*var(--vh)*.72));font-size:15.5px;top:50%!important;overflow-wrap:anywhere}
 .fan .chat{left:50%;margin-left:calc(min(45%,176px,.26*var(--vh)*.72)/-2);transform:translateY(-52%) rotate(-1.5deg)}
 .fan .r1{left:3%;transform:translateY(-44%) rotate(-10deg)}.fan .r2{right:3%;transform:translateY(-44%) rotate(10deg)}
 .fan .dfill{animation:dfill .4s 1.9s both}
@@ -2063,7 +2063,7 @@ function rvExport(){const st=rvLoad(),q=s=>'"'+String(s==null?"":s).replace(/"/g
    wording, cut, starred) ready to apply to the card bank; Full history is
    the old trail. On a phone that can share files the CSV opens the share
    sheet (Save to Files, Drive, Mail); otherwise it downloads. */
-const rvNorm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+const rvNorm=t=>String(t||"").toLowerCase().replace(/­/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
 function rvFind(q){q=rvNorm(q);if(q.length<2)return [];const ws=q.split(" "),out=[];
   for(const c of rvDeck()){const hay=rvNorm(c.text+" "+rvText(c.id)+" "+c.id);if(ws.every(w=>hay.includes(w)))out.push(c);if(out.length>=8)break}
   return out}
