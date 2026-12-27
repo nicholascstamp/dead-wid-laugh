@@ -1227,10 +1227,11 @@ body[data-scr=home] #app{height:100dvh;min-height:470px}
 .fan .card.fit1{font-size:13.5px}.fan .card.fit2,.fan .card.fitgrow{font-size:11.5px}
 .tcards .tc.fit1{font-size:13.5px}.tcards .tc.fit2{font-size:12px}
 .fitgrow{aspect-ratio:auto!important}.fan .fitgrow{aspect-ratio:5/7!important}
-@media (max-height:700px),(min-width:900px){.handstage:has(.sel) .hint{visibility:hidden}}
+@media (max-height:700px),(min-width:900px){.handstage.rdy .hint{visibility:hidden}}
 @media (max-height:700px){.table>.card.fitwide{aspect-ratio:auto;flex-basis:50%;max-width:196px;font-size:12px}}
 @media (max-height:600px){.stage .wcard .card.win{padding:14px 14px 30px}.stage .wcard .card.win.fit1{font-size:16px}.stage .wcard .card.win.fit2{font-size:13.5px}.wav .av.big{width:42px;height:42px}.clock{margin:0}}
 @media (min-width:900px){.fan .card.fit1{font-size:19px}.fan .card.fit2{font-size:16px}}
+.hint{position:relative;z-index:32;pointer-events:none}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4456,7 +4457,7 @@ function vPass(){const R=S.R,a=actor(R.order[R.cur]);
   <div class="bar"><button class="btn" id="next">Show my hand</button></div>`}
 let popKey="";const fillPop=k=>{if(k===popKey)return "";popKey=k;return k?" fillpop":""};
 function vHand(){const R=S.R,a=actor(R.order[R.cur]);const picks=ui.sel.map(i=>a.hand[i]);const ready=ui.sel.length===R.need;
-  return `${top(esc(a.name))}${railBar(S.round,S.total)}${oneRail()}<div class="stage handstage">${ui.t0?clockHTML(ui.t0+TURN_MS,TURN_MS):""}
+  return `${top(esc(a.name))}${railBar(S.round,S.total)}${oneRail()}<div class="stage handstage${ready?" rdy":""}">${ui.t0?clockHTML(ui.t0+TURN_MS,TURN_MS):""}
   <div class="table"><div class="card ${ui.sel.length?"combo":"chat"}${fillPop(ui.sel.join())}" data-qcard>${ui.sel.length?compose(R.chat,picks):chatHTML(R.chat)}<span class="tag">Chat</span>${R.need>1?'<span class="ico">Pick 2</span>':""}${rvAfford(R.chat,"Chat")}</div>${pileZone(R.subs.length,R.pile,subLands(R.subs))}</div>
   <div class="note hint">${handHint(R.need,ui.sel.length,S.tie?"":esc(S.players[R.selector].name))}</div>
   ${handHTML(a.hand.map(c=>c),ui.sel,R.need,"data-card")}</div>
@@ -4563,7 +4564,7 @@ function vMPlay(d){
     return `${mTop(prog)}<div class="stage waits"><div class="note"><span class="okchk" aria-hidden="true">✓</span> Locked in</div>${rsNote}${(d.ta||[]).includes(myPid)?'<p class="note tnote" role="status">Time up. A random card from your hand went in.</p>':""}
     ${chatC(texts?"combo":"chat",texts?compose(chat,texts):chatHTML(chat),texts?"Your play":"")}${waitLine(d)}<p class="muted">${esc(nameOf(d,d.sel))} reads them all out once everyone's in.</p>${quiet}</div><div class="bar">${hostCtl}${leaveCtl()}</div>`}
   const hand=d.h[myPid]||[],u=M.ui,picks=u.sel.map(i=>rtext(hand[i],"")),ready=u.sel.length===d.n;
-  return `${mTop(prog)}<div class="stage handstage">${M.tb?clockHTML(M.tb,TURN_MS):""}${rsNote}
+  return `${mTop(prog)}<div class="stage handstage${ready?" rdy":""}">${M.tb?clockHTML(M.tb,TURN_MS):""}${rsNote}
   <div class="table"><div class="card ${u.sel.length?"combo":"chat"}${fillPop("m"+d.r+u.sel.join())}" data-mq>${u.sel.length?compose(chat,picks):chatHTML(chat)}<span class="tag">Chat</span>${d.n>1?'<span class="ico">Pick 2</span>':""}</div>${pile}</div>
   <div class="note hint">${(M.ui.sent&&M.ui.sent.r===d.r)?"That play didn't go through. Pick again.":handHint(d.n,u.sel.length,esc(nameOf(d,d.sel)))}</div>
   ${handHTML(hand.map(c=>RP[c]||""),u.sel,d.n,"data-mcard")}${quiet}</div>
