@@ -3375,7 +3375,7 @@ function pub(){
     tc:H.phase==="play"&&H.t0?{s:Math.max(0,H.t0+TURN_MS-Date.now()),x:Object.keys(H.tx||{})}:null,ta:H.phase==="play"||H.phase==="judge"?Object.keys(H.auto||{}).filter(p=>H.auto[p]===H.round):[],
     sb:(H.phase==="judge"||H.phase==="won")?H.order.map(i=>{const s=H.subs[i];return {c:s.cards,o:s.own,ns:!!s.ns}}):[],
     po:H.pile||null,lx:(H.subs||[]).map(s=>s.xy?[s.xy.x,s.xy.y,s.xy.r]:null),jo:(H.phase==="judge"||H.phase==="won")?H.order.slice():null,rs:H.rs||0,
-    w:H.phase==="won"?H.win:null,wp:H.phase==="won"?H.subs[H.order[H.win]].pid:null,rc:H.phase==="end"?hRecap():null,re:rvSharePack()};
+    w:H.phase==="won"?H.win:null,wp:H.phase==="won"?H.subs[H.order[H.win]].pid:null,rc:H.phase==="end"?slimRc(hRecap()):null,re:rvSharePack()};
 }
 function send(){
   if(!H||!M)return;H.ver++;hostSave();
@@ -4656,6 +4656,8 @@ if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener(
   if(st&&dr){e.preventDefault();const n=st.querySelectorAll("[data-jc]").length;stripGo(st,Math.max(0,Math.min(n-1,stripAt(st)+dr)),!dragRM());return}
   const h=app.querySelector(".hand");if(h&&dr){const c=[...h.children],at=c.indexOf(document.activeElement),k=Math.max(0,Math.min(c.length-1,at<0?(dr>0?0:c.length-1):at+dr));e.preventDefault();c[k].focus({preventScroll:true});c[k].scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});return}
   if((e.key==="Enter"||e.key===" ")&&(!document.activeElement||document.activeElement===document.body)){const b=app.querySelector("[data-flipbtn],[data-pickbtn],.bar .btn.gold:not(:disabled),#next,#hnext");if(b){e.preventDefault();b.click()}}}catch(_){}});
+/* the last screen has to fit the relay's 8 KB message, or the other phones never see it: send the winning lines, keep the rest on the host */
+function slimRc(rc){const c=cleanRc(rc);return {w:c.w.slice(-30),l:[],n:[],q:[],wr:[],nw:[],k:[],px:[],rounds:(rc.rounds||[]).map(()=>({chat:"",all:[],wi:0}))}}
 
 function vOneSetup(){return `
   <div class="panel"><h2 style="margin-top:0">Who's playing</h2>
