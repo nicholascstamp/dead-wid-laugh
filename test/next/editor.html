@@ -1002,8 +1002,10 @@ input[type=text]:focus{border-color:var(--gold);outline:none}
 .pile .pcard{background:#0b0d0b;border:0;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.5),0 9px 16px rgba(0,0,0,.5)}
 .pile .pback{font-size:15px;box-shadow:inset 0 0 0 3px #0b0d0b,inset 0 0 0 4.5px rgba(254,209,0,.85);border-radius:15px}
 .table>.pile:empty::after,.table>.pile:empty::before{display:none}
-.pcard.drop{animation:pdrop .42s cubic-bezier(.35,.05,.35,1) both}
-@keyframes pdrop{0%{translate:0 -46vh;scale:1.9;rotate:-22deg;opacity:0}35%{opacity:1}72%{translate:0 0;scale:1.06;rotate:0deg}86%{scale:.98}100%{scale:1}}
+.pcard.drop{animation:pdrop .52s linear both}
+.slamsh{position:fixed;z-index:88;pointer-events:none;border-radius:16px;background:rgba(0,0,0,.6);filter:blur(9px)}
+.table.jolt .pcard:not(.drop),.table.jolt>.card{animation:jolt .26s ease-out!important}@keyframes jolt{28%{translate:0 -7px;rotate:-.7deg}62%{translate:0 1px;rotate:.3deg}}
+@keyframes pdrop{0%{translate:0 -58vh;scale:1.5;rotate:-26deg;opacity:0;animation-timing-function:cubic-bezier(.2,.7,.4,1)}22%{opacity:1}52%{translate:0 -13vh;scale:1.75;rotate:9deg;animation-timing-function:cubic-bezier(.7,0,1,.6)}74%{translate:0 0;scale:.93;rotate:0deg}86%{translate:0 0;scale:1.03}100%{scale:1}}
 
 /* home */
 body[data-scr=home] #app{padding-bottom:max(12px,env(safe-area-inset-bottom))}
@@ -1165,7 +1167,7 @@ body.inround .jstage .note,body.inround .jhint{background:none;padding:0;text-sh
 body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6;margin:0 -16px calc(-1*max(16px,env(safe-area-inset-bottom)));padding:26px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(rgba(9,8,14,0),rgba(9,8,14,.82) 45%)}
 /* the last screen */
 .fin{position:relative;text-align:center;padding-top:4px}
-.fin h1{font:400 clamp(40px,12vw,70px)/.95 WysSign,Impact,sans-serif;color:var(--gold);text-shadow:4px 4px 0 var(--green),7px 7px 0 var(--ink);animation:slamin2 .5s 1.7s var(--back) both;margin:4px 0 20px}#app.still .fin h1{animation:none}
+.fin h1{font:400 clamp(40px,12vw,70px)/.95 WysSign,Impact,sans-serif;color:var(--gold);text-shadow:4px 4px 0 var(--green),7px 7px 0 var(--ink);animation:slamin2 .42s 2.62s cubic-bezier(.5,0,.75,.5) both;margin:4px 0 20px}#app.still .fin h1{animation:none}
 @keyframes slamin2{from{transform:scale(2.2);opacity:0}}
 .fin .rays{top:60%}
 .pod{display:flex;justify-content:center;align-items:flex-end;gap:8px;padding:0 4px}
@@ -1173,7 +1175,7 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
 @keyframes podup{from{transform:translateY(120%);opacity:0}}
 .pod .av.huge{width:76px;height:76px}.pc.pl1 .av.huge{width:98px;height:98px}
 .pc b{margin:13px 0 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}
-.pcrown{position:absolute;top:-33px;z-index:3;animation:crowndrop .6s 2.1s var(--back) both}.pcrown .crn{width:62px}#app.still .pcrown{animation:none}
+.pcrown{position:absolute;top:-33px;z-index:3;animation:crowndrop .6s 3.05s var(--back) both}.pcrown .crn{width:62px}#app.still .pcrown{animation:none}
 @keyframes crowndrop{from{transform:translateY(-140px) rotate(-30deg);opacity:0}}
 .plinth{width:100%;border-radius:16px 16px 0 0;background:linear-gradient(#0aa04a,#00652f);box-shadow:inset 0 3px 0 rgba(255,255,255,.3);display:grid;justify-items:center;align-content:start;padding-top:14px;height:74px}
 .pl1 .plinth{height:142px;background:linear-gradient(#ffe45c,#f2bd00 45%,#b58900);color:#1a1400}.pl2 .plinth{height:104px}
@@ -2826,7 +2828,7 @@ function fanfare0(long){const a=fx();if(!a)return;
 /* fixed40: no game-end sound (Nick, Dec 8: "No sound at the fanfare";
    sound comes back with full sound design). The finale is visual only:
    the big confetti and one screen shake (finaleFx). */
-const sfxFinale=()=>{if(SX("finale",{gain:.9*tableGain(),rev:.22,tag:"finale"}))songHold(SFXB.finale.duration*.92+.3)};
+const sfxFinale=()=>{if(SX("finale",{gain:.95*tableGain(),rev:.22,tag:"finale"}))songHold(SFXB.finale.duration*.92+.3)};
 /* fixed35: the round-win cue is the "Pull up" vocal clip (voice-pullup,
    Freesound 555833, cleared by Nick Dec 5) — Nick, Dec 8 playtest: the
    fanfare was annoying. If the recording has not loaded yet, a short
@@ -4731,7 +4733,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=SYNTH;
 const SFXB={};let STEMS=null,RVB=null,DUCK=null,MLP=null,synthOn=false;
 function synthBoot(){if(synthOn)return;synthOn=true;
   const take=r=>{const mk=(x,sr)=>{const b=new AudioBuffer({length:x.length,sampleRate:sr,numberOfChannels:1});b.getChannelData(0).set(x);return b};
-    try{const o={};for(const k in r.out)o[k]=mk(r.out[k],r.sr);if(r.len){STEMS={b:o,len:r.len};if(MUS_RUN){lobbyLoopStop(true);syncLobbyMusic()}}else Object.assign(SFXB,o)}catch(e){}};
+    try{const o={};for(const k in r.out)o[k]=mk(r.out[k],r.sr);if(r.len){STEMS={b:o,len:r.len};if(MUS_RUN){lobbyLoopStop(true);syncLobbyMusic()}}else Object.assign(SFXB,o,REAL)}catch(e){}};
   try{const src="const SYNTH="+SYNTH.toString()+";onmessage=e=>{const r=SYNTH(e.data);postMessage(r,Object.values(r.out).map(x=>x.buffer))}";
     const u=URL.createObjectURL(new Blob([src],{type:"text/javascript"})),w=new Worker(u);let left=2;w.onmessage=e=>{take(e.data);if(!--left){w.terminate();URL.revokeObjectURL(u)}};
     w.onerror=()=>{w.terminate();setTimeout(()=>{try{take(SYNTH("sfx"))}catch(e){}},400)};w.postMessage("sfx");w.postMessage("mus")}
@@ -4741,8 +4743,8 @@ function roomBoot(a){if(RVB)return;try{const n=Math.floor(a.sampleRate*1.15),ir=
 const tableGain=()=>M&&M.role!=="host"&&M.role!=="tv"?.42:1;
 function SX(k,o){o=o||{};const a=fx();if(!a)return false;const b=SFXB[k];if(!b)return false;try{roomBoot(a);const s=a.createBufferSource(),g=a.createGain(),t=a.currentTime+(o.t||0);s.buffer=b;s.playbackRate.value=(o.rate||1);g.gain.value=(o.gain==null?1:o.gain);s.connect(g);
   if(o.pan&&a.createStereoPanner){const p=a.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,o.pan));g.connect(p);p.connect(MB)}else g.connect(MB);
-  if(RVB&&o.rev!==0){const r=a.createGain();r.gain.value=(o.rev==null?.16:o.rev)*(o.gain==null?1:o.gain);s.connect(r);r.connect(RVB)}
-  if(o.dub&&DUBIN){const d=a.createGain();d.gain.value=o.dub;s.connect(d);d.connect(DUBIN)}
+  if(RVB&&o.rev!==0&&!b.real){const r=a.createGain();r.gain.value=(o.rev==null?.16:o.rev)*(o.gain==null?1:o.gain);s.connect(r);r.connect(RVB)}
+  if(o.dub&&DUBIN&&!b.real){const d=a.createGain();d.gain.value=o.dub;s.connect(d);d.connect(DUBIN)}
   s.start(t);if(o.tag)TAGS[o.tag]={s,g,a};if(o.duck)duck(o.duck,o.t||0,o.hold||.5);return true}catch(e){return false}}
 /* moving on early fades a long sting out under the next move instead of cutting it or stacking on it */
 const TAGS={};function hush(k){const x=TAGS[k];if(!x)return;delete TAGS[k];try{const n=x.a.currentTime;x.g.gain.cancelScheduledValues(n);x.g.gain.setTargetAtTime(0,n,.09);x.s.stop(n+.6);if(HOLDT>n)songHold(.28,1)}catch(e){}}
@@ -4769,15 +4771,26 @@ try{document.addEventListener("visibilitychange",()=>syncLobbyMusic());window.ad
 if(typeof setInterval==="function"&&typeof window!=="undefined"&&!window.__noClock)setInterval(()=>{try{const R=MUS_RUN;if(!R||!R.t0||!AC||document.hidden||reduceMo())return;const b=60/84,p=((AC.currentTime-R.t0)/b+400)%4;if(p>=1.9&&p<2.2&&(R.lb||0)<AC.currentTime-1){R.lb=AC.currentTime;SCN.beat(R.ph==="play"||R.ph==="judge"?.25:.55)}}catch(e){}},90);
 const pick3=n=>Math.floor(Math.random()*n);
 
+/* ---- sfxmap.js ---- */
+
+/* where each recorded sound sits in app/sfx.mp3: start, length, in seconds (written by sounds/make_game_audio.py) */
+const SFXM={"deal0":[0.12,0.42],"deal1":[0.7,0.42],"deal2":[1.28,0.42],"deal3":[1.86,0.42],"deal4":[2.44,0.42],"deal5":[3.02,0.42],"deal6":[3.6,0.42],"land0":[4.18,0.55],"land1":[4.89,0.55],"land2":[5.6,0.55],"flip0":[6.31,0.6],"flip1":[7.07,0.6],"flip2":[7.83,0.6],"slot0":[8.59,0.7],"slot1":[9.45,0.7],"slot2":[10.31,0.7],"slot3":[11.1699,0.7],"slot4":[12.0299,0.7],"stamp":[12.8899,1.5],"point":[14.5499,0.4],"laugh":[15.1099,2.11],"finale":[17.38,8.2]};
+
 /* ---- laugh.js ---- */
 
 /* ---- the laugh: about one round win in eight, never within three rounds of the last one, never on the last round (the big win has its own moment).
    Worked out from the game's own number, so every phone at the table makes the same call without a word between them. ---- */
-const LAUGH_GAP=3,LAUGH_P=.2,LAUGH_G=.42;/* three rounds off, then one in five: one in eight overall */
+const LAUGH_GAP=3,LAUGH_P=.2,LAUGH_G=.7;/* three rounds off, then one in five: one in eight overall */
 const lrnd=(seed,r)=>{let h=2166136261;for(const c of seed+"/"+r){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return (h>>>0)/4294967296};
 function laughRound(seed,r,total){if(total>0&&r+1>=total)return false;let last=-9;for(let k=0;k<=r;k++)if(k-last>LAUGH_GAP&&lrnd(seed,k)<LAUGH_P)last=k;return last===r}
-let LGH=0;function laughLoad(){if(LGH||typeof fetch!=="function"||typeof window==="undefined")return;const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!C)return;LGH=1;
-  fetch("app/laugh.mp3").then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((y,n)=>{const p=new C(1,1,44100).decodeAudioData(b,y,n);if(p&&p.then)p.then(y,n)})).then(b=>{SFXB.laugh=b}).catch(()=>{LGH=0})}
+/* ---- the recorded set: real cards, a real table, a real domino, cut from one small file. Until it is in, or if it never comes, the drawn sounds stand in. ---- */
+const REAL={};let RLD=0;
+function realLoad(){if(RLD||typeof fetch!=="function"||typeof window==="undefined")return;const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!C)return;RLD=1;
+  fetch("app/sfx.mp3").then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((y,n)=>{const p=new C(1,1,44100).decodeAudioData(b,y,n);if(p&&p.then)p.then(y,n)})).then(B=>{const sr=B.sampleRate,ch=B.numberOfChannels,D=[];for(let c=0;c<ch;c++)D.push(B.getChannelData(c));
+    for(const k in SFXM){let i=Math.floor((SFXM[k][0]-.05)*sr);const n=Math.floor(SFXM[k][1]*sr),top=i+Math.floor(.13*sr);/* browsers pad an mp3 differently: start each cut where its sound starts */while(i<top&&Math.abs(D[0][i])<.004&&Math.abs(D[ch-1][i])<.004)i++;i=Math.max(0,i-24);
+      const o=new AudioBuffer({length:n,sampleRate:sr,numberOfChannels:ch});for(let c=0;c<ch;c++)o.getChannelData(c).set(D[c].subarray(i,Math.min(D[c].length,i+n)));o.real=1;REAL[k]=o}Object.assign(SFXB,REAL)}).catch(()=>{RLD=0})}
+const dl=k=>"deal"+k%(REAL.deal6?7:4);
+if(typeof window!=="undefined"&&!window.__noClock)setTimeout(realLoad,900);
 function laughNow(){try{const d=M&&M.st;if(d)return laughRound(d.code+":"+d.ep+":"+(d.gm|0),d.r|0,d.t|0);if(!S||S.tie)return false;if(!S.lg)S.lg=1+Math.floor(Math.random()*1e9);return laughRound("one:"+S.lg,S.round|0,S.total|0)}catch(e){return false}}
 
 /* ---- icons.js ---- */
@@ -4891,9 +4904,9 @@ const flDone=(k,i,n)=>{const t=FLAT[k+"#"+i];return !t||Date.now()-t>620+260*((n
 function flTrack(key,fl,need,seeded){ // note a card turning, once, and line up its sound, light and dust
   const seen=FL_SEEN[key];if(!seen){FL_SEEN={[key]:new Set(seeded?fl:[])};if(seeded){fl.forEach(i=>FLAT[key+"#"+i]=1);return}}
   const s=FL_SEEN[key];fl.forEach(i=>{if(s.has(i))return;s.add(i);FLAT[key+"#"+i]=Date.now();const g=tableGain(),ord=s.size-1;
-    SX("flip"+pick3(3),{gain:.9*g,t:.05});buzz(8);
+    SX("flip"+pick3(3),{gain:.85*g,t:REAL.flip0?.28:.05});buzz(8);
     const hit=k=>{try{const c=app.querySelector('[data-jc="'+i+'"]'),f=c&&c.querySelectorAll("b.fill:not(.f2)")[k],m=f&&midOf(f)||c&&midOf(c);if(m){FX.sparks(m[0],m[1],16,null,.62);FX.dust(m[0],m[1]+m[3]/2,7,m[2]*.5)}SCN.beat(.8);buzz(18)}catch(e){}};
-    for(let k=0;k<(need||1);k++){SX("slot"+Math.min(4,(ord+k)%5),{gain:.95*g,t:.52+k*.26,duck:.35,hold:.4,dub:.22});if(!dragRM())setTimeout(()=>hit(k),520+k*260)}})}
+    for(let k=0;k<(need||1);k++){SX("slot"+Math.min(4,(ord+k)%5),{gain:.8*g,t:.6+k*.26,duck:.35,hold:.4,dub:.22});if(!dragRM())setTimeout(()=>hit(k),600+k*260)}})}
 const flCls=(key,i)=>{const t=FLAT[key+"#"+i];if(!t)return "";const e=Date.now()-t;return e<1500?` flnow" style="--fd:${-e}ms`:""};
 const slotWords=h=>{let q=0;const F=(x,q,c)=>{let w=c||0;return x.split(/(\s+)/).map(t=>/^\s*$/.test(t)?t:`<span class="fw" style="--wi:${w++}">${t}</span>`).join("")};
   return h.replace(/<b class="fill">([\s\S]*?)<\/b>(?:(<span class="jq">)([.,!?;:”"’)…]+|&quot;|&#39;)+)?/g,(m,x,jq)=>{const k=q++,st=`style="--q:${k}"`;if(!jq)return `<b class="fill" ${st}>${F(x)}</b>`;
@@ -4935,14 +4948,14 @@ function vWon(){const R=S.R,w=R.subs[R.win],a=actor(w.p);
     rest:rest.length?`<div class="list rlist">${rest.map(x=>`<div class="mini">${av(x.p,"sm")}<span>${esc(x.texts.map(t=>rvDisp(t,"Reply")).join(" / "))}<small>${esc(actor(x.p).name)}</small></span></div>`).join("")}</div>`:""})}
   <div class="bar"><button class="btn" id="next">${S.tie||(S.total>0&&S.round+1>=S.total)?"Final scores":"Next round"}</button></div>`}
 function winShow(seat,name){try{ /* sting on the pick, stamp on the drum, then the point flies up to their seat */
-  const g=tableGain(),lol=laughNow()&&SX("laugh",{gain:LAUGH_G*g,t:1.0,rev:0,tag:"laugh"});duck(.22,0,lol?3.0:2.1);SX("stamp",{gain:.55*g,t:.70,tag:"stamp"});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
+  const g=tableGain(),lol=laughNow()&&SX("laugh",{gain:LAUGH_G*g,t:1.15,rev:0,tag:"laugh"});duck(.22,0,lol?3.0:2.1);SX("stamp",{gain:(REAL.stamp?.95:.55)*g,t:.73,tag:"stamp"});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
   if(dragRM())return;const pt=app.querySelector('.rail [data-seat="'+seat+'"] .pts');const v=pt?+pt.textContent:0;if(pt)pt.textContent=Math.max(0,v-1);
-  setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const s=app.querySelector("[data-stamp]"),m=s&&midOf(s);if(m){FX.dust(m[0],m[1]+m[3]*.4,18,m[2]);FX.ring(m[0],m[1],m[2]*.6,"#ffe07a",.55);FX.pop(m[0],m[1]+20,32);if(M&&seat===myPid){const W=window.innerWidth,H=window.innerHeight;setTimeout(()=>{FX.pop(0,H*.8,26,1.2);FX.pop(W,H*.8,26,1.2)},260)}}SCN.beat(1);buzz([22,30,40]);},700);
+  setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const s=app.querySelector("[data-stamp]"),m=s&&midOf(s);if(m){FX.dust(m[0],m[1]+m[3]*.4,18,m[2]);FX.ring(m[0],m[1],m[2]*.6,"#ffe07a",.55);FX.pop(m[0],m[1]+20,32);if(M&&seat===myPid){const W=window.innerWidth,H=window.innerHeight;setTimeout(()=>{FX.pop(0,H*.8,26,1.2);FX.pop(W,H*.8,26,1.2)},260)}}SCN.beat(1);buzz([22,30,40]);},730);
   setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const a=app.querySelector("[data-wincard]"),b=app.querySelector('.rail [data-seat="'+seat+'"]'),x=a&&midOf(a),y=b&&midOf(b);const land=()=>{if(document.body.dataset.ph!=="won")return;const p=app.querySelector('.rail [data-seat="'+seat+'"] .pts');if(p)p.textContent=v;const q=app.querySelector('.rail [data-seat="'+seat+'"]');if(q)q.classList.add("scored");SX("point",{gain:.9*g});buzz(12);if(y)FX.sparks(y[0],y[1],18,"#FED100",.6)};if(x&&y)FX.comet([x[0],x[1]-x[3]*.2],[y[0],y[1]],640,land);else land()},1450)}catch(e){}}
 
 /* ---- the last screen ---- */
 function podium(list,face){const hi=list.length?list[0][1]:0;const top3=list.slice(0,3);const ord=top3.length===3?[1,0,2]:top3.length===2?[1,0]:[0];
-  return `<div class="pod p${top3.length}">${ord.map(k=>{const p=top3[k],pl=1+list.filter(x=>x[1]>p[1]).length;return `<div class="pc pl${Math.min(3,pl)}" style="--d:${[1.5,.8,.3][Math.min(3,pl)-1]}s">${pl===1&&hi>0?`<span class="pcrown">${CROWN}</span>`:""}${av(face(p),"huge")}<b>${esc(p[0])}</b><div class="plinth"><span>${p[1]}</span></div></div>`}).join("")}</div>`}
+  return `<div class="pod p${top3.length}">${ord.map(k=>{const p=top3[k],pl=1+list.filter(x=>x[1]>p[1]).length;return `<div class="pc pl${Math.min(3,pl)}" style="--d:${[2.05,1.2,.4][Math.min(3,pl)-1]}s">${pl===1&&hi>0?`<span class="pcrown">${CROWN}</span>`:""}${av(face(p),"huge")}<b>${esc(p[0])}</b><div class="plinth"><span>${p[1]}</span></div></div>`}).join("")}</div>`}
 const restOf=l=>l.length>3?`<div class="score">${l.slice(3).map(p=>`<div><span>${esc(p[0])}</span><span>${p[1]}</span></div>`).join("")}</div>`:"";
 const lineCards=rc=>rc.w.length?`<h2>Tonight’s cards</h2><div class="tcards">${rc.w.map((x,i)=>`<div class="card win tc" style="--i:${i}">${esc(x)}<span class="tag">Round ${i+1}</span></div>`).join("")}</div>`:"";
 function vEnd(){const list=S.players,hi=Math.max(...list.map(p=>p.score)),tops=list.filter(p=>p.score===hi);
@@ -5023,7 +5036,24 @@ function flyPicks(q,go){const st=app.querySelector(".handstage");if(st){if(st.da
 function flyPicks1(q,go){const els=[...app.querySelectorAll(q)];if(dragRM()||!els.length||typeof els[0].getBoundingClientRect!=="function"){go();return}
   const pile=app.querySelector(".pile"),pr=pile&&pile.getBoundingClientRect(),W=pr&&pr.width;els.slice(0,2).forEach((el,k)=>{const r=el.getBoundingClientRect();if(!r.width)return;const side=(r.left+r.width/2)<window.innerWidth/2?-1:1;
     const land=W?tossLand(pr,r.left+r.width/2,pr.top+pr.height*.52,side*.35,0,side*3,{hole:chatHole(),pw:pcW(pile)}):null;if(!k)dropXY=land;tossCard(el,{x:0,y:0,vx:side*.12,vy:-1.1,rot:0},land);leaveHand(el)});go()}
-function landFx(x,y){SX("land"+pick3(3),{gain:.9});FX.dust(x,y+34,14,58);SCN.beat(.45);buzz(14)}
+function landFx(x,y){FX.dust(x,y+34,18,62);FX.ring(x,y+26,66,"#ffe07a",.42);SCN.beat(.7);buzz(18);jolt()}
+/* everything else on the table jumps when a card is slammed */
+function jolt(){try{const t=app.querySelector(".table");if(!t||dragRM())return;t.classList.remove("jolt");void t.offsetWidth;t.classList.add("jolt");setTimeout(()=>t.classList.remove("jolt"),300)}catch(e){}}
+/* The throw: a flick up out of the hand, a beat in the air right above its spot, then a hard slam flat on the table. The hit is set on the sound clock when the card
+   leaves, so what you hear and what you see meet on the same instant. With the table on the TV, the card leaves by the top of the phone and slams down over there. */
+function flyLand(fc,from,xy,go){const cl=fc.cl,r=fc.r;tossN++;if(fc.el&&fc.el.style)fc.el.style.visibility="hidden";go=go||{x:0,y:0,vx:0,vy:-1.1,rot:0};
+  const pile=app.querySelector(".pile"),pr=pile&&pile.getBoundingClientRect(),done=()=>{try{cl.remove()}catch(e){}if(fc.el&&fc.el.style)fc.el.style.visibility="";tossDone()},T=(x,y,a,s)=>`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${a.toFixed(2)}deg) scale(${s.toFixed(3)})`;
+  const x0=+go.x||0,y0=+go.y||0,vx=+go.vx||0,vy=+go.vy||0,r0=+go.rot||0,spin=Math.max(-14,Math.min(14,vx*9)),run=(fr,ms)=>{fc.frames=fr;fc.ms=ms;const an=typeof cl.animate==="function"&&cl.animate(fr,{duration:ms,easing:"linear",fill:"forwards"});if(an&&an.finished&&an.finished.then)an.finished.then(done,done);else setTimeout(done,ms+40)};sfxFlick(1);
+  if(!pr||!pr.width){const Y=-(r.top+r.height*1.3),fr=[];for(let k=0;k<=8;k++){const e=k/8,q=e*(.55+.45*e);fr.push({transform:T(x0+vx*90*e,y0+(Y-y0)*q,r0+spin*e,1-.12*e),offset:e})}run(fr,300);return}
+  const ord=String(pile.dataset.ord||"").split(",").map(Number),L=xy||LANDINGS[pileSlot(ord,pile.querySelectorAll(".pcard").length)],dx=pr.left+L.x/100*pr.width-(r.left+r.width/2),dy=pr.top+L.y/100*pr.height-(r.top+r.height/2),sc=pcW(pile)/r.width,rot=L.r;
+  const D=Math.round(Math.max(230,Math.min(320,330-Math.hypot(vx,vy)*42))),HG=70,SL=90,hitAt=D+HG+SL,ALL=hitAt+190,lift=Math.min(110,window.innerHeight*.12),hi=Math.max(sc*1.6,.98),ra=rot+(spin>=0?9:-9),fr=[],at=(t,tr,o)=>fr.push({transform:tr,opacity:o==null?1:o,offset:Math.min(1,+(t/ALL).toFixed(4))});
+  tossPath({x:x0,y:y0},{x:dx,y:dy-lift},{x:vx,y:vy},D,9).forEach(p=>{const e=p.s,o=1-(1-e)*(1-e);at(D*e,T(p.x,p.y,r0+(ra-r0)*e+spin*Math.sin(Math.PI*e),1+(hi-1)*o))});
+  at(D+HG,T(dx,dy-lift-7,ra,hi*1.02));for(const e of [.4,.7,1]){const q=e*e*e;at(D+HG+SL*e,T(dx,dy-(lift+7)*(1-q),ra+(rot-ra)*q,hi*1.02+(sc*.93-hi*1.02)*q))}
+  at(hitAt+65,T(dx,dy,rot+.8,sc*1.03));at(hitAt+130,T(dx,dy,rot,sc));at(ALL-8,T(dx,dy,rot,sc));at(ALL,T(dx,dy,rot,sc),0);
+  /* its shadow waits on the table and closes in as the card comes down */
+  try{const h=document.createElement("i"),w=pcW(pile);h.className="slamsh";h.setAttribute("aria-hidden","true");h.style.cssText=`left:${r.left+r.width/2+dx-w/2}px;top:${r.top+r.height/2+dy-w*.7}px;width:${w}px;height:${w*1.4}px;rotate:${rot}deg`;document.body.appendChild(h);
+    const a=h.animate([{opacity:0,transform:"scale(1.7)",offset:0},{opacity:.34,transform:"scale(1.42)",offset:(D+HG)/hitAt},{opacity:.85,transform:"scale(1.02)",offset:1}],{duration:hitAt,easing:"linear",fill:"forwards"});a.finished.then(()=>h.remove(),()=>h.remove())}catch(e){}
+  SX("land"+pick3(3),{gain:.85,t:hitAt/1000});setTimeout(()=>landFx(r.left+r.width/2+dx,r.top+r.height/2+dy),hitAt);run(fr,ALL)}
 /* the hand is an arc: the card in the middle stands up, the rest lean away */
 function arc(h){const kids=[...h.children],wide=window.innerWidth>=900,m=h.scrollLeft+h.clientWidth/2;kids.forEach((c,k)=>{const w=c.offsetWidth;if(!w)return;const d=wide?k-(kids.length-1)/2:Math.max(-2.4,Math.min(2.4,(c.offsetLeft+w/2-m)/w));c.style.setProperty("--ar",(d*(wide?2.1:3.6)).toFixed(2)+"deg");c.style.setProperty("--ay",(d*d*(wide?2.3:8)).toFixed(1)+"px")})}
 /* sounds: the drawn set first, the old tones only if it isn't ready */
@@ -5035,9 +5065,10 @@ function sfxFlick(d){SX("toss",{gain:.8})||sfxFlick0(d)}
 function sfxJoin(){SX("join",{gain:.8,dub:.2})||sfxJoin0()}
 function sfxShutter(){SX("shutter",{gain:.9})||sfxShutter0()}
 function sfxClock(l){SX(l?"clockhot":"clock",{gain:.7})||sfxClock0(l)}
-function sfxDeal(n){if(!SFXB.deal0)return sfxDeal0(n);n=Math.max(3,Math.min(n||7,10));for(let k=0;k<n;k++)SX("deal"+(k%4),{t:.16+k*.062,gain:.5,pan:(k/n-.5)*.7,rate:.96+Math.random()*.1})}
+function sfxDeal(n){if(!SFXB.deal0)return sfxDeal0(n);n=Math.max(3,Math.min(n||7,10));for(let k=0;k<n;k++)SX(dl(k),{t:.16+k*.062,gain:REAL.deal0?.8:.5,pan:(k/n-.5)*.7,rate:.96+Math.random()*.1})}
 function celebrate(){}
-function confetti(){FX.rain(1.5)}
+/* the paper falls on the slam that lands the winner’s name */
+function confetti(){const k=()=>{if(document.body.dataset.ph!=="end")return;FX.rain(1.5);SCN.beat(1);buzz([30,40,60])};if(dragRM())k();else setTimeout(k,2850)}
 let hselOpen=false;
 function hostSelPicker(d){if(!M||M.role!=="host"||d.duo||d.sel===myPid||["write","play","judge"].indexOf(d.ph)<0)return "";const o=d.pl.filter(p=>p[0]!==d.sel);if(!o.length)return "";
   return `<details class="panel hsel"${hselOpen?" open":""}><summary>Selecta gone quiet?</summary><div class="chips">${o.map(p=>`<button class="chip" data-hsel="${esc(p[0])}">${esc(p[1])}</button>`).join("")}</div></details>`}
@@ -5110,15 +5141,15 @@ function afterRender(fresh){afterRender0(fresh);try{
   {const k=curScene();if(SCK!==k){SCK=k;SCN.scene(k)}}
   {const q=app.querySelector('details.hsel');if(q&&q.addEventListener)q.addEventListener('toggle',()=>{hselOpen=q.open})}
   /* somebody else's card drops on the table */
-  if(d&&d.ph==="play"){const k=d.ep+":"+d.r+":"+(d.rs|0),n=d.in.length;if(PN.k===k&&n>PN.n){const mine=d.in[n-1]===myPid,p=app.querySelectorAll(".pile .pcard"),c=p[p.length-1];if(!mine&&c){c.classList.add("drop");SX("toss",{gain:.30});setTimeout(()=>{const m=midOf(c);if(m)FX.dust(m[0],m[1]+30,10,46);SX("land"+pick3(3),{gain:.62,rate:1+.05*n});SCN.beat(.5)},dragRM()?0:300)}const q=app.querySelector('.rail [data-seat="'+d.in[n-1]+'"]');if(q)q.classList.add("justin")}PN={k,n}}
+  if(d&&d.ph==="play"){const k=d.ep+":"+d.r+":"+(d.rs|0),n=d.in.length;if(PN.k===k&&n>PN.n){const mine=d.in[n-1]===myPid,p=app.querySelectorAll(".pile .pcard"),c=p[p.length-1];if(!mine&&c){c.classList.add("drop");SX("toss",{gain:.30});SX("land"+pick3(3),{gain:.6,t:dragRM()?0:.385});setTimeout(()=>{const m=midOf(c);if(m){FX.dust(m[0],m[1]+30,12,46);FX.ring(m[0],m[1]+24,60,"#ffe07a",.4)}jolt();SCN.beat(.6)},dragRM()?0:385)}const q=app.querySelector('.rail [data-seat="'+d.in[n-1]+'"]');if(q)q.classList.add("justin")}PN={k,n}}
   /* everyone is in: one beat of noise before the cards come up */
   if(d&&d.ph==="judge"){const k=mKeyR(d);if(AK!==k){const was=AK;AK=k;if(PN.k===d.ep+":"+d.r+":"+(d.rs|0)&&!dragRM()){const o=document.createElement("div");o.className="allin";o.setAttribute("aria-hidden","true");o.innerHTML="<b>All in</b>";document.body.appendChild(o);setTimeout(()=>o.remove(),1250);SX("allin",{gain:.7*tableGain(),duck:.3,hold:.9});setTimeout(()=>SCN.beat(1),740)}}}
   if(fresh&&scr==="toSel"&&!M){SX("allin",{gain:.7,duck:.3,hold:.9});setTimeout(()=>SCN.beat(1),740)}
   if(ph!=="won"){hush("win");hush("stamp");hush("laugh")}
-  if(ph!=="home")laughLoad();
+  realLoad();
   if(ph!==PHW.p){PHW.p=ph;PHW.t=Date.now()}
   if(fresh&&ph!=="won"&&ph!=="end"&&ph!=="review")FX.sweep();
-  if(fresh&&ph==="judge"){const n=app.querySelectorAll(".jcard").length;for(let i=0;i<Math.min(n,6);i++)SX("deal"+(i%4),{gain:.7,t:(M?.55:.1)+i*.07})}
+  if(fresh&&ph==="judge"){const n=app.querySelectorAll(".jcard").length;for(let i=0;i<Math.min(n,6);i++)SX(dl(i),{gain:REAL.deal0?.9:.7,t:(M?.55:.1)+i*.07})}
   if(fresh&&ph==="won"){const k=d?mKeyR(d):oneKey();if(WK!==k){WK=k;winShow(d?d.wp:S.R.subs[S.R.win].p)}}
   if(fresh&&(scr==="read"||(d&&d.ph==="play")))SX("flip1",{gain:.55,t:.18});
   crownGo();if(!isTV())guideSync();lockMark();tvAfter();
@@ -5306,7 +5337,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="40b2a3db975b";
+const REL="2132401922ce";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
