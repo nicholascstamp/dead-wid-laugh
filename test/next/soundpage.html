@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weh Yuh Seh sound check</title>
+<meta name="claude:search" content="A sound comparison board for the card game Weh Yuh Seh. Tap a button to hear a round, a laugh round or the final win with the sounds the game has now, or with two new sets made from real recordings. Then choose a set, a laugh and a Selecta call. Sunset colours, black and gold cards.">
+<style>
+@font-face{font-family:Sign;src:url(sign.woff2) format("woff2")}
+:root{color-scheme:dark;--ink:#fff8e8;--dim:#e3cfc6;--gold:#fed100;--green:#12a34a;--card:#0f0d0b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#2b1042;overflow-x:clip}
+header{background:linear-gradient(#2b1042,#8c285c 45%,#f7783e 88%,#ffb040);padding:30px 16px 92px;text-align:center}
+header h1{font:400 clamp(38px,10vw,64px)/.95 Sign,Impact,sans-serif;margin:0;color:var(--ink);text-shadow:3px 3px 0 var(--green),6px 6px 0 #0b0d0b}
+header p{margin:16px auto 0;font-weight:600;max-width:34ch}
+main{max-width:860px;margin:-64px auto 0;padding:0 14px 40px}
+section{background:var(--card);border:3px solid var(--gold);border-radius:22px;padding:18px 16px;margin:0 0 18px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+h2{font:400 25px/1.05 Sign,Impact,sans-serif;margin:0 0 4px;color:var(--gold)}
+section>p{margin:0 0 12px;color:var(--dim);font-size:15px}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.12)}
+.row b{font-weight:650;line-height:1.2}
+.row.h{border:0;padding:0;font-weight:700;color:var(--dim);font-size:14px;text-align:center}
+button{font:700 15px/1.1 inherit;font-family:inherit;color:var(--ink);background:#2a241b;border:2px solid rgba(255,255,255,.16);border-radius:14px;min-height:52px;padding:8px 6px;cursor:pointer;position:relative;overflow:hidden;width:100%}
+button:focus-visible,label:focus-within{outline:3px solid #fff;outline-offset:2px}
+button i{position:absolute;inset:0;background:var(--c,#6b5a2a);transform-origin:0 50%;transform:scaleX(var(--p,0));opacity:.85}
+button span{position:relative;display:inline-flex;align-items:center;gap:7px;justify-content:center}
+button svg{width:14px;height:14px;fill:currentColor;flex:none}
+.a{background:#0c4f2a;--c:#1b8a4c}.b{background:#7a2a12;--c:#c8501f}.v{background:#4a1a63;--c:#8a37b5}
+.on{border-color:var(--gold)}
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+fieldset{border:0;margin:0;padding:10px 0;border-top:1px solid rgba(255,255,255,.12)}legend{float:left;width:100%;font-weight:650;margin:0 0 8px}
+.opts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+label{display:inline-flex;align-items:center;min-height:46px;padding:6px 15px;border-radius:14px;border:2px solid rgba(255,255,255,.2);font-weight:650;cursor:pointer}
+label:has(:checked){background:var(--gold);color:#0b0d0b;border-color:var(--gold)}label input{position:absolute;opacity:0;width:1px;height:1px}
+#sum{user-select:all;-webkit-user-select:all;background:#fffaf0;color:#14110c;border-radius:14px;padding:14px;font-weight:650;margin:12px 0}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.act button{width:auto;padding:8px 20px}.act .go{background:var(--gold);color:#0b0d0b}.act [hidden]{display:none}
+details{color:var(--dim);font-size:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650}
+@media(max-width:560px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}.row b{grid-column:1/-1}.row.h>:first-child{display:none}.row.h{position:sticky;top:0;background:var(--card);z-index:2;padding:6px 0}}
+</style></head><body>
+<header><h1>Sound check</h1><p>Turn it up and tap. Start with the three wins.</p></header>
+<main>
+<section><h2>The three wins</h2><p>Whole rounds with the song playing, just as the game would do it.</p><div id="scenes"></div></section>
+<section><h2>Your voice</h2><p>Cleaned up, nothing else changed.</p><div class="voices" id="voices"></div></section>
+<section><h2>One sound at a time</h2><p>Three takes each, so repeats never sound the same.</p><div id="singles"></div></section>
+<section><h2>Your pick</h2><p>Nothing goes in the game until you choose.</p><form id="f"></form><div id="sum"></div><div class="act"><button class="go" id="send" type="button" hidden><span>Send to Claude</span></button><button id="copy" type="button"><span>Copy my pick</span></button><span id="note" role="status"></span></div></section>
+<details><summary>Where the new sounds come from</summary><p>Cards and table wood: Kenney (kenney.nl), Casino Audio and Impact Sounds. Slaps, claps, congas, bongos, cowbell, bass drum and cymbal: Versilian Community Sample Library. All are real recordings under CC0, free for commercial use with no credit needed. The laughs and “Selecta” are yours.</p></details>
+</main>
+<script>
+{const P='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg>',S='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3z"/></svg>',$=i=>document.getElementById(i);
+const btn=(f,t,c,l)=>f?`<button type="button" class="${c}" data-f="${f}" aria-label="${l}"><i></i><span>${P}${t}</span></button>`:'<span></span>';
+const head='<div class="row h"><span></span><span>Now</span><span>Table</span><span>Yard</span></div>';
+const rows=(id,L)=>{$(id).innerHTML=head+L.map(([t,k,now])=>`<div class="row"><b>${t}</b>${btn(now===0?'':'now_'+k,'Now','',t+', now')}${btn('a_'+k,'Table','a',t+', Table set')}${btn('b_'+k,'Yard','b',t+', Yard set')}</div>`).join('')};
+rows('scenes',[['A normal round','round'],['A laugh round, big laugh','round_big',0],['A laugh round, softer laugh','round_soft',0],['The final win','end'],['The final win, big laugh','end_big',0],['The final win, softer laugh','end_soft',0]]);
+rows('singles',[['The Selecta’s pick','pick'],['Your card hits the table','land'],['A Reply turns over','flip'],['A Reply lands in the Chat','slot'],['Dealing','deal']]);
+$('voices').innerHTML=[['v_laugh_big','Big laugh'],['v_laugh_soft','Softer laugh'],['v_laugh_soft2','Softer laugh, second bit'],['v_selecta','Selecta'],['v_selecta_soft','Selecta, softer']].map(([f,t])=>btn(f,t,'v',t)).join('');
+const au=new Audio();let cur=null;const reset=()=>{if(cur){cur.classList.remove('on');cur.style.removeProperty('--p');cur.querySelector('svg').outerHTML=P;cur=null}};
+addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const same=b===cur;au.pause();reset();if(same)return;cur=b;b.classList.add('on');b.querySelector('svg').outerHTML=S;au.src='a/'+b.dataset.f+'.mp3';au.play().catch(()=>{reset();$('note').textContent='Tap once more to play.'})});
+au.onended=reset;(function tick(){if(cur&&au.duration)cur.style.setProperty('--p',(au.currentTime/au.duration).toFixed(3));requestAnimationFrame(tick)})();
+const Q=[['set','The sounds',['Table','Yard','Keep what’s there now']],['round','The laugh on some rounds',['Big laugh','Softer laugh','Take turns','No laugh']],['end','The laugh on the final win',['Big laugh','Softer laugh','No laugh']],['sel','A new Selecta',['Selecta','Selecta, softer','Take turns','No voice']]];
+let v={};try{v=JSON.parse(localStorage.getItem('wys-sound')||'{}')||{}}catch(e){}
+$('f').innerHTML=Q.map(([k,t,o])=>`<fieldset><legend>${t}</legend><div class="opts">${o.map((x,i)=>`<label><input type="radio" id="${k}${i}" name="${k}" value="${x}"${v[k]===x?' checked':''}>${x}</label>`).join('')}</div></fieldset>`).join('');
+const text=()=>{const d=new FormData($('f'));return Q.map(([k,t])=>t+': '+(d.get(k)||'not chosen yet')).join('. ')+'.'},paint=()=>{$('sum').textContent=text()};paint();
+$('f').addEventListener('change',()=>{paint();$('note').textContent='';try{localStorage.setItem('wys-sound',JSON.stringify(Object.fromEntries(new FormData($('f')))))}catch(e){}});
+$('copy').onclick=()=>navigator.clipboard.writeText(text()).then(()=>{$('note').textContent='Copied.'}).catch(()=>{$('note').textContent='Press and hold the words to copy them.'});
+try{window.claude&&claude.use&&claude.use('room').then(async room=>{const can=await(room&&room.canSendToClaudeSession?room.canSendToClaudeSession():Promise.resolve('off')).catch(()=>'off');const b=$('send');b.hidden=can!=='available';const deliver='userActivation' in MessageEvent.prototype?'send':'stage';b.onclick=()=>{$('note').textContent='';room.sendToClaudeSession({choice:text()},{deliver}).then(()=>{$('note').textContent='Check the channel.'}).catch(()=>{$('note').textContent='This may not have reached Claude.'})}}).catch(()=>{})}catch(e){}
+}
+</script></body></html>
