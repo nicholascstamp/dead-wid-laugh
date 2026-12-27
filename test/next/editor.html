@@ -1406,6 +1406,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
  .wonstage>.wcard{grid-area:1/1/4/2}.wonstage>.burst{grid-area:1/2;align-self:end;justify-self:start;margin:0;text-align:left}.wonstage>.sharebtn{grid-area:2/2;justify-self:start;margin:0}.wonstage>.rlist{grid-area:3/2;align-self:start;width:100%;margin:0;max-height:100%}}
 @media (min-width:900px){.wonstage>.burst{align-items:flex-start!important}.wonstage>.sharebtn{margin:0!important}}
 @media (max-width:899px){.wcard:has(.rvrow) .wav{bottom:auto;top:-22px;translate:8px 0}}
+.card[data-tight]>.tag{visibility:hidden}.card[data-tight]{padding-bottom:12px!important}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4965,7 +4966,7 @@ function fitCards(){try{if(!app.querySelectorAll)return;app.querySelectorAll(FIT
     f=0;const cap=wordCap(c,base);if(cap<base||!ok(base)){let lo=8,hi=Math.max(8.25,cap);if(cap<base&&ok(cap))lo=hi;else for(let k=0;k<6;k++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}f=Math.floor(lo*4)/4}
     for(let k=0;k<7&&(f||base)>8.5&&wordBroke(c);k++){f=Math.max(8,Math.floor((f||base)*.95*4)/4);ok(f)}
     st.removeProperty("aspect-ratio");st.alignSelf="";st.fontSize="";if(FITC.size>600)FITC.clear();FITC.set(key,f)}
-  if(f)c.style.fontSize=f+"px"});
+  if(f)c.style.fontSize=f+"px";c.toggleAttribute("data-tight",f===8)});
   app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
   app.querySelectorAll(".rail .msc b").forEach(b=>{b.style.fontSize="";const w=b.clientWidth,n=b.scrollWidth;if(w&&n>w+1)b.style.fontSize=Math.max(9.5,parseFloat(getComputedStyle(b).fontSize)*w/(n+1)).toFixed(1)+"px"})}catch(e){}}
 try{document.fonts.ready.then(()=>{FITC.clear();fitCards()})}catch(e){}
@@ -5085,7 +5086,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="1d2b1cfb3e34";
+const REL="12af19eaa60f";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
