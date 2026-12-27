@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Weh Yuh Seh?</title>
-<!-- LIVE BUILD (fixed51c): review tools off; results post only outside /test/; rooms are bigup- + code outside /test/. Made from the IPHONE PREVIEW COPY (not live), built by Muse Dec 5, 2026. Identical to the final RC draft
-     (index-final-draft.html) except auto-save is OFF: no game-end rows post to Nick's Google Form or sheet.
-     This is the phone-check preview: Duet hosts it at a separate Safari URL so Nick can run the
-     iPhone tap / haptic check in a real browser. Do not publish as the game. The live game is untouched. -->
+<!-- LIVE GAME. Auto-save of finished rounds is on here, and off on any /test/ address. The card editor is a separate build at /test/. -->
 <meta name="description" content="Weh Yuh Seh? Play on one phone or everyone’s phones.">
 <meta property="og:title" content="Weh Yuh Seh?">
 <meta property="og:description" content="Play on one phone or everyone’s phones.">
@@ -5001,7 +4998,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="37f2f5ade251";
+const REL="48063cdf4020";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
