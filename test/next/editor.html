@@ -1211,7 +1211,7 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
  .logo .l1{font-size:92px}.logo .l2{font-size:128px}
  body.inround .bar{justify-content:center}body.inround .bar .btn:not(.small){flex:0 1 340px}
  .rail .seatc{max-width:118px}.rail .av{width:50px;height:50px}.rail .pts{top:42px;margin-left:12px}.rail .msc{font-size:14px}.rail .crn{width:34px;margin-left:-17px;top:-9px}.rail .tick{margin-left:-34px;width:22px;height:22px}
- .table>.card{flex-basis:min(230px,calc((var(--vh) - 560px)*.68));max-width:none;font-size:clamp(14px,calc(.022*var(--vh)),20px);padding:15px 16px 32px}
+ .table>.card{flex-basis:min(230px,calc((var(--vh) - 538px)*.714));max-width:none;font-size:clamp(14px,calc(.022*var(--vh)),20px);padding:15px 16px 32px}
  
  .table>.card.hero,.table.big>.card{flex-basis:260px;max-width:260px;font-size:24px}
  .waits .table.big{min-height:390px}.waitl{width:460px}
@@ -1399,6 +1399,11 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 @media (prefers-reduced-motion:no-preference){.a2i{animation:a2p 3.6s ease-in-out infinite}.a2i.s2{animation-delay:.7s}.a2i.s3{animation-delay:1.4s}}
 @keyframes a2p{0%,24%,100%{scale:1}10%{scale:1.14}}
 .card,.card .atext,.jcard .jsent{overflow-wrap:anywhere}.card .atext{min-width:0;max-width:100%}
+
+/* a round win on a wide screen: the card big on one side, the name and the rest beside it, so the words read from across the room */
+@media (min-width:900px){:root{--ww:min(340px,max(200px,calc((var(--vh) - 330px)*.714)))}
+ .wonstage{display:grid!important;grid-template:minmax(0,1fr) auto minmax(0,1fr)/auto minmax(300px,420px);justify-content:center;align-content:center;align-items:center;column-gap:clamp(48px,6vw,96px);row-gap:18px}
+ .wonstage>.wcard{grid-area:1/1/4/2}.wonstage>.burst{grid-area:1/2;align-self:end;justify-self:start;margin:0;text-align:left}.wonstage>.sharebtn{grid-area:2/2;justify-self:start;margin:0}.wonstage>.rlist{grid-area:3/2;align-self:start;width:100%;margin:0;max-height:100%}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4948,6 +4953,7 @@ let FITX=null;
 function wordCap(c,base){try{const cs=getComputedStyle(c),room=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-1;if(room<20)return base;const x=FITX||(FITX=document.createElement("canvas").getContext("2d"));let cap=base;
   const w=document.createTreeWalker(c,4);for(let n;(n=w.nextNode());){const p=n.parentElement;if(!p||p.closest(".tag,.ico,svg,button,.av,.sr"))continue;const s=getComputedStyle(p),fs=parseFloat(s.fontSize);if(!fs)continue;let m=0;x.font=s.fontWeight+" "+fs+"px "+s.fontFamily;for(const k of n.data.replace(/([-\u2013/])/g,"$1 ").split(/\s+/))if(k.length>5)m=Math.max(m,x.measureText(k).width+(parseFloat(s.letterSpacing)||0)*k.length);if(m>room)cap=Math.min(cap,base*room/m)}
   return Math.floor(cap*4)/4}catch(e){return base}}
+function wordBroke(c){try{const w=document.createTreeWalker(c,4),r=document.createRange();for(let n;(n=w.nextNode());){if(!n.parentElement||n.parentElement.closest(".tag,.ico,svg,button .num,.sr"))continue;const re=/[^\s\-\u2013\/]{7,}/g;for(let m;(m=re.exec(n.data));){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);if(new Set([...r.getClientRects()].filter(x=>x.width>1).map(x=>Math.round(x.top/3))).size>1&&r.getClientRects().length>1)return true}}}catch(e){}return false}
 /* Every card keeps one size and one shape for the whole game. When the words run long only the words get smaller. */
 const FITC=new Map(),FITQ=".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard,.stage>.card.hero,.fan .card,.tcards .tc";
 function fitCards(){try{if(!app.querySelectorAll)return;app.querySelectorAll(FITQ).forEach(c=>{if(c.classList.contains("down")||c.classList.contains("pile")||!c.offsetWidth)return;
@@ -4955,6 +4961,7 @@ function fitCards(){try{if(!app.querySelectorAll)return;app.querySelectorAll(FIT
   if(f===undefined){const base=parseFloat(getComputedStyle(c).fontSize)||16,st=c.style;
     const ok=z=>{st.fontSize=z+"px";st.setProperty("aspect-ratio","auto","important");st.alignSelf="flex-start";const h=c.offsetHeight;return h<=w*1.4+1};
     f=0;const cap=wordCap(c,base);if(cap<base||!ok(base)){let lo=8,hi=Math.max(8.25,cap);if(cap<base&&ok(cap))lo=hi;else for(let k=0;k<6;k++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}f=Math.floor(lo*4)/4}
+    for(let k=0;k<7&&(f||base)>8.5&&wordBroke(c);k++){f=Math.max(8,Math.floor((f||base)*.95*4)/4);ok(f)}
     st.removeProperty("aspect-ratio");st.alignSelf="";st.fontSize="";if(FITC.size>600)FITC.clear();FITC.set(key,f)}
   if(f)c.style.fontSize=f+"px"});
   app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
@@ -5076,7 +5083,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="f9f6847aa2e0";
+const REL="937baeccb337";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
