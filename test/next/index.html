@@ -1364,7 +1364,7 @@ body:not(.gl) #props{display:none}
 #props .pbeer{height:min(24dvh,190px);left:max(-4px,calc(50vw - 240px));top:25dvh}
 #props .pdom{width:min(23vw,104px);right:max(6px,calc(50vw - 240px));top:37dvh}
 #props .ppat{width:min(25vw,108px);right:max(4px,calc(50vw - 236px));top:21.4dvh}
-@media (max-height:660px){#props .pbeer{display:none}}
+@media (max-height:660px){#props .pbeer{display:none}}@media (max-height:600px) and (max-width:899px){#props .ppat{display:none}}
 @media (max-width:899px){body[data-scr=sel] #props .ppat{opacity:0}}#props .ppat{transition:opacity .4s}
 @media (min-width:900px){#props .pbeer{height:min(31dvh,280px);left:clamp(14px,calc(50vw - 560px),12vw);top:24dvh}#props .pdom{width:min(12.5vw,190px);right:clamp(10px,calc(50vw - 580px),12vw);top:36dvh}#props .ppat{width:min(10.5vw,170px);right:auto;left:calc(50vw + min(17vw,250px));top:20.6dvh}}
 #props svg{filter:brightness(.8) saturate(.92)}.hgap{display:block;height:1px;visibility:hidden;pointer-events:none}
@@ -5131,8 +5131,8 @@ function tossLand(pr,cx,cy,vx,vy,tilt,o){if(!pr||!pr.width||!pr.height||!isFinit
     /* a gentle flick just makes it on, a hard one crosses the whole table */
     const want=t0+Math.max(0,Math.min(1,(sp-.35)/2.1))*(Math.max(t0,t1)-t0),near=sp*150,t=t1>=t0?Math.min(t1,Math.max(t0,want,Math.min(near,t1))):near;x+=ux*t;y+=uy*t}
   [x,y]=box(x,y);const h=o.hole;if(h&&h.right>h.left){const L=h.left-pr.left,R=h.right-pr.left,T=h.top-pr.top,B=h.bottom-pr.top;if(x>L-pw*.55&&x<R+pw*.55&&y>T-pw*.6&&y<B+pw*.6){const side=Math.abs(vx)>.12*Math.max(.3,Math.abs(vy))?Math.sign(vx):x<(L+R)/2?-1:1;[x,y]=box(side<0?L-pw*.55:R+pw*.55,y)}}
-  /* nor does it come to rest on the bottle, the patty or the dominoes: it slides in toward the middle until it is clear */
-  try{for(const e of document.querySelectorAll("#props svg")){const b=e.getBoundingClientRect();if(!b.width||getComputedStyle(e).opacity==="0")continue;const l=b.left-pr.left-pw*.36,rt=b.right-pr.left+pw*.36,t=b.top-pr.top-pw*.5,bt=b.bottom-pr.top+pw*.5;if(x>l&&x<rt&&y>t&&y<bt)[x,y]=box((l+rt)/2<W/2?rt:l,y)}}catch(e){}
+  /* nor does it come to rest on the bottle, or on anything at all where the table is wide; on a phone it may lie across the dominoes or the patty, as a real one would */
+  try{for(const e of document.querySelectorAll(window.innerWidth<900?"#props .pbeer":"#props svg")){const b=e.getBoundingClientRect();if(!b.width||getComputedStyle(e).opacity==="0")continue;const l=b.left-pr.left-pw*.3,rt=b.right-pr.left+pw*(window.innerWidth<900?.16:.36),t=b.top-pr.top-pw*.5,bt=b.bottom-pr.top+pw*.5;if(x>l&&x<rt&&y>t&&y<bt)[x,y]=box((l+rt)/2<W/2?rt:l,y)}}catch(e){}
   return {x:Math.round(x/W*1000)/10,y:Math.round(y/H*1000)/10,r:Math.round(Math.max(-16,Math.min(16,(+tilt||0)+vx*8)))}}
 
 /* ---- teach.js ---- */
@@ -5305,7 +5305,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="79f2a2f07e69";
+const REL="29c2532b03c4";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
