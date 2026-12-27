@@ -4850,8 +4850,12 @@ function leaveHand(el){try{if(!el||el._gone||!el.parentElement||!el.closest(".ha
   const g=document.createElement("span");g.className="hgap";g.setAttribute("aria-hidden","true");g.style.cssText="flex:0 0 "+w+"px;margin:0 "+m+"px";h.insertBefore(g,el);el.style.cssText+=";position:absolute!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important";el.tabIndex=-1;
   if(dragRM()){g.remove();arc(h);return}
   const t0=performance.now(),D=340;const step=t=>{const e=Math.min(1,(t-t0)/D),k=1-Math.pow(1-e,3);if(!g.isConnected)return;g.style.flexBasis=(w*(1-k)).toFixed(1)+"px";g.style.margin="0 "+(m*(1-k)).toFixed(1)+"px";arc(h);if(e<1)requestAnimationFrame(step);else{g.remove();arc(h)}};requestAnimationFrame(step)}catch(e){}}
+/* Pick 2: the first toss is as final as the second. It is kept on the phone, so closing the game in between does not hand the card back */
+const myHand=d=>(d&&d.h||{})[myPid]||[];
+function halfKeep(u,k){try{const d=M&&M.st;if(!d||u!==M.ui||d.n<2)return;const h=myHand(d);store.set("wys-half",u.thr.length<d.n?{c:M.code,k,ids:u.thr.map(i=>h[i]),L:u.thrL}:null)}catch(e){}}
+function halfBack(d){try{const u=M.ui;if(d.n<2||u.sent||u.thr&&u.thr.length||u.hb===manyThr(d,u))return;const k=u.hb=manyThr(d,u),s=store.get("wys-half",null);if(!s||s.c!==M.code||s.k!==k)return;const h=myHand(d),ix=s.ids.map(x=>h.indexOf(x));if(!ix.length||ix.includes(-1))return;u.thr=ix;u.thrK=k;u.thrL=s.L||[];u.sel.splice(0,u.sel.length,...ix.concat(u.sel.filter(x=>!ix.includes(x))).slice(0,d.n))}catch(e){}}
 function threw(u,k,i,b,r,attr,blank){if(blank)return;const was=thrOf(u,k);u.thrL=(u.thrK===k&&u.thrL||[]).slice(0,was.length);if(!was.includes(i))u.thrL.push(dropXY||null);u.thr=was.includes(i)?was:was.concat(i);u.thrK=k;
-  const ord=u.thr.concat(u.sel.filter(x=>!u.thr.includes(x)));u.sel.splice(0,u.sel.length,...ord);leaveHand(b);
+  const ord=u.thr.concat(u.sel.filter(x=>!u.thr.includes(x)));u.sel.splice(0,u.sel.length,...ord);leaveHand(b);halfKeep(u,k);
   if(r===2)app.querySelectorAll(".hand ["+attr+"].sel").forEach(e=>{const x=+e.getAttribute(attr);if(e!==b&&u.sel.includes(x)){const q=dropXY;tossCard(e,{x:0,y:0,vx:0,vy:-1.1,rot:0},null);dropXY=q;leaveHand(e);if(!u.thr.includes(x))u.thrL.unshift(null)}})}
 function handHTML(texts,sel,need,attr,thr){thr=thr||[];return `<div class="hand deal" style="--n:${texts.length}">${texts.map((t,i)=>{if(thr.includes(i))return "";const k=sel.indexOf(i);return `<button class="card reply ${k>-1?"sel":""}" ${attr}="${i}" aria-pressed="${k>-1}" style="--i:${i};animation-delay:${140+i*62}ms"><span class="atext">${esc(rvDisp(t,"Reply"))}</span><span class="tag">Reply</span>${k>-1&&need>1?`<span class="num">${k+1}</span>`:""}${rvAfford(t,"Reply")}</button>`}).join("")}</div>`}
 function vToSel(){const R=S.R;const tb=S.tie||R.everybody;const name=tb?"Everybody":esc(S.players[R.selector].name);
@@ -4943,7 +4947,7 @@ function vMLobby(d,inGame){const host=M.role==="host",code=String(d.code).toUppe
   ${rvBringHTML("mrvbring")}<p class="note" id="minvnote" role="status"></p></div>
   <div class="bar"><button class="btn ghost small" id="mleave">Leave</button><button class="btn ghost small" id="minvite">Invite</button>${host?`<button class="btn${d.pl.length>=MIN_PLAYERS?" gold":""}" id="hstart" ${d.pl.length<MIN_PLAYERS?"disabled":""}>${d.pl.length<MIN_PLAYERS?`Need ${MIN_PLAYERS-d.pl.length} more`:"Deal"}</button>`:""}</div>`}
 const waitLine=d=>{const w=d.ex.filter(x=>!d.in.includes(x));return `<div class="waitl2" role="status">${w.length?waitDots(d,w):""}${SR(`${d.in.length} of ${d.ex.length} in`)}</div>`};
-function vMPlay(d){
+function vMPlay(d){halfBack(d);
   const chat=(d.q||CH[d.c]),sel=d.sel===myPid,rej=!!(M.ui.sent&&M.ui.sent.r===d.r&&(d.rj||[]).some(x=>x[0]===myPid&&x[1]===M.ui.sent.k)),inn=d.in.includes(myPid)||(M.ui.sent&&M.ui.sent.r===d.r&&!rej),exp=d.ex.includes(myPid);
   const waiting=d.ex.filter(x=>!d.in.includes(x)),prog=`${d.t?`Round ${d.r+1} of ${d.t}`:`Round ${d.r+1}`}`;
   const rsNote=d.rs?SR("New Selecta"):"";
@@ -5008,9 +5012,9 @@ function flyLand(fc,from,xy,go){const cl=fc.cl,r=fc.r;tossN++;if(fc.el&&fc.el.st
   const x0=+go.x||0,y0=+go.y||0,vx=+go.vx||0,vy=+go.vy||0,r0=+go.rot||0,spin=Math.max(-14,Math.min(14,vx*9)),run=(fr,ms)=>{fc.frames=fr;fc.ms=ms;const an=typeof cl.animate==="function"&&cl.animate(fr,{duration:ms,easing:"linear",fill:"forwards"});let over=0;const end=()=>{if(!over){over=1;done()}};if(an&&an.finished&&an.finished.then)an.finished.then(end,end);/* a phone that locks or a tab that goes to the back mid-throw never finishes the animation: the table must not wait for it */setTimeout(end,ms+(an?320:40))};sfxFlick(1);
   if(!pr||!pr.width){const Y=-(r.top+r.height*1.3),fr=[];for(let k=0;k<=8;k++){const e=k/8,q=e*(.55+.45*e);fr.push({transform:T(x0+vx*90*e,y0+(Y-y0)*q,r0+spin*e,1-.12*e),offset:e})}run(fr,300);return}
   const ord=String(pile.dataset.ord||"").split(",").map(Number),L=xy||LANDINGS[pileSlot(ord,pile.querySelectorAll(".pcard").length)],dx=pr.left+L.x/100*pr.width-(r.left+r.width/2),dy=pr.top+L.y/100*pr.height-(r.top+r.height/2),sc=pcW(pile)/r.width,rot=L.r;
-  const pw=Math.min(1,Math.max(0,(Math.hypot(vx,vy)-.5)/2)),far=Math.hypot(dx-x0,dy-y0),D=Math.round(Math.max(110,Math.min(320,330-pw*100,90+far*.8))),HG=70,SL=90,hitAt=D+HG+SL,ALL=hitAt+190,lift=Math.min(110,window.innerHeight*.12),hi=Math.max(sc*1.6,.98),ra=rot+(spin>=0?9:-9),fr=[],at=(t,tr,o)=>fr.push({transform:tr,opacity:o==null?1:o,offset:Math.min(1,+(t/ALL).toFixed(4))});
+  const pw=Math.min(1,Math.max(0,(Math.hypot(vx,vy)-.5)/2)),far=Math.hypot(dx-x0,dy-y0),D=Math.round(Math.max(110,Math.min(320,330-pw*100,90+far*.8))),HG=70,SL=90,hitAt=D+HG+SL,ALL=hitAt+190,hi=Math.max(sc*1.6,.98),/* the whole card stays under the top edge of the screen all the way */roof=8+r.height*hi*.54-(r.top+r.height/2),lift=Math.max(14,Math.min(110,window.innerHeight*.12,dy-roof-7)),ra=rot+(spin>=0?9:-9),fr=[],at=(t,tr,o)=>fr.push({transform:tr,opacity:o==null?1:o,offset:Math.min(1,+(t/ALL).toFixed(4))});
   /* it turns over in the air, so it slams face down and nobody across the table reads it */
-  const SW=.62,dir=spin>=0?1:-1,turn=e=>e<.2?0:e<SW?90*(e-.2)/(SW-.2)*dir:-90*(1-(e-SW)/(1-SW))*dir,P=tossPath({x:x0,y:y0},{x:dx,y:dy-lift},{x:vx,y:vy},D,12);let pe=-1;
+  const SW=.62,dir=spin>=0?1:-1,turn=e=>e<.2?0:e<SW?90*(e-.2)/(SW-.2)*dir:-90*(1-(e-SW)/(1-SW))*dir,P=tossPath({x:x0,y:y0},{x:dx,y:dy-lift},{x:vx,y:vy},D,12);P.forEach(p=>{if(p.y<roof)p.y=roof});let pe=-1;
   const fly=(p,e,f)=>{const o=1-(1-e)*(1-e);at(D*e,T(p.x,p.y,r0+(ra-r0)*e+spin*Math.sin(Math.PI*e),1+(hi-1)*o,f))};P.forEach(p=>{const e=p.s;if(pe<SW&&e>=SW){const q=P[P.indexOf(p)-1],m=(SW-pe)/(e-pe),w={x:q.x+(p.x-q.x)*m,y:q.y+(p.y-q.y)*m};fly(w,SW-.001,90*dir);fly(w,SW+.001,-90*dir)}pe=e;fly(p,e,turn(e))});
   try{const b=document.createElement("span");b.className="pback flyback";b.innerHTML="<span>Weh Yuh<br>Seh?</span>";b.style.fontSize=(r.width*.163).toFixed(1)+"px";cl.appendChild(b);b.animate([{opacity:0},{opacity:0,offset:SW*D/ALL-.0005},{opacity:1,offset:SW*D/ALL+.0005},{opacity:1}],{duration:ALL,fill:"both"})}catch(e){}
   at(D+HG,T(dx,dy-lift-7,ra,hi*1.02));for(const e of [.4,.7,1]){const q=e*e*e;at(D+HG+SL*e,T(dx,dy-(lift+7)*(1-q),ra+(rot-ra)*q,hi*1.02+(sc*.93-hi*1.02)*q))}
@@ -5330,7 +5334,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="4f8f3742f481";
+const REL="1760dbe6675c";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
