@@ -905,7 +905,6 @@ html.sliding,html.sliding body{overflow-x:hidden}
 body.gl #scene .sc{display:none!important}
 body.gl #scene .scrim{background:radial-gradient(120% 90% at 50% 42%,rgba(11,13,11,0) 40%,rgba(8,6,12,.55) 100%)!important}
 body.gl[data-scr=many] #scene .scrim,body.gl[data-scr=one] #scene .scrim,body.gl[data-ph=lobby] #scene .scrim{background:rgba(9,8,14,.42)!important}
-html,body{background:#0b0d0b}
 #app{min-height:100dvh}
 body.inround>.legal,body[data-ph=end]>.legal,body[data-scr=home]>.legal{display:none}
 .rail+.stage,.rail+.handoff{min-height:0}
@@ -994,6 +993,7 @@ input[type=text]:focus{border-color:var(--gold);outline:none}
 body[data-scr=home] #app{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .top.home{min-height:44px;margin-bottom:0}
 .logo-wrap{margin:0 0 2px}
+.logo .l1,.logo .l2{white-space:nowrap}
 .logo i{font-style:normal;display:inline-block;animation:letter .62s calc(var(--i)*48ms + 80ms) var(--back) both}
 @keyframes letter{0%{opacity:0;transform:translateY(-70px) rotate(-16deg) scale(1.5)}60%{opacity:1}100%{transform:none}}
 #app.still .logo i{animation:none}
@@ -1011,8 +1011,8 @@ body[data-scr=home] #app{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .fan.swapout{opacity:0;transform:translateY(16px) scale(.97)}
 .modes{display:grid;gap:11px}
 .mode{display:flex;align-items:center;gap:16px;text-align:left;width:100%;min-height:76px;border:0;border-radius:22px;padding:12px 18px;cursor:pointer;color:var(--cream);background:rgba(16,14,24,.74);box-shadow:inset 0 0 0 2px rgba(246,239,220,.26),0 5px 0 rgba(0,0,0,.5),0 14px 26px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .09s,box-shadow .09s,filter .2s}
-.mode svg{width:58px;flex:none}
-.mode b{display:block;font:400 25px/1 WysSign,Impact,sans-serif;letter-spacing:.01em}
+.mode svg{width:50px;flex:none}
+.mode b{display:block;white-space:nowrap;font:400 clamp(19px,5.7vw,25px)/1 WysSign,Impact,sans-serif;letter-spacing:.01em}
 .mode small{display:block;font-size:14px;font-weight:600;opacity:.85;margin-top:5px}
 .mode.go2{background:linear-gradient(#ffe45c,#FED100 55%,#f2bd00);color:#1a1400;box-shadow:0 5px 0 #a87f00,0 14px 30px rgba(254,190,0,.28),inset 0 2px 0 rgba(255,255,255,.6)}
 .mode:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.5)}
@@ -4397,7 +4397,7 @@ function railBar(r,t){return t>0?`<div class="rbar" aria-hidden="true"><i style=
 
 /* ---- home: the title lands, then the game plays itself ---- */
 let homeStep="home";const DEMO=[["Granny cure fi every sickness: ___","Vicks fi fever, heartbreak an exam","Bush tea weh wake up duppy"]];
-function demoDeck(){if(DEMO.x)return DEMO;DEMO.x=1;try{const one=shuffle(DECK.chat.filter(c=>blanks(c)===1&&c.length<74)).slice(0,5),rp=shuffle(DECK.reply.filter(r=>r.length<44));one.forEach((c,i)=>DEMO.push([c,rp[i*2],rp[i*2+1]]))}catch(e){}return DEMO}
+function demoDeck(){if(DEMO.x)return DEMO;DEMO.x=1;try{const one=shuffle(DECK.chat.filter(c=>blanks(c)===1&&c.length<50)).slice(0,5),rp=shuffle(DECK.reply.filter(r=>r.length<30));one.forEach((c,i)=>DEMO.push([c,rp[i*2],rp[i*2+1]]))}catch(e){}return DEMO}
 let demoI=0,demoT=0;
 function demoHTML(i){const [c,a,b]=DEMO[i%DEMO.length];return `<div class="card chat" data-demo="${i}">${compose(c,[a]).replace('class="fill"','class="fill dfill"')}<span class="tag">Chat</span></div><div class="card reply r1 dplay"><span class="atext">${esc(a)}</span><span class="tag">Reply</span></div><div class="card reply r2"><span class="atext">${esc(b)}</span><span class="tag">Reply</span></div>`}
 if(typeof setInterval==="function"&&typeof window!=="undefined"&&!window.__noClock)setInterval(()=>{try{if(S||M||homeStep!=="home"||document.hidden||reduceMo())return;const f=app.querySelector(".fan");if(!f||Date.now()-demoT<5600)return;demoT=Date.now();demoI++;demoDeck();f.classList.add("swapout");setTimeout(()=>{const g=app.querySelector(".fan");if(g){g.classList.remove("swapout","deal");g.innerHTML=demoHTML(demoI);g.classList.add("again")}},420)}catch(e){}},300);
