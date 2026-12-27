@@ -1464,6 +1464,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .rved::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 /* the reader's face never stands on the beer */
 @media (max-width:899px){body:has(.whob) #props .pbeer{opacity:0}#props .pbeer{transition:opacity .4s}}
+@media (max-width:899px) and (max-height:780px){.stage .wcard .card.win{padding:18px 15px 32px}}@media (max-width:899px) and (max-height:600px){.stage .wcard .card.win{padding:13px 12px 26px}}
 /* the clock strip down the right side of the screen */
 .strip .top{padding-right:var(--sr)!important}.strip .rbar{margin-right:calc(var(--sr) - 16px)!important}.strip .rail{padding-right:calc(var(--sr) - 14px)!important}
 .strip #props .ppat{right:var(--sr)}.strip #props .pdom{right:calc(var(--sr) + 8px);top:calc(35.4dvh - var(--dw)*.6)}
@@ -5187,7 +5188,7 @@ function wordBroke(c){try{const w=document.createTreeWalker(c,4),r=document.crea
 const FITC=new Map(),FITQ=".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard,.stage>.card.hero,.fan .card,.tcards .tc,.tvreel .tc";
 /* Winner screen: the other Replies always show as whole rows. The card gives up some of its size first, on a short phone Share moves beside the card,
    and if a big table still has more than fits, the rows stop at a clean edge with a small arrow under them. */
-const fitWho=()=>app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const w=b.parentElement.clientWidth-8;/* the TV has a side of the screen for the name: a long one takes two lines before it gets smaller */if(isTV()){b.style.whiteSpace="normal";for(let i=0;i<14&&w>0;i++){const z=parseFloat(getComputedStyle(b).fontSize),n=b.scrollWidth,m=b.clientWidth;if(n<=m+1&&b.offsetHeight<z*2.5)break;b.style.fontSize=(n>m+1?Math.min(z*.96,z*m/n):z*.9).toFixed(1)+"px"}return}b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w&&w>0?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
+const fitWho=()=>app.querySelectorAll(".wonstage .burst .who").forEach(b=>{b.style.fontSize="";const pc=getComputedStyle(b.parentElement),w=b.parentElement.clientWidth-(parseFloat(pc.paddingLeft)||0)-(parseFloat(pc.paddingRight)||0)-8;/* the TV has a side of the screen for the name: a long one takes two lines before it gets smaller */if(isTV()){b.style.whiteSpace="normal";for(let i=0;i<14&&w>0;i++){const z=parseFloat(getComputedStyle(b).fontSize),n=b.scrollWidth,m=b.clientWidth;if(n<=m+1&&b.offsetHeight<z*2.5)break;b.style.fontSize=(n>m+1?Math.min(z*.96,z*m/n):z*.9).toFixed(1)+"px"}return}b.style.whiteSpace="nowrap";const n=b.offsetWidth;b.style.fontSize=n>w&&w>0?Math.max(24,parseFloat(getComputedStyle(b).fontSize)*w/n).toFixed(1)+"px":""});
 function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector(".rlist"),c=st&&st.querySelector(".wcard");if(isTV()){fitWho();return}if(!st||!c)return;
   st.style.removeProperty("--ww");st.classList.remove("more","tight","short","tiny");fitWho();if(!l)return;l.style.maxHeight="";const top=l.scrollTop,rows=[...l.children],wide=window.innerWidth>=900,px=v=>parseFloat(v)||0,ARW=18;rows.forEach(r=>r.style.minHeight="");
   st.classList.toggle("tight",rows.length>(wide?4:2));const g=px(getComputedStyle(st).rowGap),lg=px(getComputedStyle(l).rowGap),pad=l.offsetHeight-l.clientHeight;let h,room;
@@ -5195,7 +5196,7 @@ function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector
   if(wide)room=st.clientHeight-l.offsetTop-4;
   else{const max=c.offsetWidth,cs=getComputedStyle(st),free=()=>st.clientHeight-px(cs.paddingBottom)-px(getComputedStyle(l).marginBottom)-l.offsetTop+c.offsetHeight-3;
     const want=()=>sum(Math.min(3,rows.length))+(rows.length>3?ARW:0);let F=free();
-    if(F-want()<158*1.4){st.classList.add("short","tight");fitWho();read();F=free();/* the smallest phones: the winner is on the card and in the row above already, so the big name gives way */if((F-sum(1)-(rows.length>1?ARW:0))/1.4<128){st.classList.add("tiny");read();F=free()}}
+    if(F-want()<Math.min(max,215)*1.4){st.classList.add("short","tight");fitWho();read();F=free();/* the smallest phones: the winner is on the card and in the row above already, so the big name gives way */if((F-sum(1)-(rows.length>1?ARW:0))/1.4<128){st.classList.add("tiny");read();F=free()}}
     const least=sum(1)+(rows.length>1?ARW:0),w=Math.min(max,Math.max(Math.min(210,(F-least)/1.4),(F-want())/1.4));st.style.setProperty("--ww",w.toFixed(1)+"px");room=F-w*1.4}
   let k=rows.length;if(sum(k)>room+1){const rh=Math.max(...h);rows.forEach(r=>r.style.minHeight=rh+"px");k=Math.max(1,Math.min(rows.length-1,Math.floor((room-ARW+lg)/(rh+lg))));l.style.maxHeight=(rh*k+lg*(k-1)+pad)+"px"}
   else l.style.maxHeight=(sum(k)+pad+1)+"px";
@@ -5562,7 +5563,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="0f488bd2ba83";
+const REL="9b9faccc55a0";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
