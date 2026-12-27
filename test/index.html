@@ -1362,6 +1362,19 @@ body[data-ph=review] .rvcardcut{opacity:.5}
 .hand>.reply{transition:transform .3s var(--back),border-color .15s,box-shadow .2s}
 /* the blank is a line you write on: just under the letters, never through them */
 .chat .blank,.card .blank{display:inline-block;height:0!important;box-sizing:content-box;border-bottom:max(2px,.13em) solid var(--gold)!important;transform:none;vertical-align:baseline;position:relative;top:.2em;border-radius:1px}
+
+/* on the table */
+#props{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .45s}
+body.inround[data-ph=play] #props{opacity:1;transition:opacity .8s .5s}
+body:not(.gl) #props{display:none}
+#props svg{position:absolute;overflow:visible}#props .pl{font-family:WysSign,Impact,sans-serif;font-weight:400}
+#props .pbeer{height:min(24dvh,190px);left:max(-4px,calc(50vw - 240px));top:25dvh}
+#props .pstout{display:none}
+#props .pdom{width:min(27vw,128px);right:max(-34px,calc(50vw - 250px));top:41dvh;rotate:-7deg}
+@media (max-height:660px){#props .pbeer{display:none}}
+@media (min-width:900px){#props .pbeer{height:min(31dvh,280px);left:clamp(14px,calc(50vw - 560px),12vw);top:24dvh}#props .pstout{display:block;height:min(31dvh,280px);left:calc(clamp(14px,calc(50vw - 560px),12vw) + min(9.6dvh,88px));top:21dvh}#props .pdom{width:min(15vw,240px);right:clamp(10px,calc(50vw - 580px),12vw);top:34dvh}}
+#props svg{filter:brightness(.8) saturate(.92)}.hgap{display:block;height:1px;visibility:hidden;pointer-events:none}
+@supports (container-type:size){@media (min-width:900px){.handstage .table{container-type:size}.handstage .table>.card:not(.pile){flex:0 0 clamp(120px,calc((100cqh - 8px)*.714),230px)!important;max-width:none}}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -1505,7 +1518,7 @@ let tapSw=null;
 
 
 
-const chatHTML = c => esc(rvDisp(c,"Chat")).replace(/___((?:[.,!?;:”’)…]|&quot;|&#39;)*)/g,(m,p)=>p?'<span class="nb"><span class="blank"></span>'+p+'</span>':'<span class="blank"></span>');
+const chatHTML = c => esc(rvDisp(c,"Chat")).replace(/((?:[“‘(]|&quot;)*)___((?:[.,!?;:”’)…]|&quot;|&#39;)*)/g,(m,o,p)=>o||p?'<span class="nb">'+o+'<span class="blank"></span>'+p+'</span>':'<span class="blank"></span>');
 const app = document.getElementById('app');
 let lastScr=null;
 const buzz = ms => {try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)navigator.vibrate?.(ms)}catch(e){}};
@@ -2087,7 +2100,7 @@ function timeUpOne(){
   if(!S||S.screen!=="hand"||!ui.t0)return;const R=S.R,a=actor(R.order[R.cur]);
   if(Date.now()<ui.t0+(ui.tw?WRITE_MS:TURN_MS))return;
   const pool=shuffle(a.hand.map((c,i)=>c===DUPPY?-1:i).filter(i=>i>-1));if(pool.length<R.need){ui.t0=0;render();return}
-  const name=a.name;ui.sel=pool.slice(0,R.need);ui.duppy="";ui.dns=false;ui.swap=false;tourEnd();
+  const name=a.name;{const th=thrOf(ui,oneThr());ui.sel=th.concat(pool.filter(x=>!th.includes(x))).slice(0,R.need)}ui.duppy="";ui.dns=false;ui.swap=false;tourEnd();
   playOne();ui.tnote=name;render();
 }
 const tnoteHTML=()=>ui.tnote?`<p class="note tnote" role="status">Time up. A random card went in.</p>`:"";
@@ -2331,7 +2344,7 @@ function bind0(){
     const tapCard=b=>{buzz(8);
       const i=+b.dataset.card;
       const k=ui.sel.indexOf(i);
-      if(k>-1)ui.sel.splice(k,1);else{if(ui.sel.length>=R.need)ui.sel.shift();ui.sel.push(i)}
+      if(k>-1)ui.sel.splice(k,1);else{if(ui.sel.length>=R.need)ui.sel.splice(Math.min(thrOf(ui,oneThr()).length,ui.sel.length-1),1);ui.sel.push(i)}
       if(a.hand[i]===DUPPY&&ui.sel.includes(i)&&ui.t0)ui.tw=true;
       render();
       if(a.hand[i]===DUPPY&&ui.sel.includes(i))document.getElementById("duppy")?.focus();
@@ -2343,6 +2356,7 @@ function bind0(){
     const gestCard=b=>{
       const i=+b.dataset.card,r=gestPick(ui.sel,i,R.need);
       if(!r)return;
+      threw(ui,oneThr(),i,b,r,"data-card",a.hand[i]===DUPPY);
       buzz(8);
       if(a.hand[i]===DUPPY&&ui.sel.includes(i)&&ui.t0)ui.tw=true;
       if(r===2&&!ui.sel.some(x=>a.hand[x]===DUPPY)){playOne();return}
@@ -2354,7 +2368,7 @@ function bind0(){
     if(hd1){let gx=null,gy=null;
       hd1.addEventListener("pointerdown",e=>{gx=e.clientX;gy=e.clientY;ui.hscr=false},true);
       hd1.addEventListener("pointermove",e=>{if(gx==null)return;if(Math.abs(e.clientX-gx)+Math.abs(e.clientY-gy)>10){armScroll(ui);gx=null}},true);
-      hd1.addEventListener("pointerup",()=>{if(ui.hscr)render()},true);}
+      hd1.addEventListener("pointerup",()=>{if(ui.hscr&&ui.swap)render()},true);}
     const d=document.getElementById("duppy");
     {const n=document.getElementById("dns");if(n)n.onchange=()=>{ui.dns=n.checked}}
     if(d)d.oninput=()=>{const w=d.value.split(/\s+/).filter(Boolean);if(w.length>WORDS)d.value=w.slice(0,WORDS).join(" ");ui.duppy=d.value;document.getElementById("play").disabled=!(ui.sel.length===R.need&&ui.duppy.trim());const c=document.querySelector(".combo");if(c)c.innerHTML=compose(R.chat,ui.sel.map(i=>a.hand[i]===DUPPY?(ui.duppy.trim()||"…"):a.hand[i]))+'<span class="tag">Chat</span>'};
@@ -2701,7 +2715,7 @@ function fanfare0(long){const a=fx();if(!a)return;
 /* fixed40: no game-end sound (Nick, Dec 8: "No sound at the fanfare";
    sound comes back with full sound design). The finale is visual only:
    the big confetti and one screen shake (finaleFx). */
-const sfxFinale=()=>{SX("finale",{gain:.9*tableGain(),duck:.25,hold:2.4,rev:.22})};
+const sfxFinale=()=>{if(SX("finale",{gain:.9*tableGain(),rev:.22,tag:"finale"}))songHold(SFXB.finale.duration*.92+.3)};
 /* fixed35: the round-win cue is the "Pull up" vocal clip (voice-pullup,
    Freesound 555833, cleared by Nick Dec 5) — Nick, Dec 8 playtest: the
    fanfare was annoying. If the recording has not loaded yet, a short
@@ -3374,7 +3388,7 @@ const gestPlays=(sel,i,swap)=>!!swap||!(sel||[]).includes(i);
    (no-op), 1 (card picked) or 2 (that pick completes the set). Whether a
    completed set plays at once is the caller's call: a set holding the
    write-in card still goes through Play it, so its words can be written. */
-const gestPick=(sel,i,need)=>{sel=sel||[];need=need|0;if(sel.includes(i))return sel.length>=need?2:0;if(sel.length>=need){if(need!==1)return 0;sel[0]=i;return 2}sel.push(i);return sel.length>=(need|0)?2:1};
+const gestPick=(sel,i,need)=>{sel=sel||[];need=need|0;if(sel.includes(i))return sel.length>=need?2:1;if(sel.length>=need){sel[sel.length-1]=i;return 2}sel.push(i);return sel.length>=(need|0)?2:1};
 function bindFlick(el,fn){
   if(!el||!el.addEventListener)return;
   let id=null,sx=0,sy=0,samp=[],drag=false,fly=null;
@@ -4191,7 +4205,7 @@ function bindM0(){
     const tapCard=b=>{buzz(8);
       const i=+b.dataset.mcard;
       const k=ui.sel.indexOf(i);
-      if(k>-1)ui.sel.splice(k,1);else{if(ui.sel.length>=d.n)ui.sel.shift();ui.sel.push(i)}
+      if(k>-1)ui.sel.splice(k,1);else{if(ui.sel.length>=d.n)ui.sel.splice(Math.min(thrOf(ui,manyThr(d,ui)).length,ui.sel.length-1),1);ui.sel.push(i)}
       if(hand[i]===-1&&ui.sel.includes(i)&&d.tc&&!ui.tw){ui.tw=true;act("tw",{})}
       render();
       if(hand[i]===-1&&ui.sel.includes(i))document.getElementById("mown")?.focus();
@@ -4207,6 +4221,7 @@ function bindM0(){
     const gestCard=b=>{
       const i=+b.dataset.mcard,r=gestPick(ui.sel,i,d.n);
       if(!r)return;
+      threw(ui,manyThr(d,ui),i,b,r,"data-mcard",hand[i]===-1);
       buzz(8);
       if(hand[i]===-1&&ui.sel.includes(i)&&d.tc&&!ui.tw){ui.tw=true;act("tw",{})}
       if(r===2&&!ui.sel.some(x=>hand[x]===-1)){playSel();return}
@@ -4335,22 +4350,12 @@ void main(){
   }else{
     float d=(yt-uv.y)/max(yt,.05);
     float s=mix(1.42,.94,pow(d,.8));float px=(uv.x-.5)*a*s;float py=log(1.+d*2.4)*1.15;
-    float N=7.;float pl=floor(px*N+.5),pf=fract(px*N+.5);float hh=h1(vec2(pl,3.7));
-    vec2 g=vec2(px*34.+hh*40.,py*2.6+hh*11.);float warp=fb(g*vec2(.35,1.)+hh*9.);
-    float gr=fb(vec2(px*70.+warp*3.5,py*3.4+hh*20.));float fine=ns(vec2(px*260.,py*13.+hh*7.));
-    vec3 wood=mix(rgb(44.,20.,15.),rgb(116.,62.,36.),gr*.62+hh*.12+.10);wood*=.90+.16*fine;float win=clamp(G*1.6,0.,1.);
-    wood*=1.-.75*smoothstep(.022,.0,min(pf,1.-pf));wood+=rgb(255.,190.,130.)*.05*smoothstep(.05,.028,pf)*step(.02,pf);
-    float worn=smoothstep(.34,.62,fb(vec2(px*9.,py*9.)+4.)+gr*.25);
-    vec2 e=vec2(px,(py-.60)*.80);float r=length(e);float an=atan(e.y,e.x);
-    float ring=smoothstep(.006,.0,abs(r-.40)-.007)+smoothstep(.005,.0,abs(r-.365)-.0022);
-    float rays=smoothstep(.0,.06,r-.125)*smoothstep(.0,.05,.335-r)*smoothstep(.12,.0,abs(fract(an/6.2832*16.)-.5)-.17);
-    wood=mix(wood,rgb(218.,164.,26.),ring*mix(.20,.5,win)*mix(.6,1.,worn));wood=mix(wood,rgb(10.,104.,58.),rays*.45*worn*win);
+    vec3 wood=rgb(92.,47.,29.);float win=clamp(G*1.6,0.,1.);
     vec3 key=W.x*rgb(255.,236.,196.)+W.y*rgb(255.,176.,118.)+W.z*mix(rgb(214.,140.,255.),rgb(255.,190.,96.),.45);
     vec2 lp=(uv-vec2(.5,.54))*vec2(ax,1.);float pool=exp(-dot(lp,lp)*3.6);
     c=wood*key*(.26+1.0*pool*(1.+.35*E+.18*B))*mix(.80,1.,win);
-    vec3 back=world(vec2((uv.x-.5)*a*.8,.05));c+=back*.24*exp(-d*7.)*(.5+.8*gr);
+    vec3 back=world(vec2((uv.x-.5)*a*.8,.05));c+=back*.24*exp(-d*7.)*.9;
     c+=W.z*(rgb(254.,190.,30.)*exp(-pow((uv.x-.2-.1*sin(T*.31))*3.4,2.))+rgb(20.,210.,100.)*exp(-pow((uv.x-.8+.1*sin(T*.23))*3.4,2.)))*.085*(1.-d)*(1.+B);
-    float lip=smoothstep(.013,.0,yt-uv.y);c=mix(c,key*.62,lip*.55);
     c*=1.-.30*smoothstep(.55,1.,d);
   }
   vec2 sp=(uv-S)*vec2(a,1.);float sd=length(sp*vec2(1.,.72));
@@ -4358,35 +4363,82 @@ void main(){
   c=mix(c,c*rgb(255.,226.,120.)*1.12+rgb(60.,44.,0.)*.35,G*.6);
   vec2 v=uv-.5;c*=1.-dot(v,v)*mix(.62,.95,C);
   c=c/(1.+max(max(c.r,c.g),c.b)*.10);
-  c+=(h1(gl_FragCoord.xy+fract(T)*61.)-.5)*.026;
   gl_FragColor=vec4(c,1.);}`;
+/* The wood itself is painted once, at full screen sharpness and smoothed four times over, then lit every frame by the soft pass above. */
+const NOISE=FRAG.slice(FRAG.indexOf("float h1"),FRAG.indexOf("vec3 ramp"));
+const FRAG_WOOD=`precision highp float;uniform vec2 R;uniform float A;
+${NOISE}
+vec4 plank(vec2 uv){float d=1.-uv.y,a=A;
+    float s=mix(1.42,.94,pow(max(d,0.),.8));float px=(uv.x-.5)*a*s;float py=log(1.+d*2.4)*1.15;
+    float N=7.;float pl=floor(px*N+.5),pf=fract(px*N+.5);float hh=h1(vec2(pl,3.7));
+    vec2 g=vec2(px*34.+hh*40.,py*2.6+hh*11.);float warp=fb(g*vec2(.35,1.)+hh*9.);
+    float gr=fb(vec2(px*70.+warp*3.5,py*3.4+hh*20.));float fine=ns(vec2(px*260.,py*13.+hh*7.));float hair=ns(vec2(px*620.+warp*6.,py*22.+hh*31.));
+    vec3 wood=mix(rgb(44.,20.,15.),rgb(116.,62.,36.),gr*.62+hh*.12+.10);wood*=.88+.14*fine+.08*hair;
+    float pore=smoothstep(.80,.93,ns(vec2(px*430.+hh*17.,py*9.+hh*5.)));wood*=1.-.22*pore;
+    float e=min(pf,1.-pf);wood*=1.-.80*smoothstep(.016,.004,e);wood+=rgb(255.,190.,130.)*.06*smoothstep(.040,.022,pf)*step(.016,pf);
+    float worn=smoothstep(.34,.62,fb(vec2(px*9.,py*9.)+4.)+gr*.25);
+    return vec4(wood,worn);}
+void main(){vec2 i=1./R,c=gl_FragCoord.xy;gl_FragColor=(plank((c+vec2(-.125,-.375))*i)+plank((c+vec2(.375,-.125))*i)+plank((c+vec2(.125,.375))*i)+plank((c+vec2(-.375,.125))*i))*.25;}`;
+const FRAG_TOP=`precision highp float;uniform vec2 R,L;uniform float C,G,T;uniform vec3 W;uniform sampler2D lo,wd;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+vec3 rgb(float r,float g,float b){return vec3(r,g,b)/255.;}
+void main(){vec2 uv=gl_FragCoord.xy/R;float a=R.x/R.y,yt=mix(-.35,.795,C),m=1.5/L.y,o=1./R.y;vec3 c;
+  if(C<.01)c=texture2D(lo,uv).rgb;
+  else{
+    vec3 sky=texture2D(lo,vec2(uv.x,max(uv.y,yt+m))).rgb;c=sky;
+    if(uv.y<yt+o){
+      float d=clamp((yt-uv.y)/max(yt,.05),0.,1.);vec4 w=texture2D(wd,vec2(uv.x,1.-d));vec3 wood=w.rgb;float win=clamp(G*1.6,0.,1.);
+      float s=mix(1.42,.94,pow(d,.8)),px=(uv.x-.5)*a*s,py=log(1.+d*2.4)*1.15;vec2 e=vec2(px,(py-.60)*.80);float r=length(e),an=atan(e.y,e.x);
+      float k=o*1.6;float ring=smoothstep(.0105+k,.0065,abs(r-.40))+smoothstep(.0042+k,.0018,abs(r-.365));
+      float rays=smoothstep(.0,.06,r-.125)*smoothstep(.0,.05,.335-r)*smoothstep(.12,.0,abs(fract(an/6.2832*16.)-.5)-.17);
+      wood=mix(wood,rgb(218.,164.,26.),min(ring,1.)*mix(.20,.5,win)*mix(.6,1.,w.a));wood=mix(wood,rgb(10.,104.,58.),rays*.45*w.a*win);
+      vec3 t=texture2D(lo,vec2(uv.x,min(uv.y,yt-m))).rgb*wood/rgb(92.,47.,29.);
+      vec3 key=W.x*rgb(255.,236.,196.)+W.y*rgb(255.,176.,118.)+W.z*rgb(235.,166.,172.);
+      t=mix(t,key*.52,smoothstep(.012,.0,yt-uv.y)*.55);c=mix(sky,t,clamp((yt-uv.y)/o+.5,0.,1.));}}
+  c+=(h1(gl_FragCoord.xy+fract(T)*61.)-.5)*.022;gl_FragColor=vec4(c,1.);}`;
 const SCN=(()=>{
   const st={C:0,E:0,P:0,G:0,B:0,x:.5,y:.6,w:[0,0,0]},to={C:0,E:0,P:0,G:0,x:.5,y:.6,w:[0,0,0]};
-  let cv=null,gl=null,U={},ok=false,raf=0,last=0,slow=0,q=1,booted=false,t0=0,hot=0,fgKey="";
+  let cv=null,gl=null,ok=false,raf=0,last=0,slow=0,good=0,ups=0,q=1,booted=false,t0=0,hot=0,fgKey="";
+  let PL=null,PW=null,PT=null,lo=null,wd=null,wk="",strip=99,rl=0,base=16.7,t1=0;const STR=10;
   const cvs=id=>{const c=document.createElement("canvas");c.id=id;return c};
   function boot(){if(booted)return ok;booted=true;try{
     const host=document.getElementById("scene");if(!host||typeof host.appendChild!=="function"||!window.WebGLRenderingContext)return false;
     cv=cvs("gl");gl=cv.getContext("webgl",{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:"low-power",preserveDrawingBuffer:false});if(!gl)return false;
     const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o)||"shader");return o};
-    const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(p);
-    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error("link");gl.useProgram(p);
-    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,"a");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-    ["R","S","T","C","E","P","B","G","W"].forEach(k=>U[k]=gl.getUniformLocation(p,k));
+    const vs=sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}");
+    const prog=(src,us)=>{const p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,sh(gl.FRAGMENT_SHADER,src));gl.bindAttribLocation(p,0,"a");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error("link");const o={p};us.forEach(k=>o[k]=gl.getUniformLocation(p,k));return o};
+    PL=prog(FRAG,["R","S","T","C","E","P","B","G","W"]);PW=prog(FRAG_WOOD,["R","A"]);PT=prog(FRAG_TOP,["R","L","C","G","T","W","lo","wd"]);
+    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    lo=surf();wd=surf();
     const sc=host.querySelector(".scrim");host.insertBefore(cv,sc);host.insertBefore(cvs("fg"),sc);
     cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ok=false;document.body.classList.remove("gl");cancelAnimationFrame(raf)});
-    document.body.classList.add("gl");ok=true;t0=performance.now()-Math.random()*4e4;size();window.addEventListener("resize",()=>{size();kick(400)});
+    document.body.classList.add("gl");ok=true;t1=performance.now();t0=t1-Math.random()*4e4;size();window.addEventListener("resize",()=>{size();kick(400)});
     document.addEventListener("visibilitychange",()=>{if(!document.hidden)kick(300)});
   }catch(e){try{console.warn("scene",e&&e.message)}catch(_){}ok=false;try{cv&&cv.remove()}catch(_){}}return ok}
-  function size(){if(!cv)return;const w=window.innerWidth,h=window.innerHeight,cap=Math.min(1,Math.sqrt(720000/(w*h)))*q;cv.width=Math.max(160,Math.round(w*cap));cv.height=Math.max(240,Math.round(h*cap));gl&&gl.viewport(0,0,cv.width,cv.height);fgKey="";fg()}
-  function draw(now){const g=gl;g.uniform2f(U.R,cv.width,cv.height);g.uniform2f(U.S,st.x,st.y);g.uniform1f(U.T,((now-t0)/1000)%3600);g.uniform1f(U.C,st.C*st.C*(3-2*st.C));g.uniform1f(U.E,st.E);g.uniform1f(U.P,st.P);g.uniform1f(U.B,st.B);g.uniform1f(U.G,st.G);g.uniform3f(U.W,st.w[0],st.w[1],st.w[2]);g.drawArrays(g.TRIANGLES,0,3)}
-  function loop(now){raf=0;if(!ok||document.hidden)return;const moving=now<hot;const gap=now-last;
+  /* an off-screen picture the next pass reads from */
+  function surf(){const t=gl.createTexture(),f=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,t);for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);return {t,f,w:0,h:0}}
+  function fit(o,w,h){if(o.w===w&&o.h===h)return;o.w=w;o.h=h;gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,o.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,o.t,0)}
+  /* the light is soft, so it stays small; the picture you see is as sharp as the screen */
+  function size(){if(!cv||!gl)return;const w=window.innerWidth,h=window.innerHeight,px=w*h,dpr=Math.min(3,window.devicePixelRatio||1);
+    const hi=Math.min(dpr,Math.sqrt(7.8e6/px))*(q<.6?.7:1),W=Math.max(160,Math.round(w*hi)),H=Math.max(240,Math.round(h*hi));if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+    const cap=Math.min(1,Math.sqrt(8e5/px))*Math.max(.5,q);fit(lo,Math.max(160,Math.round(w*cap)),Math.max(240,Math.round(h*cap)));
+    const mx=Math.min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE)),a=w/h,k=wk.split("x"),ww=Math.min(mx,W),wh=Math.min(mx,Math.round(H*.8));
+    if(!wk||Math.abs(+k[0]-ww)>8||Math.abs(+k[1]/a-1)>.16||Math.abs(+k[2]-wh)>wh*.2){wk=ww+"x"+a+"x"+wh;fit(wd,ww,wh);strip=0;bake();bake()}
+    t1=Math.max(t1,performance.now()-2500);fgKey="";fg()}
+  /* a strip a frame, so painting the wood never holds up a tap */
+  function bake(){if(strip>=STR)return;const g=gl,h=Math.ceil(wd.h/STR);g.bindFramebuffer(g.FRAMEBUFFER,wd.f);g.viewport(0,0,wd.w,wd.h);g.enable(g.SCISSOR_TEST);g.scissor(0,wd.h-(strip+1)*h,wd.w,h);g.useProgram(PW.p);g.uniform2f(PW.R,wd.w,wd.h);g.uniform1f(PW.A,+wk.split("x")[1]);g.drawArrays(g.TRIANGLES,0,3);g.disable(g.SCISSOR_TEST);strip++}
+  function draw(now){const g=gl,T=((now-t0)/1000)%3600,C=st.C*st.C*(3-2*st.C);if(strip<STR){bake();if(st.C>0){bake();bake()}}
+    g.bindFramebuffer(g.FRAMEBUFFER,lo.f);g.viewport(0,0,lo.w,lo.h);g.useProgram(PL.p);g.uniform2f(PL.R,lo.w,lo.h);g.uniform2f(PL.S,st.x,st.y);g.uniform1f(PL.T,T);g.uniform1f(PL.C,C);g.uniform1f(PL.E,st.E);g.uniform1f(PL.P,st.P);g.uniform1f(PL.B,st.B);g.uniform1f(PL.G,st.G);g.uniform3f(PL.W,st.w[0],st.w[1],st.w[2]);g.drawArrays(g.TRIANGLES,0,3);
+    g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,cv.width,cv.height);g.useProgram(PT.p);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,wd.t);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,lo.t);g.uniform1i(PT.lo,0);g.uniform1i(PT.wd,1);
+    g.uniform2f(PT.R,cv.width,cv.height);g.uniform2f(PT.L,lo.w,lo.h);g.uniform1f(PT.C,C);g.uniform1f(PT.G,st.G);g.uniform1f(PT.T,T);g.uniform3f(PT.W,st.w[0],st.w[1],st.w[2]);g.drawArrays(g.TRIANGLES,0,3)}
+  function loop(now){raf=0;if(!ok||document.hidden)return;const moving=now<hot;const gap=now-last;const raw=now-rl;rl=now;if(raw>6&&raw<60)base+=(raw<base?.25:.02)*(raw-base);
     if(!moving&&gap<31){raf=requestAnimationFrame(loop);return}
     const dt=Math.min(.05,gap/1000);last=now;const k=r=>1-Math.exp(-dt*r);
     if(st.C!==to.C){const d=to.C-st.C,s=dt/.95;st.C=Math.abs(d)<=s?to.C:st.C+Math.sign(d)*s}
     st.E+=(to.E-st.E)*k(3);st.P+=(to.P-st.P)*k(4.5);st.G+=(to.G-st.G)*k(5);st.x+=(to.x-st.x)*k(6);st.y+=(to.y-st.y)*k(6);st.B*=Math.exp(-dt*5);
     for(let i=0;i<3;i++){st.w[i]+=(to.w[i]-st.w[i])*k(2.6);if(Math.abs(st.w[i]-to.w[i])<.003)st.w[i]=to.w[i]}
     draw(now);const f=document.getElementById("fg");if(f){const e=st.C*st.C*(3-2*st.C);f.style.transform="translate3d(0,"+(e*46).toFixed(2)+"%,0) scale("+(1+e*.5).toFixed(3)+")";f.style.opacity=(1-Math.min(1,e*1.5)).toFixed(3)}
-    if(gap<200){slow=slow*.95+(moving?gap>26:gap>48)*1*.05;if(slow>.55&&q>.45){q*=.8;slow=0;size()}}
+    if(gap<200){if(now-t1>3500)slow=slow*.95+(gap>(moving?Math.max(26,Math.min(base,34)*1.4):56)?.05:0);if(slow>.55&&q>.45){q*=.8;slow=0;good=0;size()}else if(q<1&&slow<.05){if((good+=gap)>6000&&ups<3){ups++;good=0;q=Math.min(1,q/.8);size()}}else good=0}
     if(!reduceMo()||moving||st.C!==to.C)raf=requestAnimationFrame(loop)}
   function kick(ms){if(!ok)return;hot=Math.max(hot,performance.now()+(ms||900));if(ok&&!raf&&!document.hidden){raf=requestAnimationFrame(loop)}}
   /* foreground silhouettes, painted once per scene and size */
@@ -4582,8 +4634,10 @@ function SX(k,o){o=o||{};const a=fx();if(!a)return false;const b=SFXB[k];if(!b)r
   if(o.dub&&DUBIN){const d=a.createGain();d.gain.value=o.dub;s.connect(d);d.connect(DUBIN)}
   s.start(t);if(o.tag)TAGS[o.tag]={s,g,a};if(o.duck)duck(o.duck,o.t||0,o.hold||.5);return true}catch(e){return false}}
 /* moving on early fades a long sting out under the next move instead of cutting it or stacking on it */
-const TAGS={};function hush(k){const x=TAGS[k];if(!x)return;delete TAGS[k];try{const n=x.a.currentTime;x.g.gain.cancelScheduledValues(n);x.g.gain.setTargetAtTime(0,n,.09);x.s.stop(n+.6);if(DUCK){DUCK.gain.cancelScheduledValues(n);DUCK.gain.setTargetAtTime(1,n,.2)}}catch(e){}}
-function duck(v,t,hold){if(!DUCK||!AC)return;try{const n=AC.currentTime+(t||0),g=DUCK.gain;g.cancelScheduledValues(n);g.setTargetAtTime(v,n,.012);g.setTargetAtTime(1,n+hold,.28)}catch(e){}}
+const TAGS={};function hush(k){const x=TAGS[k];if(!x)return;delete TAGS[k];try{const n=x.a.currentTime;x.g.gain.cancelScheduledValues(n);x.g.gain.setTargetAtTime(0,n,.09);x.s.stop(n+.6);if(HOLDT>n)songHold(.28,1)}catch(e){}}
+/* a win stops the song: it drops out clean, the hit plays alone, a breath, then the song comes back in on the count */
+let HOLDT=0;function songHold(sec,beats){const R=MUS_RUN;if(!DUCK||!AC||!R)return;try{const n=AC.currentTime,u=60/84*(beats||2),t=R.t0+Math.ceil((n+sec-R.t0)/u)*u;HOLDT=t;for(const g of [DUCK.gain,R.snd&&R.snd.gain,R.sndR&&R.sndR.gain])if(g){g.cancelScheduledValues(n);g.setTargetAtTime(0,n,.028);g.setValueAtTime(0,t-.012);g.setTargetAtTime(1,t,.010)}}catch(e){}}
+function duck(v,t,hold){if(!DUCK||!AC)return;try{const n=AC.currentTime+(t||0),g=DUCK.gain;if(n<HOLDT)return;g.cancelScheduledValues(n);g.setTargetAtTime(v,n,.012);g.setTargetAtTime(1,n+hold,.28)}catch(e){}}
 const MIX={lobby:{D:.95,B:1,K:1,M:.85,lp:15000,v:1},play:{D:.62,B:.85,K:.16,M:0,lp:2600,v:.62},judge:{D:.22,B:.62,K:0,M:0,lp:900,v:.62},won:{D:.95,B:1,K:.35,M:0,lp:9000,v:.7},end:{D:.9,B:1,K:1,M:.5,lp:15000,v:.72}};
 function musicPhase(){if(M){const d=M.st;if(!d||d.ph==="lobby")return M.role==="host"||!d?"lobby":null;if(M.role!=="host")return null;return d.ph==="write"?"play":d.ph}
   if(!S||S.screen==="setup"||S.screen==="rules")return "lobby";return S.screen==="reveal"||S.screen==="pick"?"judge":S.screen==="won"?"won":S.screen==="end"?"end":"play"}
@@ -4595,9 +4649,9 @@ function mixTo(ph,sec){const R=MUS_RUN;if(!R||!R.g||!AC)return;const m=MIX[ph]||
 const DYING=new Set(),killRun=R=>{DYING.delete(R);try{(R.src||[]).forEach(s=>{try{s.stop()}catch(e){}});R.run.disconnect()}catch(e){}};
 function lobbyLoopStart(){if(MUS_RUN)return;const a=ac();if(!a||!STEMS)return;[...DYING].forEach(killRun);try{
   if(!DUCK){DUCK=a.createGain();MLP=a.createBiquadFilter();MLP.type="lowpass";MLP.Q.value=.5;MLP.frequency.value=15000;MLP.connect(DUCK);DUCK.connect(MUSB);MUSB.gain.value=.40}roomBoot(a);
-  const run=a.createGain();run.gain.value=0;run.connect(MLP);const g={},src=[],t=a.currentTime+.06;for(const k of "DBKM"){const s=a.createBufferSource();s.buffer=STEMS.b[k];s.loop=true;s.loopEnd=STEMS.len;g[k]=a.createGain();g[k].gain.value=0;s.connect(g[k]);g[k].connect(run);if(k==="K"||k==="M"){if(DUBIN){const d=a.createGain();d.gain.value=k==="M"?.30:.16;g[k].connect(d);d.connect(DUBIN)}if(RVB){const r=a.createGain();r.gain.value=.10;g[k].connect(r);r.connect(RVB)}}s.start(t);src.push(s)}
-  MUS_RUN={run,g,src,t0:t,k:"session"};mixTo(musicPhase()||"lobby",2.4)}catch(e){MUS_RUN=null}}
-function lobbyLoopStop(now){const R=MUS_RUN;if(!R)return;MUS_RUN=null;try{const n=AC.currentTime;R.run.gain.cancelScheduledValues(n);R.run.gain.setTargetAtTime(0,n,now?.02:.22);(R.src||[]).forEach(s=>s.stop(n+(now?.1:1.2)));DYING.add(R);setTimeout(()=>killRun(R),1500)}catch(e){}}
+  const run=a.createGain();run.gain.value=0;run.connect(MLP);const snd=a.createGain();snd.gain.value=a.currentTime<HOLDT?0:1;if(a.currentTime<HOLDT)snd.gain.setValueAtTime(1,HOLDT);const sndR=a.createGain();if(DUBIN)snd.connect(DUBIN);if(RVB)sndR.connect(RVB);const g={},src=[],t=a.currentTime+.06;for(const k of "DBKM"){const s=a.createBufferSource();s.buffer=STEMS.b[k];s.loop=true;s.loopEnd=STEMS.len;g[k]=a.createGain();g[k].gain.value=0;s.connect(g[k]);g[k].connect(run);if(k==="K"||k==="M"){if(DUBIN){const d=a.createGain();d.gain.value=k==="M"?.30:.16;g[k].connect(d);d.connect(snd)}if(RVB){const r=a.createGain();r.gain.value=.10;g[k].connect(r);r.connect(sndR)}}s.start(t);src.push(s)}
+  MUS_RUN={run,snd,sndR,g,src,t0:t,k:"session"};mixTo(musicPhase()||"lobby",2.4)}catch(e){MUS_RUN=null}}
+function lobbyLoopStop(now){const R=MUS_RUN;if(!R)return;MUS_RUN=null;try{const n=AC.currentTime;R.run.gain.cancelScheduledValues(n);R.run.gain.setTargetAtTime(0,n,now?.02:.22);for(const x of [R.snd,R.sndR])if(x){x.gain.cancelScheduledValues(n);x.gain.setTargetAtTime(0,n,now?.02:.15)}(R.src||[]).forEach(s=>s.stop(n+(now?.1:1.2)));DYING.add(R);setTimeout(()=>killRun(R),1500)}catch(e){}}
 function syncLobbyMusic(){const ph=musicPhase();if(ph&&lobbyMusicOn()&&!muted()&&!(typeof document!=="undefined"&&document.hidden)){if(AC&&!MUS_RUN)lobbyLoopStart();if(MUS_RUN)mixTo(ph)}else lobbyLoopStop()}
 try{document.addEventListener("visibilitychange",()=>syncLobbyMusic());window.addEventListener("pointerup",()=>setTimeout(()=>{if(!MUS_RUN)syncLobbyMusic()},60),{passive:true})}catch(e){}
 // lights breathe with the riddim: a soft pulse on beat three
@@ -4629,6 +4683,12 @@ const AVI=[
  ()=>`<path d="M17 9c-2-2 2-3 0-6M24 8c-2-2 2-3 0-6M31 9c-2-2 2-3 0-6" stroke="#fff" stroke-width="2.200" stroke-linecap="round" fill="none"/><g stroke="#0b0d0b" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round"><path d="M9 25H5c-2 0-2 6 1 6h4M39 25h4c2 0 2 6-1 6h-4" fill="none" stroke-width="3.400"/><path d="M8 23h32c1 12-3 20-9 20H17c-6 0-10-8-9-20z" fill="#33363d"/><path d="M9 19c3-6 9-7 15-7s12 1 15 7z" fill="#4a4e57" transform="rotate(-7 24 19)"/><path d="M21 10h6v3h-6z" fill="#33363d" transform="rotate(-7 24 19)"/><path d="M8 24c2-4 6-3 8-2 3-2 6-1 8 0 3-2 6-1 8 0 3-1 6 0 8 2z" fill="#f3d9b0"/></g><g fill="#8a2417"><circle cx="14" cy="23" r="1.300"/><circle cx="21" cy="22.600" r="1.300"/><circle cx="28" cy="22.800" r="1.300"/><circle cx="35" cy="23" r="1.300"/></g><path d="M13 30c0 4 2 7 4 9" stroke="#80858f" stroke-width="2.600" stroke-linecap="round" fill="none"/>`,
  // bun an cheese: two slices of spiced bun, one thick slab of the orange cheese
  ()=>`<g stroke="#0b0d0b" stroke-width="1.800" stroke-linejoin="round"><path d="M7 31h34v5c0 3-2 5-5 5H12c-3 0-5-2-5-5z" fill="#8a4319"/><path d="M4 25h40l-2 7H6z" fill="#ff9d1c"/><path d="M7 25v-6c0-7 7-10 17-10s17 3 17 10v6z" fill="#a4531f"/></g><path d="M12 18c1-3 4-5 8-5.500" stroke="#e0a06a" stroke-width="2.600" stroke-linecap="round" fill="none"/><g fill="#3b1405"><circle cx="17" cy="20" r="1.500"/><circle cx="24" cy="16" r="1.500"/><circle cx="31" cy="20" r="1.500"/><circle cx="35" cy="15.500" r="1.300"/><circle cx="15" cy="36" r="1.400"/><circle cx="24" cy="37" r="1.400"/><circle cx="33" cy="35.500" r="1.400"/></g><g fill="#e3262b"><circle cx="28" cy="21.500" r="1.400"/><circle cx="20" cy="35.300" r="1.300"/></g><path d="M9 27.500h9" stroke="#ffd08a" stroke-width="1.800" stroke-linecap="round"/>`];
+
+/* ---- props.js ---- */
+/* What's on the table: a domino game half played, a Bruk Back lager and, where there's room, a dark stout. Our own labels, our own drawing.
+   Set dressing only: it sits at the edges, dimmer than any card, and leaves when the Replies come up. */
+const PROPS_HTML=`<svg class="pbeer" viewBox="0 0 120 350"><ellipse cx="60" cy="330" rx="62" ry="15" fill="#000" opacity=".42"/><ellipse cx="66" cy="333" rx="54" ry="12" fill="none" stroke="#ffe9c0" stroke-width="2.500" opacity=".28"/><path id="b" d="M46 22h28v54c0 26 24 34 24 74v160c0 12-6 18-16 18H38c-10 0-16-6-16-18V150c0-40 24-48 24-74z" fill="#8a4a14" stroke="#0b0d0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 80c-1 26-22 40-23 72v156" stroke="#ffc36b" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"/><path d="M94 150v158c0 9-3 15-10 16" stroke="#3a1a04" stroke-width="8" fill="none" opacity=".55"/><rect x="43" y="12" width="34" height="17" rx="4" fill="#ffd21a" stroke="#0b0d0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 14v13M57 14v13M64 14v13M71 14v13" stroke="#0b0d0b" stroke-width="1.500" opacity=".5"/><path d="M46 48h28v18H46z" fill="#ffd21a" stroke="#0b0d0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 166c25 8 51 8 76 0v114c-25 8-51 8-76 0z" fill="#f3e6c4" stroke="#0b0d0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 250c25 8 51 8 76 0v30c-25 8-51 8-76 0z" fill="#0f6e36" stroke="#0b0d0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g fill="#7a1f12" stroke="none" font-weight="900" class="pl" text-anchor="middle" font-size="21"><text x="60" y="202" textLength="62" lengthAdjust="spacingAndGlyphs">BRUK</text><text x="60" y="224" textLength="62" lengthAdjust="spacingAndGlyphs">BACK</text></g><path d="M30 233q7-7 12 0t12 0q3-9 10-4t9 4 8-3 9 3" fill="none" stroke="#c98a1c" stroke-width="3.500" stroke-linecap="round"/><text x="60" y="272" font-size="11" fill="#f3e6c4" class="pl" text-anchor="middle" letter-spacing="1">LAGER</text><g fill="#eaf7ff" opacity=".65"><circle cx="32" cy="140" r="2.600"/><circle cx="88" cy="128" r="2"/><circle cx="84" cy="136" r="3"/><circle cx="30" cy="300" r="2.400"/><circle cx="90" cy="306" r="2.800"/></g></svg><svg class="pstout" viewBox="0 0 120 350"><ellipse cx="60" cy="330" rx="62" ry="15" fill="#000" opacity=".42"/><ellipse cx="66" cy="333" rx="54" ry="12" fill="none" stroke="#ffe9c0" stroke-width="2.500" opacity=".28"/><path id="s" d="M46 22h28v54c0 26 24 34 24 74v160c0 12-6 18-16 18H38c-10 0-16-6-16-18V150c0-40 24-48 24-74z" fill="#1d1a1c" stroke="#0b0d0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 80c-1 26-22 40-23 72v156" stroke="#8c7d86" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"/><path d="M94 150v158c0 9-3 15-10 16" stroke="#000" stroke-width="8" fill="none" opacity=".55"/><rect x="43" y="12" width="34" height="17" rx="4" fill="#c9b27a" stroke="#0b0d0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 14v13M57 14v13M64 14v13M71 14v13" stroke="#0b0d0b" stroke-width="1.500" opacity=".5"/><path d="M46 48h28v18H46z" fill="#c9b27a" stroke="#0b0d0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 176c25 8 51 8 76 0v98c-25 8-51 8-76 0z" fill="#3b1a4a" stroke="#0b0d0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 184c25 8 51 8 76 0M22 266c25 8 51 8 76 0" stroke="#e9c86a" stroke-width="3" fill="none"/><circle cx="60" cy="230" r="27" fill="#f3dfa0" stroke="#0b0d0b" stroke-width="2.500"/><path d="M46 250v-20c0-9 6-15 14-15s14 6 14 15v20l-5-4-4 4-5-4-5 4-4-4z" fill="#fff" stroke="#0b0d0b" stroke-width="2.500" stroke-linejoin="round"/><circle cx="55" cy="230" r="2.600" fill="#0b0d0b"/><circle cx="65" cy="230" r="2.600" fill="#0b0d0b"/><ellipse cx="60" cy="238" rx="3" ry="3.600" fill="#0b0d0b"/><g fill="#eaf7ff" opacity=".65"><circle cx="32" cy="140" r="2.600"/><circle cx="88" cy="128" r="2"/><circle cx="84" cy="136" r="3"/><circle cx="30" cy="300" r="2.400"/><circle cx="90" cy="306" r="2.800"/></g></svg><svg class="pdom" viewBox="0 0 200 150"><g transform="translate(0 8) scale(1 .74)"><g transform="translate(26 150) rotate(90)"><rect x="-14" y="-24" width="30" height="54" rx="5" fill="#000" opacity=".4"/><rect x="-15" y="-28" width="30" height="58" rx="5" fill="#b9a888" stroke="#0b0d0b" stroke-width="2"/><rect x="-15" y="-30" width="30" height="57" rx="5" fill="#f7eedb" stroke="#0b0d0b" stroke-width="2"/><path d="M-10 -1.500h20" stroke="#0b0d0b" stroke-width="1.600"/><g fill="#17130f"><circle cx="-7" cy="-23" r="2.700"/><circle cx="7" cy="-9" r="2.700"/><circle cx="-7" cy="-9" r="2.700"/><circle cx="7" cy="-23" r="2.700"/><circle cx="-7" cy="6" r="2.700"/><circle cx="-7" cy="13" r="2.700"/><circle cx="-7" cy="20" r="2.700"/><circle cx="7" cy="6" r="2.700"/><circle cx="7" cy="13" r="2.700"/><circle cx="7" cy="20" r="2.700"/></g></g><g transform="translate(86 150) rotate(90)"><rect x="-14" y="-24" width="30" height="54" rx="5" fill="#000" opacity=".4"/><rect x="-15" y="-28" width="30" height="58" rx="5" fill="#b9a888" stroke="#0b0d0b" stroke-width="2"/><rect x="-15" y="-30" width="30" height="57" rx="5" fill="#f7eedb" stroke="#0b0d0b" stroke-width="2"/><path d="M-10 -1.500h20" stroke="#0b0d0b" stroke-width="1.600"/><g fill="#17130f"><circle cx="0" cy="-16" r="2.700"/><circle cx="-7" cy="6" r="2.700"/><circle cx="7" cy="20" r="2.700"/><circle cx="-7" cy="20" r="2.700"/><circle cx="7" cy="6" r="2.700"/></g></g><g transform="translate(132 134) rotate(0)"><rect x="-14" y="-24" width="30" height="54" rx="5" fill="#000" opacity=".4"/><rect x="-15" y="-28" width="30" height="58" rx="5" fill="#b9a888" stroke="#0b0d0b" stroke-width="2"/><rect x="-15" y="-30" width="30" height="57" rx="5" fill="#f7eedb" stroke="#0b0d0b" stroke-width="2"/><path d="M-10 -1.500h20" stroke="#0b0d0b" stroke-width="1.600"/><g fill="#17130f"><circle cx="0" cy="-16" r="2.700"/><circle cx="0" cy="13" r="2.700"/></g></g><g transform="translate(132 75) rotate(0)"><rect x="-14" y="-24" width="30" height="54" rx="5" fill="#000" opacity=".4"/><rect x="-15" y="-28" width="30" height="58" rx="5" fill="#b9a888" stroke="#0b0d0b" stroke-width="2"/><rect x="-15" y="-30" width="30" height="57" rx="5" fill="#f7eedb" stroke="#0b0d0b" stroke-width="2"/><path d="M-10 -1.500h20" stroke="#0b0d0b" stroke-width="1.600"/><g fill="#17130f"><circle cx="-7" cy="-23" r="2.700"/><circle cx="7" cy="-9" r="2.700"/><circle cx="-7" cy="-9" r="2.700"/><circle cx="7" cy="-23" r="2.700"/><circle cx="0" cy="-16" r="2.700"/><circle cx="0" cy="13" r="2.700"/></g></g><g transform="translate(150 28) rotate(90)"><rect x="-14" y="-24" width="30" height="54" rx="5" fill="#000" opacity=".4"/><rect x="-15" y="-28" width="30" height="58" rx="5" fill="#b9a888" stroke="#0b0d0b" stroke-width="2"/><rect x="-15" y="-30" width="30" height="57" rx="5" fill="#f7eedb" stroke="#0b0d0b" stroke-width="2"/><path d="M-10 -1.500h20" stroke="#0b0d0b" stroke-width="1.600"/><g fill="#17130f"><circle cx="-7" cy="-23" r="2.700"/><circle cx="7" cy="-9" r="2.700"/><circle cx="-7" cy="6" r="2.700"/><circle cx="7" cy="20" r="2.700"/><circle cx="-7" cy="20" r="2.700"/><circle cx="7" cy="6" r="2.700"/><circle cx="0" cy="13" r="2.700"/></g></g><g transform="translate(64 56) rotate(34)"><rect x="-14" y="-24" width="30" height="54" rx="5" fill="#000" opacity=".4"/><rect x="-15" y="-28" width="30" height="58" rx="5" fill="#b9a888" stroke="#0b0d0b" stroke-width="2"/><rect x="-15" y="-30" width="30" height="57" rx="5" fill="#f7eedb" stroke="#0b0d0b" stroke-width="2"/><path d="M-10 -1.500h20" stroke="#0b0d0b" stroke-width="1.600"/><g fill="#17130f"><circle cx="-7" cy="-23" r="2.700"/><circle cx="0" cy="-16" r="2.700"/><circle cx="7" cy="-9" r="2.700"/></g></g></g></svg>`;
+try{const e=document.createElement("div");e.id="props";e.setAttribute("aria-hidden","true");e.innerHTML=PROPS_HTML;document.body.insertBefore(e,document.getElementById("app"))}catch(e){}
 
 /* ---- session.js ---- */
 /* ===== Session build: faces, the seat rail, the flip, the win, the podium. ===== */
@@ -4685,10 +4745,20 @@ function vHand(){const R=S.R,a=actor(R.order[R.cur]);const picks=ui.sel.map(i=>a
   return `${top(esc(a.name))}${railBar(S.round,S.total)}${oneRail()}<div class="stage handstage${ready?" rdy":""}">${ui.t0?clockHTML(ui.t0+TURN_MS,TURN_MS):""}
   <div class="table"><div class="card ${ui.sel.length?"combo":"chat"}${fillPop(ui.sel.join())}" data-qcard>${ui.sel.length?compose(R.chat,picks):chatHTML(R.chat)}<span class="tag">Chat</span>${R.need>1?'<span class="ico">Pick 2</span>':""}${rvAfford(R.chat,"Chat")}</div>${pileZone(R.subs.length,R.pile,subLands(R.subs))}</div>
   <div class="hintgap">${SR(handHint(R.need,ui.sel.length,S.tie?"":esc(S.players[R.selector].name)))}</div>
-  ${handHTML(a.hand.map(c=>c),ui.sel,R.need,"data-card")}</div>
+  ${handHTML(a.hand.map(c=>c),ui.sel,R.need,"data-card",thrOf(ui,oneThr()))}</div>
   <div class="bar"><button class="btn${ready?" gold":""}" id="play" ${ready?"":"disabled"}>Play it</button></div>`}
 const handHint=(n,k,who)=>(who&&k===0?who+" is the Selecta. ":"")+(n>1?(k===0?`Pick ${n} in order.`:k<n?"Now the second one.":"Play it, or tap a card to change it."):k?"Play it, or flick it up to the pile.":who?"Tap a Reply.":"Tap a Reply, or flick it up to the pile.");
-function handHTML(texts,sel,need,attr){return `<div class="hand deal" style="--n:${texts.length}">${texts.map((t,i)=>{const k=sel.indexOf(i);return `<button class="card reply ${k>-1?"sel":""}" ${attr}="${i}" aria-pressed="${k>-1}" style="--i:${i};animation-delay:${140+i*62}ms"><span class="atext">${esc(rvDisp(t,"Reply"))}</span><span class="tag">Reply</span>${k>-1&&need>1?`<span class="num">${k+1}</span>`:""}${rvAfford(t,"Reply")}</button>`}).join("")}</div>`}
+/* thrown cards: which ones, for this hand only. A play the table refused brings them back, with "Play that again" on screen */
+const oneThr=()=>S?"o"+S.round+":"+(S.tie?"t":"")+S.R.cur:"",manyThr=(d,u)=>"m"+d.ep+":"+d.r+":"+(d.rs|0)+":"+(u.tries|0),thrOf=(u,k)=>u&&u.thrK===k?u.thr:[];
+/* the card in the hand is the card that flies: its place in the hand closes up while it is in the air */
+function leaveHand(el){try{if(!el||el._gone||!el.parentElement||!el.closest(".hand"))return;el._gone=1;const h=el.parentElement,w=el.offsetWidth,m=parseFloat(getComputedStyle(el).marginLeft)||0;
+  const g=document.createElement("span");g.className="hgap";g.setAttribute("aria-hidden","true");g.style.cssText="flex:0 0 "+w+"px;margin:0 "+m+"px";h.insertBefore(g,el);el.style.cssText+=";position:absolute!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important";el.tabIndex=-1;
+  if(dragRM()){g.remove();arc(h);return}
+  const t0=performance.now(),D=340;const step=t=>{const e=Math.min(1,(t-t0)/D),k=1-Math.pow(1-e,3);if(!g.isConnected)return;g.style.flexBasis=(w*(1-k)).toFixed(1)+"px";g.style.margin="0 "+(m*(1-k)).toFixed(1)+"px";arc(h);if(e<1)requestAnimationFrame(step);else{g.remove();arc(h)}};requestAnimationFrame(step)}catch(e){}}
+function threw(u,k,i,b,r,attr,blank){if(blank)return;const was=thrOf(u,k);u.thr=was.includes(i)?was:was.concat(i);u.thrK=k;
+  const ord=u.thr.concat(u.sel.filter(x=>!u.thr.includes(x)));u.sel.splice(0,u.sel.length,...ord);leaveHand(b);
+  if(r===2)app.querySelectorAll(".hand ["+attr+"].sel").forEach(e=>{const x=+e.getAttribute(attr);if(e!==b&&u.sel.includes(x)){const q=dropXY;tossCard(e,{x:0,y:0,vx:0,vy:-1.1,rot:0},null);dropXY=q;leaveHand(e)}})}
+function handHTML(texts,sel,need,attr,thr){thr=thr||[];return `<div class="hand deal" style="--n:${texts.length}">${texts.map((t,i)=>{if(thr.includes(i))return "";const k=sel.indexOf(i);return `<button class="card reply ${k>-1?"sel":""}" ${attr}="${i}" aria-pressed="${k>-1}" style="--i:${i};animation-delay:${140+i*62}ms"><span class="atext">${esc(rvDisp(t,"Reply"))}</span><span class="tag">Reply</span>${k>-1&&need>1?`<span class="num">${k+1}</span>`:""}${rvAfford(t,"Reply")}</button>`}).join("")}</div>`}
 function vToSel(){const R=S.R;const tb=S.tie||R.everybody;const name=tb?"Everybody":esc(S.players[R.selector].name);
   return `${top(S.tie?"Tiebreak":progress())}${railBar(S.round,S.total)}${oneRail()}<div class="handoff passer allhere"><div class="allin1">All in</div>${tb?"":passArt(R.order[R.order.length-1],R.selector,1)}<div class="who">${name}</div>${SR("Pass the phone. Read each Reply out.")}<div class="riffle">${pileHTML(R.subs.length,R.pile,subLands(R.subs))}</div>${tnoteHTML()}</div>
   <div class="bar"><button class="btn gold" id="next">Reveal</button></div>`}
@@ -4743,7 +4813,7 @@ function vWon(){const R=S.R,w=R.subs[R.win],a=actor(w.p);
     rest:rest.length?`<div class="list rlist">${rest.map(x=>`<div class="mini">${av(x.p,"sm")}<span>${esc(x.texts.map(t=>rvDisp(t,"Reply")).join(" / "))}<small>${esc(actor(x.p).name)}</small></span></div>`).join("")}</div>`:""})}
   <div class="bar"><button class="btn" id="next">${S.tie||(S.total>0&&S.round+1>=S.total)?"Final scores":"Next round"}</button></div>`}
 function winShow(seat,name){try{ /* sting on the pick, stamp on the drum, then the point flies up to their seat */
-  const g=tableGain(),n=pick3(3);SX("win"+n,{gain:.95*g,dub:.30,rev:.22,duck:.16,hold:2,tag:"win"});SX("stamp",{gain:.55*g,t:.70,tag:"stamp"});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
+  const g=tableGain(),n=pick3(3);if(SX("win"+n,{gain:.95*g,dub:.12,rev:.22,tag:"win"}))songHold(SFXB["win"+n].duration*.92+.25);SX("stamp",{gain:.55*g,t:.70,tag:"stamp"});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
   if(dragRM())return;const pt=app.querySelector('.rail [data-seat="'+seat+'"] .pts');const v=pt?+pt.textContent:0;if(pt)pt.textContent=Math.max(0,v-1);
   setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const s=app.querySelector("[data-stamp]"),m=s&&midOf(s);if(m){FX.dust(m[0],m[1]+m[3]*.4,18,m[2]);FX.ring(m[0],m[1],m[2]*.6,"#ffe07a",.55);FX.pop(m[0],m[1]+20,32);if(M&&seat===myPid){const W=window.innerWidth,H=window.innerHeight;setTimeout(()=>{FX.pop(0,H*.8,26,1.2);FX.pop(W,H*.8,26,1.2)},260)}}SCN.beat(1);buzz([22,30,40]);},700);
   setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const a=app.querySelector("[data-wincard]"),b=app.querySelector('.rail [data-seat="'+seat+'"]'),x=a&&midOf(a),y=b&&midOf(b);const land=()=>{if(document.body.dataset.ph!=="won")return;const p=app.querySelector('.rail [data-seat="'+seat+'"] .pts');if(p)p.textContent=v;const q=app.querySelector('.rail [data-seat="'+seat+'"]');if(q)q.classList.add("scored");SX("point",{gain:.9*g});buzz(12);if(y)FX.sparks(y[0],y[1],18,"#FED100",.6)};if(x&&y)FX.comet([x[0],x[1]-x[3]*.2],[y[0],y[1]],640,land);else land()},1450)}catch(e){}}
@@ -4792,7 +4862,7 @@ function vMPlay(d){
   return `${mTop(prog)}<div class="stage handstage${ready?" rdy":""}">${M.tb?clockHTML(M.tb,TURN_MS):""}${rsNote}
   <div class="table"><div class="card ${u.sel.length?"combo":"chat"}${fillPop("m"+d.r+u.sel.join())}" data-mq>${u.sel.length?compose(chat,picks):chatHTML(chat)}<span class="tag">Chat</span>${d.n>1?'<span class="ico">Pick 2</span>':""}</div>${pile}</div>
   <div class="hintgap">${(M.ui.sent&&M.ui.sent.r===d.r)?'<b class="oops">Play that again</b>':SR(handHint(d.n,u.sel.length,esc(nameOf(d,d.sel))))}</div>
-  ${handHTML(hand.map(c=>RP[c]||""),u.sel,d.n,"data-mcard")}${quiet}</div>
+  ${handHTML(hand.map(c=>RP[c]||""),u.sel,d.n,"data-mcard",thrOf(u,manyThr(d,u)))}${quiet}</div>
   <div class="bar">${leaveCtl()}${hostCtl}<button class="btn${ready?" gold":""}" id="mplay" ${ready?"":"disabled"}>Play it</button></div>`}
 function selRev(d){const n=d.sb.length;if(d.sel===myPid)return {i:M.ui.rev|0,ko:[],pd:-1,fl:M.ui.fl||[]};
   const p=(M.peers||[]).find(x=>x.presence&&x.presence.pid===d.sel&&x.presence.code===M.code),v=p&&p.presence.rev;if(!(v&&v.r===d.r&&v.ep===d.ep))return {i:0,ko:[],pd:-1,fl:[],none:1};
@@ -4829,7 +4899,7 @@ function flyPicks(q,go){const st=app.querySelector(".handstage");if(st){if(st.da
   flyPicks1(q,go)}
 function flyPicks1(q,go){const els=[...app.querySelectorAll(q)];if(dragRM()||!els.length||typeof els[0].getBoundingClientRect!=="function"){go();return}
   const pile=app.querySelector(".pile"),pr=pile&&pile.getBoundingClientRect(),W=pr&&pr.width;els.slice(0,2).forEach((el,k)=>{const r=el.getBoundingClientRect();if(!r.width)return;const side=(r.left+r.width/2)<window.innerWidth/2?-1:1;
-    const land=W?tossLand(pr,r.left+r.width/2,pr.top+pr.height*.52,side*.35,0,side*3,{hole:chatHole(),pw:pcW(pile)}):null;if(!k)dropXY=land;tossCard(el,{x:0,y:0,vx:side*.12,vy:-1.1,rot:0},land)});go()}
+    const land=W?tossLand(pr,r.left+r.width/2,pr.top+pr.height*.52,side*.35,0,side*3,{hole:chatHole(),pw:pcW(pile)}):null;if(!k)dropXY=land;tossCard(el,{x:0,y:0,vx:side*.12,vy:-1.1,rot:0},land);leaveHand(el)});go()}
 function landFx(x,y){SX("land"+pick3(3),{gain:.9});FX.dust(x,y+34,14,58);SCN.beat(.45);buzz(14)}
 /* the hand is an arc: the card in the middle stands up, the rest lean away */
 function arc(h){const kids=[...h.children],wide=window.innerWidth>=900,m=h.scrollLeft+h.clientWidth/2;kids.forEach((c,k)=>{const w=c.offsetWidth;if(!w)return;const d=wide?k-(kids.length-1)/2:Math.max(-2.4,Math.min(2.4,(c.offsetLeft+w/2-m)/w));c.style.setProperty("--ar",(d*(wide?2.1:3.6)).toFixed(2)+"deg");c.style.setProperty("--ay",(d*d*(wide?2.3:8)).toFixed(1)+"px")})}
@@ -4870,7 +4940,7 @@ function flightClone(el){
   cl.style.cssText="position:absolute;left:0;top:0;width:"+w+"px;height:"+h+"px;margin:0;transform:none;transition:none;animation:none;padding:"+cs.padding+";line-height:"+cs.lineHeight+";font-size:"+cs.fontSize;
   wr.appendChild(cl);document.body.appendChild(wr);
   const at={rotate:ar,scale:String(sc)},no={rotate:"0deg",scale:"1"};if(wr.animate)wr.animate([at,no],{duration:170,easing:"cubic-bezier(.2,.8,.3,1)",fill:"forwards"});
-  el.style.opacity="0";cl.remove=()=>{wr.remove();setTimeout(()=>{el.style.opacity=""},document.contains(el)?0:60)};
+  el.style.opacity="0";cl.remove=()=>{wr.remove();if(!el._gone)el.style.opacity=""};
   return {cl,r,el,back:()=>{if(wr.animate)wr.animate([no,at],{duration:240,easing:"ease-out",fill:"forwards"})}}}
 /* Mouse: pick it up in any direction. Finger: anything that is more up than across; straight across still browses the hand. */
 const dragStart=(t,dx,dy)=>t==="mouse"?Math.hypot(dx,dy)>8:dy<0?-dy>9&&-dy>Math.abs(dx)*.6:dy>12&&dy>Math.abs(dx)*1.2;
