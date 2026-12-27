@@ -1416,6 +1416,24 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 #turn svg{width:110px;height:110px;fill:none;stroke:#fed100;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;animation:turnme 2.4s cubic-bezier(.5,0,.2,1) infinite}
 @keyframes turnme{0%,18%{transform:rotate(90deg)}55%,85%{transform:rotate(0)}100%{transform:rotate(90deg);}}
 @media (prefers-reduced-motion:reduce){#turn svg{animation:none}}
+/* the other Replies under the winner: whole rows only, an arrow when there are more */
+.wonstage .rlist{scroll-snap-type:y mandatory;align-content:start}.wonstage .rlist .mini{scroll-snap-align:start;flex:none}
+.wonstage.tight .rlist{gap:5px}.wonstage.tight .rlist .mini{padding:6px 11px;gap:10px;font-size:14px;line-height:1.2;border-radius:13px}.wonstage.tight .rlist .mini small{display:none}
+.wonstage.more::after{content:"";flex:none;width:11px;height:11px;margin:-8px auto 0;border:solid var(--gold);border-width:0 3px 3px 0;border-radius:2px;transform:rotate(45deg);animation:morebob 1.2s ease-in-out infinite;transition:opacity .2s}.wonstage.more.ended::after{opacity:0}
+@keyframes morebob{50%{translate:0 4px}}@media (prefers-reduced-motion:reduce){.wonstage.more::after{animation:none}}
+@media (min-width:900px){.wonstage.more::after{position:absolute;left:auto;right:calc(50% - 300px);bottom:-2px;margin:0}}
+/* your icon, and the ten to choose from */
+.facebtn{position:relative;display:inline-grid;place-items:center;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;flex:none;min-width:44px;min-height:44px;transition:transform .12s}.facebtn:active{transform:scale(.93)}
+.facebtn:focus-visible{outline:3px solid #fff;outline-offset:5px}.fpip{position:absolute;right:-5px;bottom:-5px;width:23px;height:23px;border-radius:50%;background:var(--gold);color:#0b0d0b;display:grid;place-items:center;box-shadow:0 0 0 2.5px #0b0d0b}.fpip svg{width:14px;height:14px}
+.row.seat .fpip{width:18px;height:18px;right:-1px;bottom:-1px}.row.seat .fpip svg{width:11px;height:11px}
+.facesheet{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(6,4,10,.72);animation:fsin .18s both}.facesheet.bye{opacity:0;transition:opacity .2s;pointer-events:none}@keyframes fsin{from{opacity:0}}
+.facegrid{display:grid;grid-template-columns:repeat(5,auto);gap:clamp(12px,4vw,24px) clamp(9px,3vw,24px);justify-content:center}
+.facegrid button{position:relative;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;animation:fpop .34s calc(var(--i)*22ms) var(--back) both}@keyframes fpop{from{transform:scale(.3);opacity:0}}
+.facegrid .av.big{width:min(15.4vw,92px);height:min(15.4vw,92px);transition:transform .15s,filter .2s,opacity .2s}.facegrid button:active .av{transform:scale(.92)}
+.facegrid .mine .av{box-shadow:0 0 0 3px #0b0d0b,0 0 0 7px var(--gold),0 8px 20px rgba(0,0,0,.5);transform:scale(1.07)}.facegrid .took{cursor:default}.facegrid .took .av{filter:grayscale(1) brightness(.5);opacity:.55}
+.facegrid .took::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#f6efdc;opacity:.75;transform:rotate(-45deg)}
+.facegrid .wait .av{animation:think .5s ease-in-out infinite}.facegrid .no{animation:fno .32s both}@keyframes fno{25%{translate:-6px 0}50%{translate:5px 0}75%{translate:-3px 0}}
+.facegrid button:focus-visible{outline:3px solid #fff;outline-offset:9px}@media (prefers-reduced-motion:reduce){.facegrid button,.facesheet,.facegrid .wait .av{animation:none}}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(22.6*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -1650,7 +1668,7 @@ const saved = store.get('cg-setup',{names:["","",""],mode:"yaad",hand:7,laps:2})
 if(Array.isArray(saved.names)&&[["Nick","Shann","Marlon","Kemar"],["Nick","Shann","Marlon"]].some(d=>d.join("|")===saved.names.join("|")))saved.names=["","",""];
 function seatNames(names){const typed=new Set(names.map(n=>String(n||"").trim().toLowerCase()).filter(Boolean));
   
-  return names.map((n,i)=>{const w=ICON_NAMES[i%10];return String(n||"").trim()||(typed.has(w.toLowerCase())?w+" 2":w)})}
+  return names.map((n,i)=>{const w=ICON_NAMES[faceRow()[i%10]];return String(n||"").trim()||(typed.has(w.toLowerCase())?w+" 2":w)})}
 let nkOpen=-1;
 let S = null;
 let setup = Object.assign({names:[],mode:"yaad",hand:10,laps:2,rounds:10,heat:"mixed",play:"one",me:"",timer:true,wild:2,wildInf:false,roundsInf:false,clockSec:60},saved);
@@ -2044,7 +2062,7 @@ function vSetup(){
   ${setup.play==="many"?vManySetup():`
   <div class="panel"><h2 style="margin-top:0">Who's playing</h2>
     <p class="note" style="margin:-4px 0 8px">Type a name, or leave it blank and play as the name shown. Tap Names to pick one.</p>
-    <div class="names">${(()=>{const auto=seatNames(setup.names);return setup.names.map((n,i)=>`<div class="row seat">${av(i)}<input type="text" id="n${i}" value="${esc(n)}" placeholder="${esc(auto[i])}" maxlength="16" aria-label="Seat ${i+1} name. Blank plays as ${esc(auto[i])}"><button class="x" data-del="${i}" aria-label="Remove seat ${i+1}">×</button></div>`).join("")})()}</div>
+    <div class="names">${(()=>{const auto=seatNames(setup.names);return setup.names.map((n,i)=>`<div class="row seat">${faceBtn(av(i),i)}<input type="text" id="n${i}" value="${esc(n)}" placeholder="${esc(auto[i])}" maxlength="16" aria-label="Seat ${i+1} name. Blank plays as ${esc(auto[i])}"><button class="x" data-del="${i}" aria-label="Remove seat ${i+1}">×</button></div>`).join("")})()}</div>
     <div class="row" style="margin-top:8px"><button class="btn small ghost" id="add" ${setup.names.length>=10?"disabled":""}>Add player</button><span class="note">3 to 10 players</span></div>
   </div>
   <div class="panel">${gsetRow(gsetSummary(true))}${gsetOpen?`<div class="gbody" id="gbody">
@@ -2356,7 +2374,7 @@ function bind0(){
   const on=(id,f)=>{const el=document.getElementById(id);if(el)el.onclick=f};
   if(!S||S.screen==="setup"){
     setup.names.forEach((n,i)=>{const el=document.getElementById("n"+i);if(el)el.oninput=()=>{setup.names[i]=el.value;store.set('cg-setup',setup);const auto=seatNames(setup.names);setup.names.forEach((x,j)=>{const f=document.getElementById("n"+j);if(f)f.placeholder=auto[j]})}});
-    app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{setup.names.splice(+b.dataset.del,1);nkOpen=-1;store.set('cg-setup',setup);render()});
+    app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{{const r=faceRow().slice();r.push(...r.splice(+b.dataset.del,1));setup.faces=r}setup.names.splice(+b.dataset.del,1);nkOpen=-1;store.set('cg-setup',setup);render()});
     app.querySelectorAll("[data-nk]").forEach(b=>b.onclick=()=>{const i=+b.dataset.nk;nkOpen=nkOpen===i?-1:i;render()});
     app.querySelectorAll("[data-nkp]").forEach(b=>b.onclick=()=>{if(nkOpen<0)return;setup.names[nkOpen]=b.dataset.nkp;nkOpen=-1;store.set('cg-setup',setup);buzz(8);render()});
     on("add",()=>{setup.names.push("");render();document.getElementById("n"+(setup.names.length-1))?.focus()});
@@ -3631,7 +3649,7 @@ function hchat(){if(!H.cdeck.length)H.cdeck=freshFirst(shuffle(HIDX[H.heat].c),"
 function pub0(){
   return {code:H.code,ep:H.epoch,gm:H.gm|0,ver:H.ver,dv:DV,ph:H.phase,r:H.round,t:H.phase==="lobby"?Math.min(H.rounds||10,phoneMax()):(H.total||0),mx:H.phase==="lobby"?phoneMax():0,ti:H.roundsInf?1:0,tn:(H.clockSec||60)*1000,heat:H.heat,host:myPid,call:H.phase==="end"?null:callOK(H.call),
     sel:H.sel||null,c:H.chat==null?null:H.chat,q:H.q||null,qn:!!(H.q&&(H.wr||[]).some(x=>x.k==="q"&&x.t===H.q&&x.ns)),n:H.need||1,
-    pl:H.players.map(p=>[p.pid,p.name,p.score]),sc:SCENES.includes(H.scene)?H.scene:null,
+    pl:hFaces().map(p=>[p.pid,p.name,p.score,p.fc]),sc:SCENES.includes(H.scene)?H.scene:null,
     ag:H.phase==="won"&&!!H.again,
     au:H.phase==="won"?H.order.map(i=>H.subs[i].pid):null,rj:H.rej||[],h:H.phase==="lobby"?{}:H.hands,
     in:(H.subs||[]).map(s=>s.pid),ex:H.expect||[],tm:H.timer!==false,
@@ -3891,6 +3909,7 @@ function hostPeers0(ch){
       if(H.phase!=="lobby"&&H.phase!=="end")H.hands[pid]=hdraw(H.hand);
       changed=true;
     } else if(H.phase==="lobby"){const nm=uniqName(clean(pr.name,16),pid);if(nm&&nm!==p.name){p.name=nm;changed=true}}
+    if(hFaceAsk(p,pr.fc))changed=true;
     const sub=pr.sub;
     /* fixed23: the play must belong to the round's current restart
        generation. rs moves only inside hRestartRound; a play stamped
@@ -3945,7 +3964,7 @@ async function connect0(role,code){
   try{rm.on("jd",msg=>onJd(msg&&msg.data))}catch(e){}
   rm.onPeers(ch=>{if(!M)return;M.peers=ch.peers;if(M.role==="host"&&H)hostPeers(ch);else render()},()=>{});
   rm.onConnection(c=>{if(!M)return;M.conn=c;const el=document.querySelector(".live");if(el)el.classList.toggle("off",!c)},()=>{});
-  rm.presence({pid:myPid,name:M.name,code,role}).catch(()=>{});
+  rm.presence({pid:myPid,name:M.name,code,role,fc:facePref()!=null?[facePref(),FN]:null}).catch(()=>{});
   /* fixed36: a joining phone offers the host its own review edit
      set (solo edits included) for the join merge; the table's union
      comes back in the state (applyState). The host is the hub and
@@ -4726,7 +4745,7 @@ const pick3=n=>Math.floor(Math.random()*n);
 /* ---- sfxmap.js ---- */
 
 /* where each recorded sound sits in app/sfx.mp3: start, length, in seconds (written by sounds/make_game_audio.py) */
-const SFXM={"deal0":[0.12,0.42],"deal1":[0.7,0.42],"deal2":[1.28,0.42],"deal3":[1.86,0.42],"deal4":[2.44,0.42],"deal5":[3.02,0.42],"deal6":[3.6,0.42],"land0":[4.18,0.55],"land1":[4.89,0.55],"land2":[5.6,0.55],"flip0":[6.31,0.6],"flip1":[7.07,0.6],"flip2":[7.83,0.6],"slot0":[8.59,0.7],"slot1":[9.45,0.7],"slot2":[10.31,0.7],"slot3":[11.1699,0.7],"slot4":[12.0299,0.7],"stamp":[12.8899,1.5],"point":[14.5499,0.4],"laugh":[15.1099,2.11],"finale":[17.38,8.2]};
+const SFXM={"deal0":[0.12,0.42],"deal1":[0.7,0.42],"deal2":[1.28,0.42],"deal3":[1.86,0.42],"deal4":[2.44,0.42],"deal5":[3.02,0.42],"deal6":[3.6,0.42],"land0":[4.18,0.55],"land1":[4.89,0.55],"land2":[5.6,0.55],"flip0":[6.31,0.6],"flip1":[7.07,0.6],"flip2":[7.83,0.6],"slot0":[8.59,0.7],"slot1":[9.45,0.7],"slot2":[10.31,0.7],"slot3":[11.1699,0.7],"slot4":[12.0299,0.7],"stamp":[12.8899,1.5],"point":[14.5499,0.95],"crown":[15.6599,1.15],"laugh":[16.9699,2.11],"finale":[19.24,8.2]};
 
 /* ---- laugh.js ---- */
 
@@ -4785,15 +4804,12 @@ try{const e=document.createElement("div");e.id="props";e.setAttribute("aria-hidd
 
 /* ---- session.js ---- */
 /* ===== Session build: faces, the seat rail, the flip, the win, the podium. ===== */
-function av(i,cls){i=((i%10)+10)%10;const [a,k]=AVC[i];return `<span class="av ${cls||""}" style="--a:${a};--k:${k}" aria-hidden="true"><svg viewBox="0 0 48 48">${AVI[i](k)}</svg></span>`}
 const hsh=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
 // one face per seat, the same on every phone: worked out from the seat list alone
-function faceMap(ids){const used=new Set(),o={};ids.forEach(id=>{let h=hsh(id)%10,n=0;while(used.has(h)&&n++<10)h=(h+3)%10;used.add(h);o[id]=h});return o}
-const mFace=(d,pid)=>{const f=faceMap((d.pl||[]).map(p=>p[0]));return f[pid]==null?hsh(pid)%10:f[pid]};
 const CROWN='<svg class="crn" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 14L1 3l6 4 5-6 5 6 6-4-1 11z" fill="#FED100" stroke="#0b0d0b" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const TICK='<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#12c257"/><path d="M4.4 8.3l2.4 2.4 4.8-5" stroke="#04140a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const railWrap=(html,n)=>`<div class="rail n${n}"><div class="mscores" role="group" aria-label="Scores">${html}</div></div>`;
-function mScores(d){if(!d||!Array.isArray(d.pl)||!d.pl.length)return "";const f=faceMap(d.pl.map(p=>p[0])),pl=d.ph==="play";
+function mScores(d){if(!d||!Array.isArray(d.pl)||!d.pl.length)return "";const f=faceMap(d.pl),pl=d.ph==="play";
   return railWrap(d.pl.map(p=>{const inn=pl&&(d.in||[]).includes(p[0]),wt=pl&&(d.ex||[]).includes(p[0])&&!inn;return `<span class="seatc${inn?" isin":wt?" iswait":""}${p[0]===d.sel?" issel":""}" data-seat="${esc(p[0])}">${av(f[p[0]])}${p[0]===d.sel?CROWN:""}${inn?TICK:""}<span class="msc${p[0]===d.sel?" sel":""}${p[0]===myPid?" me":""}"><b>${p[0]===myPid?"You":esc(p[1])}</b> <span class="pts">${p[2]|0}</span>${p[0]===d.sel?'<i>Selecta</i>':""}</span>${wt?'<span class="sronly">still choosing</span>':inn?'<span class="sronly">in</span>':""}</span>`}).join(""),d.pl.length)}
 function oneRail(){if(!S||!S.players)return "";const R=S.R||{},pl=/^(read|pass|hand|toSel)$/.test(S.screen);const inn=new Set((R.subs||[]).map(s=>s.p));
   return railWrap(S.players.map((p,i)=>{const on=pl&&inn.has(i),now=(S.screen==="pass"||S.screen==="hand")&&R.order&&R.order[R.cur]===i,sel=i===R.selector;return `<span class="seatc${on?" isin":""}${now?" isnow":""}${sel?" issel":""}" data-seat="${i}">${av(i)}${sel?CROWN:""}${on?TICK:""}<span class="msc${sel?" sel":""}"><b>${esc(p.name)}</b> <span class="pts">${p.score|0}</span>${sel?"<i>Selecta</i>":""}</span></span>`}).join(""),S.players.length)}
@@ -4818,7 +4834,7 @@ function vSetup(){
   <div class="playpick" hidden><div class="chips">${[["one","One device"],["many","Multiple devices"]].map(([k,t])=>`<button class="chip" data-play="${k}" aria-pressed="${setup.play===k}">${t}</button>`).join("")}</div></div>
   ${many?vManySetup():vOneSetup()}`}
 function vManySetup(){const h=store.get('cg-host',null);const resume=h&&h.code&&h.phase!=="end";
-  return `<div class="panel mepanel">${av(mFace({pl:[]},myPid),"big")}<label for="me">Your name</label><input type="text" id="me" value="${esc(setup.me)}" placeholder="Name the table will see" maxlength="16" autocomplete="off"></div>
+  return `<div class="panel mepanel">${faceBtn(av(mFace({pl:[]},myPid),"big"),"me")}<label for="me">Your name</label><input type="text" id="me" value="${esc(setup.me)}" placeholder="Name the table will see" maxlength="16" autocomplete="off"></div>
   <div class="panel"><h2>Join a game</h2><div class="join"><input type="text" id="jcode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button class="btn small" id="join">Join</button></div>${tvJoinBtn()}</div>
   <div class="bar floatbar"><button class="btn ghost small" id="rules">How to play</button>${REVIEW_TOOLS?'<button class="btn ghost small" id="review">Review the deck</button>':""}${resume?`<button class="btn ghost small" id="resume">Resume ${esc(String(h.code).toUpperCase())}</button>`:""}<button class="btn" id="host">Host a game</button></div>`}
 
@@ -4936,8 +4952,8 @@ function vEnd(){const list=S.players,hi=Math.max(...list.map(p=>p.score)),tops=l
 function mTop(right){const d=M.st;return `<div class="top">${homeBtn()}${callBtn(d)}<span class="tright"><span class="pill"><i class="live ${M.conn?"":"off"}" aria-hidden="true"></i>${right?`${String(right).replace(/^Round (\d+) of (\d+)$/,'<span class="pgw">Round </span>$1<span class="pgw"> of </span><span class="pgn">/</span>$2')} · `:""}<b class="rc">${esc((M.code||"").toUpperCase())}</b></span>${tvBtn(d)}${helpBtn()}${soundBtn()}</span></div>${d&&d.t&&/^(play|judge|won|write)$/.test(d.ph)?railBar(d.r,d.t):""}`}
 const qrBox=u=>{try{return `<div class="qr" role="img" aria-label="Scan to join">${qrSVG(u)}</div>`}catch(e){return ""}};
 let lobN=0;
-function vMLobby(d,inGame){const host=M.role==="host",code=String(d.code).toUpperCase(),url=location.origin+location.pathname+"?room="+String(d.code).toLowerCase(),f=faceMap(d.pl.map(p=>p[0])),nw=d.pl.length>lobN?lobN:99;lobN=d.pl.length;
-  const seats=d.pl.map((p,i)=>`<div class="lseat${i>=nw?" new":""}${p[0]===myPid?" me":""}">${av(f[p[0]],"big")}<b>${esc(p[1])}</b>${p[0]===myPid?"<small>You</small>":""}${host&&p[0]!==myPid?`<button class="x kick" data-kick="${esc(p[0])}" aria-label="Remove ${esc(p[1])}">×</button>`:""}</div>`).join("")+Array.from({length:Math.max(0,MIN_PLAYERS-d.pl.length)},()=>`<div class="lseat empty"><span class="av big"></span></div>`).join("");
+function vMLobby(d,inGame){const host=M.role==="host",code=String(d.code).toUpperCase(),url=location.origin+location.pathname+"?room="+String(d.code).toLowerCase(),f=faceMap(d.pl),nw=d.pl.length>lobN?lobN:99;lobN=d.pl.length;
+  const seats=d.pl.map((p,i)=>`<div class="lseat${i>=nw?" new":""}${p[0]===myPid?" me":""}">${p[0]===myPid?faceBtn(av(f[p[0]],"big"),"me"):av(f[p[0]],"big")}<b>${esc(p[1])}</b>${p[0]===myPid?"<small>You</small>":""}${host&&p[0]!==myPid?`<button class="x kick" data-kick="${esc(p[0])}" aria-label="Remove ${esc(p[1])}">×</button>`:""}</div>`).join("")+Array.from({length:Math.max(0,MIN_PLAYERS-d.pl.length)},()=>`<div class="lseat empty"><span class="av big"></span></div>`).join("");
   return `${mTop()}<div class="stage lobby">
   <div class="roomcard"><div class="rcl"><div class="who code" aria-label="Room code ${esc(code.split("").join(" "))}">${[...code].map((c,i)=>`<i style="--i:${i}">${esc(c)}</i>`).join("")}</div>${host?SR("Point a camera at the square to join."):DOTS+SR(inGame?`You are in. ${esc(nameOf(d,d.host))} deals when everyone is here.`:"Joining")}</div>${host?qrBox(url):""}</div>
   <div class="panel tablep"><h2>At the table · ${d.pl.length}</h2><div class="lseats">${seats}</div></div>
@@ -4980,7 +4996,7 @@ function vMWon(d){const s=d.sb[d.w],chat=(d.q||CH[d.c]),last=d.t>0&&d.r+1>=d.t,a
   return `${mTop(`${d.t?`Round ${d.r+1} of ${d.t}`:`Round ${d.r+1}`}`)}${mScores(d)}${wonHTML({settled:false,stamp:stampFor(d.r,d.ag),name:nameOf(d,d.wp),face:mFace(d,d.wp),chat,texts:subTexts(s),share:shareBtn({chat,texts:subTexts(s)},"Round winner",!!s.ns||!!d.qn),
     rest:others.length?`<div class="list rlist">${others.map(k=>`<div class="mini">${au[k]?av(mFace(d,au[k]),"sm"):""}<span>${esc(subTexts(d.sb[k]).map(t=>rvDisp(t,"Reply")).join(" / "))}<small>${au[k]?esc(nameOf(d,au[k])):""}</small></span></div>`).join("")}</div>`:""})}
   <div class="bar">${leaveCtl()}${M.role==="host"?`<button class="btn" id="hnext">${last?"Final scores":"Next round"}</button>`:`<div class="barwait">${waitDots(d,[d.host])}${SR(`${esc(nameOf(d,d.host))} deals the next card.`)}</div>`}</div>`}
-function vMEnd(d){const wn=mWinners(d),tops=wn.tops,head=tops.length===1?`<h1>${esc(tops[0][1])}</h1>`:SR("Shared win"),f=faceMap(d.pl.map(p=>p[0])),sorted=d.pl.map(p=>[p[1],p[2],p[0]]).sort((a,b)=>b[1]-a[1]);
+function vMEnd(d){const wn=mWinners(d),tops=wn.tops,head=tops.length===1?`<h1>${esc(tops[0][1])}</h1>`:SR("Shared win"),f=faceMap(d.pl),sorted=d.pl.map(p=>[p[1],p[2],p[0]]).sort((a,b)=>b[1]-a[1]);
   return `${mTop("Final")}<div class="fin">${RAYS}${head}${podium(sorted,p=>f[p[2]])}</div>${restOf(sorted)}<div class="extra">${recapShare(mRecapItem(d))}${M.role==="host"?`<button class="btn ghost small" id="hcopy">Copy notes</button>`:""}</div>${d.rc?lineCards(d.rc):""}
   ${M.role==="host"?`<p class="note" id="saved" role="status">${esc(saveMsg)}</p><p class="note" id="copied"></p>`:`<p class="note rmline">${d.cl?`${esc(hostNm(d))} has left.`:waitDots(d,[d.host])+SR(`If ${esc(hostNm(d))} starts a rematch, your phone joins in by itself.`)}</p>`}
   <div class="bar endbar"><button class="btn ghost small" id="mleave">Leave</button>${M.role==="host"?'<button class="btn" id="hagain">Rematch</button>':""}</div>`}
@@ -5050,7 +5066,17 @@ function wordCap(c,base){try{const cs=getComputedStyle(c),room=c.clientWidth-par
 function wordBroke(c){try{const w=document.createTreeWalker(c,4),r=document.createRange();for(let n;(n=w.nextNode());){if(!n.parentElement||n.parentElement.closest(".tag,.ico,svg,button .num,.sr"))continue;const re=/[^\s\-\u2013\/]{7,}/g;for(let m;(m=re.exec(n.data));){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);if(new Set([...r.getClientRects()].filter(x=>x.width>1).map(x=>Math.round(x.top/3))).size>1&&r.getClientRects().length>1)return true}}}catch(e){}return false}
 /* Every card keeps one size and one shape for the whole game. When the words run long only the words get smaller. */
 const FITC=new Map(),FITQ=".table>.card,.hand .reply,.stage .card.win,.jstrip .jcard,.stage>.card.hero,.fan .card,.tcards .tc,.tvreel .tc";
-function fitCards(){try{if(!app.querySelectorAll)return;app.querySelectorAll(FITQ).forEach(c=>{if(c.classList.contains("down")||c.classList.contains("pile")||!c.offsetWidth)return;
+/* Winner screen: the other Replies always show as whole rows. The card gives up some of its size first, and if a big table still has more than fits,
+   the rows stop at a clean edge with a small arrow under them. */
+function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector(".rlist"),c=st&&st.querySelector(".wcard");if(!st||!c||isTV())return;
+  st.style.removeProperty("--ww");st.classList.remove("more","tight");if(!l)return;l.style.maxHeight="";const top=l.scrollTop,rows=[...l.children],wide=window.innerWidth>=900,g=parseFloat(getComputedStyle(st).rowGap)||0,lg=parseFloat(getComputedStyle(l).rowGap)||0;
+  st.classList.toggle("tight",rows.length>(wide?4:2));const h=rows.map(r=>r.offsetHeight),sum=k=>h.slice(0,k).reduce((a,b)=>a+b,0)+lg*Math.max(0,k-1),pad=l.offsetHeight-l.clientHeight,ARW=16;let room;
+  if(wide){const s=st.getBoundingClientRect(),t=l.offsetTop;room=st.clientHeight-t-4}
+  else{const kids=[...st.children].filter(e=>e!==l&&e!==c&&getComputedStyle(e).position!=="absolute"),mt=e=>{const q=getComputedStyle(e);return (parseFloat(q.marginTop)||0)+(parseFloat(q.marginBottom)||0)},cs=getComputedStyle(st),free=st.clientHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0)-kids.reduce((a,e)=>a+e.offsetHeight+mt(e),0)-g*(kids.length+1)-mt(l)-mt(c),max=c.offsetWidth,want=sum(Math.min(3,rows.length))+(rows.length>3?ARW:0),w=Math.max(Math.min(max,148),Math.min(max,(free-want)/1.4));
+    st.style.setProperty("--ww",w.toFixed(1)+"px");room=free-w*1.4}
+  let k=rows.length;if(sum(k)>room+1){k=0;while(k<rows.length&&sum(k+1)+ARW<=room)k++;k=Math.max(1,k)}
+  l.style.maxHeight=(sum(k)+pad)+"px";l.scrollTop=top;if(k<rows.length){st.classList.add("more");const end=()=>st.classList.toggle("ended",l.scrollTop>l.scrollHeight-l.clientHeight-6);l.onscroll=end;end()}}
+function fitCards(){try{if(!app.querySelectorAll)return;try{fitWon()}catch(e){}app.querySelectorAll(FITQ).forEach(c=>{if(c.classList.contains("down")||c.classList.contains("pile")||!c.offsetWidth)return;
   c.style.fontSize="";const w=c.offsetWidth,key=w+"|"+innerHeight+"|"+c.className.replace(/\b(sel|cur|flnow|jin|enter|pickd?)\b/g,"")+"|"+(c.parentElement||c).className+"|"+c.textContent;let f=FITC.get(key);
   if(f===undefined){const base=parseFloat(getComputedStyle(c).fontSize)||16,st=c.style;
     const ok=z=>{st.fontSize=z+"px";st.setProperty("aspect-ratio","auto","important");st.alignSelf="flex-start";const h=c.offsetHeight;return h<=w*1.4+1};
@@ -5101,7 +5127,7 @@ try{document.addEventListener("click",e=>{if(!e.isTrusted||!e.target.closest)ret
   const fl=Object.values(FLAT),last=fl.length?Math.max(...fl):0;
   if((b.matches("[data-pickbtn]")&&now-last<900)||(!b.matches("[data-pickbtn]")&&now-PHW.t<(PHW.p==="won"?900:350))){e.stopPropagation();e.preventDefault()}},true)}catch(e){}
 let PN={k:"",n:0},WK="",AK="";
-function afterRender(fresh){afterRender0(fresh);try{
+function afterRender(fresh){afterRender0(fresh);try{facesBind();
   const h=app.querySelector(".hand");if(h&&h.children&&h.addEventListener){const w=h.clientWidth;if(w&&window.innerWidth<900){const mid=k=>{const c=h.children[k];return c?c.offsetLeft+c.offsetWidth/2-w/2:0};if(fresh)h.scrollLeft=mid(1);else{const q=[...h.children].findIndex(c=>c.classList.contains('sel'));const sk=popKey;if(q>-1&&sk!==HSK){try{h.scrollTo({left:mid(q),behavior:'smooth'})}catch(e){}}HSK=sk}}arc(h);h.addEventListener("scroll",()=>arc(h),{passive:true});handPan(h)}
   const d=M&&M.st,scr=S&&S.screen,cl=document.body.classList;
   const ph=REVIEW_TOOLS&&showReview?"review":d?d.ph:S&&S.R?(scr==="reveal"||scr==="pick"?"judge":scr==="won"?"won":scr==="end"?"end":"play"):"home";
@@ -5135,7 +5161,7 @@ if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener(
 let CRS=null;
 function crownGo(){const r=app.querySelector(".rail"),el=r&&r.querySelector(".issel"),c=el&&el.querySelector(".crn");if(!c||!c.getBoundingClientRect)return;const id=el.dataset.seat,was=CRS;CRS=id;if(was==null||was===id||dragRM()||!c.animate)return;
   const o=r.querySelector('[data-seat="'+was+'"]');if(!o)return;const a=o.getBoundingClientRect(),b=el.getBoundingClientRect(),dx=a.left+a.width/2-b.left-b.width/2;
-  c.animate([{transform:`translate(${dx}px,0) rotate(0)`},{transform:`translate(${dx*.5}px,-26px) rotate(${dx<0?200:-200}deg) scale(1.5)`,offset:.55},{transform:"translate(0,-9px) rotate("+(dx<0?360:-360)+"deg) scale(1.2)",offset:.82},{transform:"translate(0,0) rotate("+(dx<0?360:-360)+"deg)"}],{duration:900,delay:420,easing:"cubic-bezier(.45,0,.2,1)",fill:"backwards"});SX("point",{gain:.45*tableGain(),t:1.2})}
+  c.animate([{transform:`translate(${dx}px,0) rotate(0)`},{transform:`translate(${dx*.5}px,-26px) rotate(${dx<0?200:-200}deg) scale(1.5)`,offset:.55},{transform:"translate(0,-9px) rotate("+(dx<0?360:-360)+"deg) scale(1.2)",offset:.82},{transform:"translate(0,0) rotate("+(dx<0?360:-360)+"deg)"}],{duration:900,delay:420,easing:"cubic-bezier(.45,0,.2,1)",fill:"backwards"});SX("crown",{gain:.8*tableGain(),t:.52})}
 function vReview(...a){try{document.body.dataset.ph=document.body.dataset.scr="review";document.body.classList.remove("long");SCN.set({C:0,P:0,G:0})}catch(e){}return vReview0(...a)}
 
 /* The old screen slides away as a copy. Every part of the copy keeps the exact size and place it had, so nothing on it can shrink out from under its words. */
@@ -5161,6 +5187,48 @@ function tossLand(pr,cx,cy,vx,vy,tilt,o){if(!pr||!pr.width||!pr.height||!isFinit
   /* nor does it come to rest on the bottle, or on anything at all where the table is wide; on a phone it may lie across the dominoes or the patty, as a real one would */
   try{for(const e of document.querySelectorAll(window.innerWidth<900?"#props .pbeer":"#props svg")){const b=e.getBoundingClientRect();if(!b.width||getComputedStyle(e).opacity==="0")continue;const l=b.left-pr.left-pw*.3,rt=b.right-pr.left+pw*(window.innerWidth<900?.16:.36),t=b.top-pr.top-pw*.5,bt=b.bottom-pr.top+pw*.5;if(x>l&&x<rt&&y>t&&y<bt)[x,y]=box((l+rt)/2<W/2?rt:l,y)}}catch(e){}
   return {x:Math.round(x/W*1000)/10,y:Math.round(y/H*1000)/10,r:Math.round(Math.max(-16,Math.min(16,(+tilt||0)+vx*8)))}}
+
+/* ---- faces.js ---- */
+/* ---- your icon ---- */
+/* Everyone picks their own from the ten, before the first round. The host's phone hands them out, so two people reaching for the same one at once still end up with two.
+   A choice stays with its player through a rejoin and a rematch, and is remembered on the phone for next time. */
+const faceOK=n=>Number.isInteger(n)&&n>=0&&n<10;
+function faceMap(pl){const used=new Set(),o={},E=pl.map(p=>Array.isArray(p)?p:[p]);E.forEach(p=>{if(faceOK(p[3])&&!used.has(p[3])){used.add(p[3]);o[p[0]]=p[3]}});
+  E.forEach(p=>{if(o[p[0]]!=null)return;let h=hsh(p[0])%10,n=0;while(used.has(h)&&n++<10)h=(h+3)%10;used.add(h);o[p[0]]=h});return o}
+const facePref=()=>{const f=store.get("wys-face",null);return faceOK(f)?f:null};
+const mFace=(d,pid)=>{const pl=d.pl||[];if(!pl.length&&pid===myPid&&facePref()!=null)return facePref();const f=faceMap(pl);return f[pid]==null?hsh(pid)%10:f[pid]};
+/* host: every seat has a face, no two the same */
+function hFaces(){const P=H.players,used=new Set();P.forEach(p=>{if(faceOK(p.fc)&&!used.has(p.fc))used.add(p.fc);else p.fc=null});
+  P.forEach(p=>{if(p.fc!=null)return;const w=p.pid===myPid?facePref():p.wf;let h=faceOK(w)&&!used.has(w)?w:hsh(p.pid)%10,n=0;while(used.has(h)&&n++<10)h=(h+3)%10;used.add(h);p.fc=h});return P}
+/* a guest asks with [icon, count]: a newer count is a new tap. First come, first served */
+function hFaceAsk(p,a){if(!p||!Array.isArray(a)||!faceOK(a[0]))return false;const n=a[1]|0;if(p.wn===n&&p.wf===a[0])return false;const first=p.wn==null;p.wn=n;p.wf=a[0];if(H.phase!=="lobby"&&!first)return false;
+  if(p.fc===a[0]||H.players.some(q=>q!==p&&q.fc===a[0]))return false;if(first&&H.phase!=="lobby"&&faceOK(p.fc))return false;p.fc=a[0];return true}
+let FN=0;
+/* one device: the seats share one row of ten, so choosing a face that sits at another seat swaps the two */
+const faceRow=()=>{const f=setup.faces;return Array.isArray(f)&&f.length===10&&new Set(f).size===10&&f.every(faceOK)?f:[0,1,2,3,4,5,6,7,8,9]};
+const oneFaces=()=>!M&&(S||homeStep==="one");
+function avAt(i,cls){i=((i%10)+10)%10;const [a,k]=AVC[i];return `<span class="av ${cls||""}" style="--a:${a};--k:${k}" aria-hidden="true"><svg viewBox="0 0 48 48">${AVI[i](k)}</svg></span>`}
+function av(i,cls){i=((i%10)+10)%10;return avAt(oneFaces()?faceRow()[i]:i,cls)}
+const FPIP='<span class="fpip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h12l-3.500-3.500M19 15H7l3.500 3.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const faceBtn=(html,at)=>`<button class="facebtn" data-face="${at}" aria-label="Change your icon">${html}${FPIP}</button>`;
+let FP=null;
+function facesShut(){const f=FP;FP=null;if(!f)return;removeEventListener("keydown",f.key,true);f.el.classList.add("bye");setTimeout(()=>f.el.remove(),220);try{const b=app.querySelector('[data-face="'+f.at+'"]');if(b)b.focus({preventScroll:true})}catch(e){}}
+/* who has what right now */
+function facesNow(at){if(M&&M.st){const f=faceMap(M.st.pl);return {me:f[myPid],who:Object.fromEntries((M.st.pl||[]).filter(p=>p[0]!==myPid).map(p=>[f[p[0]],p[1]]))}}
+  if(at==="me")return {me:mFace({pl:[]},myPid),who:{}};return {me:faceRow()[+at],who:{}}}
+function facesPaint(){const f=FP;if(!f)return;if(M&&M.st&&M.st.ph!=="lobby"){facesShut();return}const n=facesNow(f.at);
+  f.el.querySelectorAll("[data-fi]").forEach(b=>{const i=+b.dataset.fi,t=n.who[i],mine=n.me===i;b.classList.toggle("mine",mine);b.setAttribute("aria-pressed",mine);b.classList.toggle("took",!!t);b.setAttribute("aria-disabled",!!t);b.setAttribute("aria-label",ICON_NAMES[i]+(t?", taken by "+t:mine?", yours":""));if(b.classList.contains("wait")&&(mine||t)){b.classList.remove("wait");if(t)faceNo(b)}});
+  if(f.want!=null&&n.me===f.want){f.want=null;setTimeout(()=>{if(FP===f)facesShut()},260)}}
+function faceNo(b){b.classList.remove("no");void b.offsetWidth;b.classList.add("no")}
+function facePick(i){const f=FP;if(!f)return;const n=facesNow(f.at),b=f.el.querySelector('[data-fi="'+i+'"]');if(n.who[i]){faceNo(b);return}if(n.me===i){facesShut();return}buzz(8);f.want=i;
+  if(f.at==="me")store.set("wys-face",i);
+  if(M&&M.st){if(M.role==="host"){const me=H.players.find(p=>p.pid===myPid);if(me&&H.phase==="lobby"&&!H.players.some(p=>p!==me&&p.fc===i)){me.fc=i;send()}}else{f.el.querySelectorAll(".wait").forEach(x=>x.classList.remove("wait"));b.classList.add("wait");FN=Math.max(FN+1,Date.now()%1e9);M.rm&&M.rm.presence({fc:[i,FN]}).catch(()=>{})}}
+  else{if(f.at!=="me"){const r=faceRow().slice(),k=+f.at,o=r.indexOf(i);[r[k],r[o]]=[r[o],r[k]];setup.faces=r;store.set("cg-setup",setup)}render()}
+  facesPaint()}
+function facesOpen(at){if(FP)facesShut();const el=document.createElement("div");el.className="facesheet";el.setAttribute("role","dialog");el.setAttribute("aria-label","Choose your icon");el.innerHTML=`<div class="facegrid">${AVI.map((_,i)=>`<button data-fi="${i}" style="--i:${i}">${avAt(i,"big")}</button>`).join("")}</div>`;
+  const key=e=>{if(e.key==="Escape"){e.stopPropagation();facesShut()}};FP={el,at,key,want:null};addEventListener("keydown",key,true);
+  el.onclick=e=>{const b=e.target.closest("[data-fi]");if(b)facePick(+b.dataset.fi);else facesShut()};document.body.appendChild(el);facesPaint();const m=el.querySelector(".mine");if(m)m.focus({preventScroll:true})}
+function facesBind(){app.querySelectorAll("[data-face]").forEach(b=>b.onclick=()=>facesOpen(b.dataset.face));facesPaint()}
 
 /* ---- teach.js ---- */
 /* The game teaches by showing. A hand does the move on the real cards, then gets out of the way. Words stay on buttons, names and cards;
@@ -5303,7 +5371,7 @@ function vTV(){const d=M.st,wrap=(b,c)=>`<div class="tv ${c||""}">${tvTop(d)}${b
   if(d.dv!==DV)return wrap(`<div class="tvc"><div class="who">Reload this page</div></div>`);
   if(d.cl&&d.ph!=="end")return wrap(`<div class="tvc"><div class="who">${esc(hostNm(d))} closed the room</div></div>`);
   const chat=d.q||CH[d.c],sp=(cls)=>`<div class="tvsel ${cls||""}"><span class="faces">${av(mFace(d,d.sel),"big")}${CROWN}</span><b>${esc(nameOf(d,d.sel))}</b></div>`;
-  if(d.ph==="lobby"){const u=location.origin+location.pathname+"?room="+d.code+"&tv=1",f=faceMap(d.pl.map(p=>p[0])),nw=d.pl.length>lobN?lobN:99;lobN=d.pl.length;
+  if(d.ph==="lobby"){const u=location.origin+location.pathname+"?room="+d.code+"&tv=1",f=faceMap(d.pl),nw=d.pl.length>lobN?lobN:99;lobN=d.pl.length;
     return wrap(`<div class="tvlob"><div class="tvjoin">${qrBox(u)}<div class="who code" aria-label="Room code">${[...d.code.toUpperCase()].map((c,i)=>`<i style="--i:${i}">${esc(c)}</i>`).join("")}</div></div>
     <div class="tvseats">${d.pl.map((p,i)=>`<div class="lseat${i>=nw?" new":""}">${av(f[p[0]],"big")}<b>${esc(p[1])}</b></div>`).join("")}${Array.from({length:Math.max(0,MIN_PLAYERS-d.pl.length)},()=>'<div class="lseat empty"><span class="av big"></span></div>').join("")}</div></div>`,"lob")}
   if(d.ph==="play")return wrap(`<div class="stage tvplay">${M.tb?clockHTML(M.tb,TURN_MS):""}<div class="table big"><div class="card chat hero" data-mq>${words(chatHTML(chat))}<span class="tag">Chat</span>${d.n>1?'<span class="ico">Pick 2</span>':""}</div>${pileZone(d.in.length,d.po,d.lx)}</div></div>${mScores(d)}`,"play");
@@ -5311,7 +5379,7 @@ function vTV(){const d=M.st,wrap=(b,c)=>`<div class="tv ${c||""}">${tvTop(d)}${b
     return wrap(`<div class="stage jstage">${judgeHTML({chat,list,i,ko:[],pend:-1,fl:sr.fl,key,mk:key,hint:""})}</div><div class="jbar0" data-jzone="j" hidden></div>${mScores(d)}`,"judge")}
   if(d.ph==="won"){const s=d.sb[d.w],au=d.au||[],o=d.sb.map((x,k)=>k).filter(k=>k!==d.w);
     return wrap(wonHTML({name:nameOf(d,d.wp),face:mFace(d,d.wp),chat,texts:subTexts(s),share:"",rest:o.length?`<div class="list rlist n${Math.min(9,o.length)}">${o.map(k=>`<div class="mini">${au[k]?av(mFace(d,au[k]),"sm"):""}<span>${esc(subTexts(d.sb[k]).map(t=>rvDisp(t,"Reply")).join(" / "))}</span></div>`).join("")}</div>`:""})+mScores(d),"won")}
-  const wn=mWinners(d),f=faceMap(d.pl.map(p=>p[0])),sorted=d.pl.map(p=>[p[1],p[2],p[0]]).sort((a,b)=>b[1]-a[1]),W=d.rc&&d.rc.w||[];
+  const wn=mWinners(d),f=faceMap(d.pl),sorted=d.pl.map(p=>[p[1],p[2],p[0]]).sort((a,b)=>b[1]-a[1]),W=d.rc&&d.rc.w||[];
   return wrap(`<div class="tvend"><div class="fin">${RAYS}${wn.tops.length===1?`<h1>${esc(wn.tops[0][1])}</h1>`:SR("Shared win")}${podium(sorted,p=>f[p[2]])}${restOf(sorted)}</div>${W.length?`<div class="tvreel"><div class="card win tc" data-reel>${esc(W[tvRi%W.length])}</div></div>`:""}</div>`,"fini")}
 /* the last screen deals tonight's winners one at a time */
 let tvRi=0,tvSl=0,tvEk="";
@@ -5334,7 +5402,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="51283225fff2";
+const REL="cbc85d0df1a8";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
@@ -5378,7 +5446,7 @@ if(typeof window!=="undefined"&&window.addEventListener&&typeof document!=="unde
 
 function vOneSetup(){return `
   <div class="panel"><h2 style="margin-top:0">Who's playing</h2>
-    <div class="names">${(()=>{const auto=seatNames(setup.names);return setup.names.map((n,i)=>`<div class="row seat">${av(i)}<input type="text" id="n${i}" value="${esc(n)}" placeholder="${esc(auto[i])}" maxlength="16" aria-label="Seat ${i+1} name. Blank plays as ${esc(auto[i])}"><button class="x" data-del="${i}" aria-label="Remove seat ${i+1}">×</button></div>`).join("")})()}</div>
+    <div class="names">${(()=>{const auto=seatNames(setup.names);return setup.names.map((n,i)=>`<div class="row seat">${faceBtn(av(i),i)}<input type="text" id="n${i}" value="${esc(n)}" placeholder="${esc(auto[i])}" maxlength="16" aria-label="Seat ${i+1} name. Blank plays as ${esc(auto[i])}"><button class="x" data-del="${i}" aria-label="Remove seat ${i+1}">×</button></div>`).join("")})()}</div>
     <div class="row" style="margin-top:8px"><button class="btn small ghost" id="add" ${setup.names.length>=10?"disabled":""}>Add player</button></div>
   </div>
   <div class="panel">${gsetRow(gsetSummary(true))}${gsetOpen?`<div class="gbody" id="gbody">
