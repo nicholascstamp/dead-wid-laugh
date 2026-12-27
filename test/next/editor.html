@@ -1338,7 +1338,7 @@ body[data-ph=end] #app .tcards{padding-bottom:10px}
 html{height:100%;overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body>.legal{display:none!important}
-#app{--mw:560px;height:100vh!important;height:100dvh!important;min-height:0!important;max-width:none!important;width:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-inline:max(16px,env(safe-area-inset-left),calc((100vw - var(--mw))/2))!important}
+#app{--mw:560px;height:100vh!important;height:100dvh!important;min-height:0!important;max-width:none!important;width:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-left:max(16px,env(safe-area-inset-left),calc((100vw - var(--mw))/2))!important;padding-right:max(var(--pr,16px),calc((100vw - var(--mw))/2))!important}
 #app::-webkit-scrollbar{display:none}#app>*{flex-shrink:0}
 @media (min-width:900px){#app{--mw:640px}body.inround #app{--mw:1400px}body[data-scr=home] #app{--mw:1120px}body[data-ph=end] #app{--mw:760px}}
 @media (min-height:521px){body[data-scr=home] #app,body.inround:not([data-ph=end],[data-ph=review]) #app{overflow:clip}}
@@ -1358,8 +1358,8 @@ body[data-ph=end] .rays{position:fixed;top:36dvh}
 body[data-ph=review] #app{background:rgba(12,11,18,.78)}body[data-ph=review] .bar,body[data-ph=review] .top{position:static!important;margin:0!important;background:none!important;padding:8px 0 0!important}
 body[data-ph=review] #app .stage{flex:none;gap:8px;padding:6px 0}body[data-ph=review] .stage>.card{width:min(46vw,190px)!important;aspect-ratio:5/7;min-height:0!important;margin:0 auto;font-size:15px;padding:14px 13px 30px}
 body[data-ph=review] .rvcardcut{opacity:.5}
-.table>.card>.rved,.hand .card>.rved,.stage>.card>.rved,.jcard>.rved{left:auto!important;right:9px;margin:0!important;transform:none!important;bottom:9px}.wcard .rvrow{left:12px!important;transform:none!important}
-.hand .card .rved .rvl{display:none}.hand .card .rved{min-width:30px;padding:0}.wcard .rvrow{gap:4px;left:8px!important}.wcard .rvrow .rved{font-size:11px;padding:0 7px}.wcard:has(.rvrow) .wav{translate:30px 0}
+
+
 /* calm table: the words are the brightest thing; green and gold shout only for a pick or a win */
 .chat,.combo,.reply,.fan .reply{border-width:4px}.table>.card{border-width:4px}
 .hand>.reply:not(.sel),.jstrip .jcard:not(.down),.table>.card.chat,.stage>.card.hero{border-color:#0b6b36}
@@ -1407,7 +1407,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
  .wonstage{display:grid!important;grid-template:minmax(0,1fr) auto minmax(0,1fr)/auto minmax(300px,420px);justify-content:center;align-content:center;align-items:center;column-gap:clamp(48px,6vw,96px);row-gap:18px}
  .wonstage>.wcard{grid-area:1/1/4/2}.wonstage>.burst{grid-area:1/2;align-self:end;justify-self:start;margin:0;text-align:left}.wonstage>.sharebtn{grid-area:2/2;justify-self:start;margin:0}.wonstage>.rlist{grid-area:3/2;align-self:start;width:100%;margin:0;max-height:100%}}
 @media (min-width:900px){.wonstage>.burst{align-items:flex-start!important}.wonstage>.sharebtn{margin:0!important}}
-@media (max-width:899px){.wcard:has(.rvrow) .wav{bottom:auto;top:-22px;translate:8px 0}}
+
 .card[data-tight]>.tag{visibility:hidden}.card[data-tight]{padding-bottom:12px!important}
 
 /* the hand takes every touch itself, gaps included: no browser has to guess whether a finger is scrolling, lifting or missing */
@@ -1453,6 +1453,20 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .hand .reply .num{top:auto;bottom:10px;right:10px}.hand .reply:has(.rved) .num{right:46px}
 /* the host reads too: the little sound waves move beside the dots, so End game under them is never cut off and the card stays big */
 @media (max-width:899px){.jstage:has(#hend) .jud{position:relative}.jstage:has(#hend) .jud>.snd{position:absolute;right:10px;bottom:0;margin:0}}@media (max-width:899px) and (max-height:700px){.jstage:has(#hend){--jw:min(78vw,350px,calc((var(--vh) - 286px)*.714))}}
+/* the editor's pencil: a small round button on the corner of the card, off the words and off the labels. Black for the Chat, cream for a Reply, like the cards */
+.rved,.wk .rved,.mini .rvrow .rved{display:inline-grid;place-items:center;width:28px;min-width:28px;height:28px;padding:0;line-height:1;font-size:14px;border-radius:50%;background:#14131b;color:#f6efdc;border:2px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.5);box-sizing:border-box}.rved .rvl{display:none!important}.rved.rvr{background:#f6efdc;color:#14131b}
+.card>.rved{position:absolute;left:auto!important;right:-13px;top:-13px;bottom:auto;margin:0!important;transform:none!important;z-index:7}
+.hand .card>.rved{right:8px;top:auto;bottom:8px}
+.wcard .rvrow{left:auto!important;right:-13px;top:-13px;bottom:auto;transform:none!important;gap:4px}
+.mini .rvrow .rved,.wk .rved{width:22px;min-width:22px;height:22px;font-size:11px}
+.rved::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+/* the reader's face never stands on the beer */
+@media (max-width:899px){body:has(.whob) #props .pbeer{opacity:0}#props .pbeer{transition:opacity .4s}}
+/* the clock strip down the right side of the screen */
+.strip .top{padding-right:calc(var(--sr) - 16px)}.strip .rbar{margin-right:calc(var(--sr) - 16px)}.strip .rail{padding-right:calc(var(--sr) - 14px)}
+.strip #props .ppat{right:var(--sr)}.strip #props .pdom{right:calc(var(--sr) + 8px);top:calc(35.4dvh - var(--dw)*.6)}
+.strip .wonstage .burst{box-sizing:border-box;padding-inline:calc(var(--sr) - 16px)}.strip:root{--jw:min(calc(100vw - 2*var(--sr) + 24px),350px,calc((var(--vh) - 286px)*.714))}.strip .hostwait{width:calc(100vw - 2*var(--sr))}
+.strip .whob .snd{display:none}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(22.6*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -1948,7 +1962,7 @@ function rvStarred(text,type){const st=rvLoad(),d=rvDeck();for(let i=0;i<d.lengt
    it, and opens the editor on the click. */
 const rvReg=[],rvRegIx={};
 function rvIdOf(text,type){if(typeof text!=="string")return null;const d=rvDeck();for(let i=0;i<d.length;i++)if(d[i].type===type&&d[i].text===text)return d[i].id;return null}
-function rvBtnId(id,type){if(!REVIEW_TOOLS)return "";let ix=rvRegIx[id];if(ix==null){ix=rvReg.length;rvRegIx[id]=ix;rvReg.push(id)}if(!type){const dk=rvDeck();for(let i=0;i<dk.length;i++)if(dk[i].id===id){type=dk[i].type;break}}const lb="Edit "+(type==="Chat"?"Chat":"Reply");return `<span class="rved" data-rved="${ix}" role="button" aria-label="${lb}" title="${lb}">✎<span class="rvl"> ${lb}</span></span>`}
+function rvBtnId(id,type){if(!REVIEW_TOOLS)return "";let ix=rvRegIx[id];if(ix==null){ix=rvReg.length;rvRegIx[id]=ix;rvReg.push(id)}if(!type){const dk=rvDeck();for(let i=0;i<dk.length;i++)if(dk[i].id===id){type=dk[i].type;break}}const lb="Edit "+(type==="Chat"?"Chat":"Reply");return `<span class="rved${type==="Chat"?"":" rvr"}" data-rved="${ix}" role="button" aria-label="${lb}" title="${lb}">✎<span class="rvl"> ${lb}</span></span>`}
 function rvBtn(text,type){const id=rvIdOf(text,type);return id?rvBtnId(id,type):""}
 function rvAfford(text,type){if(!REVIEW_TOOLS)return "";const id=rvIdOf(text,type);if(!id)return "";return (rvStarred(text,type)?RVSTAR:"")+rvBtnId(id,type)}
 function rvBadgeAny(texts){if(!REVIEW_TOOLS)return "";for(let i=0;i<texts.length;i++)if(rvStarred(texts[i],"Reply"))return RVSTAR;return ""}
@@ -5175,13 +5189,15 @@ function fitWon(){const st=app.querySelector(".wonstage"),l=st&&st.querySelector
   let k=rows.length;if(sum(k)>room+1){const rh=Math.max(...h);rows.forEach(r=>r.style.minHeight=rh+"px");k=Math.max(1,Math.min(rows.length-1,Math.floor((room-ARW+lg)/(rh+lg))));l.style.maxHeight=(rh*k+lg*(k-1)+pad)+"px"}
   else l.style.maxHeight=(sum(k)+pad+1)+"px";
   l.scrollTop=top;if(k<rows.length){st.classList.add("more");const end=()=>st.classList.toggle("ended",l.scrollTop>l.scrollHeight-l.clientHeight-6);l.onscroll=end;end()}}
-function fitCards(){try{if(!app.querySelectorAll)return;try{fitWon()}catch(e){}app.querySelectorAll(FITQ).forEach(c=>{if(c.classList.contains("down")||c.classList.contains("pile")||!c.offsetWidth)return;
-  c.style.fontSize="";const w=c.offsetWidth,key=w+"|"+innerHeight+"|"+c.className.replace(/\b(sel|cur|flnow|jin|enter|pickd?)\b/g,"")+"|"+(c.parentElement||c).className+"|"+c.textContent;let f=FITC.get(key);
+/* the reader's name stays on one line while it can, so the card under it keeps its size */
+function fitName(){app.querySelectorAll(".whob .who").forEach(b=>{b.style.fontSize="";b.style.whiteSpace="";const p=b.closest(".whob"),f=p.querySelector(".faces"),v=p.querySelector(".snd"),wide=innerWidth-32-2*(stripW()?stripW()-16:0),w=wide-(f?f.offsetWidth+16:0)-(v&&!stripW()?v.getBoundingClientRect().width+16:0),z=parseFloat(getComputedStyle(b).fontSize);b.style.whiteSpace="nowrap";const n=b.scrollWidth;if(n>w){const k=z*w/n;if(k>=26)b.style.fontSize=k.toFixed(1)+"px";else{b.style.whiteSpace="";b.style.fontSize=Math.min(z,30)+"px"}}})}
+function fitCards(){try{if(!app.querySelectorAll)return;try{stripSet();fitName()}catch(e){}try{fitWon()}catch(e){}app.querySelectorAll(FITQ).forEach(c=>{if(c.classList.contains("down")||c.classList.contains("pile")||!c.offsetWidth)return;
+  c.style.fontSize="";/* a tight screen squeezes the big reading card shorter than 5:7: it gets narrower too, and keeps its shape */if(c.matches(".stage>.card.hero")){c.style.width="";const h0=c.offsetHeight,w0=c.offsetWidth;if(h0<w0*1.4-2)c.style.width=Math.max(110,Math.floor(h0/1.4))+"px"}const w=c.offsetWidth,H=Math.min(w*1.4,c.offsetHeight),key=w+"x"+Math.round(H)+"|"+innerHeight+"|"+c.className.replace(/\b(sel|cur|flnow|jin|enter|pickd?)\b/g,"")+"|"+(c.parentElement||c).className+"|"+c.textContent;let f=FITC.get(key);
   if(f===undefined){const base=parseFloat(getComputedStyle(c).fontSize)||16,st=c.style;
-    const ok=z=>{st.fontSize=z+"px";st.setProperty("aspect-ratio","auto","important");st.alignSelf="flex-start";const h=c.offsetHeight;return h<=w*1.4+1};
+    const fx=st.flex,wd=st.width,ok=z=>{st.fontSize=z+"px";st.setProperty("aspect-ratio","auto","important");st.setProperty("flex","none","important");st.width=w+"px";st.alignSelf="flex-start";const h=c.offsetHeight;return h<=H+1};
     f=0;const cap=wordCap(c,base);if(cap<base||!ok(base)){let lo=8,hi=Math.max(8.25,cap);if(cap<base&&ok(cap))lo=hi;else for(let k=0;k<6;k++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}f=Math.floor(lo*4)/4}
     for(let k=0;k<7&&(f||base)>8.5&&wordBroke(c);k++){f=Math.max(8,Math.floor((f||base)*.95*4)/4);ok(f)}
-    st.removeProperty("aspect-ratio");st.alignSelf="";st.fontSize="";if(FITC.size>600)FITC.clear();FITC.set(key,f)}
+    st.removeProperty("aspect-ratio");st.removeProperty("flex");st.flex=fx;st.width=wd;st.alignSelf="";st.fontSize="";if(FITC.size>600)FITC.clear();FITC.set(key,f)}
   if(f)c.style.fontSize=f+"px";c.toggleAttribute("data-tight",f===8)});
   app.querySelectorAll(".rail .msc b").forEach(b=>{b.style.fontSize="";const w=b.clientWidth,n=b.scrollWidth;if(w&&n>w+1)b.style.fontSize=Math.max(9.5,parseFloat(getComputedStyle(b).fontSize)*w/(n+1)).toFixed(1)+"px"})}catch(e){}}
 try{document.fonts.ready.then(()=>{FITC.clear();fitCards()})}catch(e){}
@@ -5285,6 +5301,12 @@ function tossLand(pr,cx,cy,vx,vy,tilt,o){if(!pr||!pr.width||!pr.height||!isFinit
   /* nor does it come to rest on the bottle, or on anything at all where the table is wide; on a phone it may lie across the dominoes or the patty, as a real one would */
   try{for(const e of document.querySelectorAll(window.innerWidth<900?"#props .pbeer":"#props svg")){const b=e.getBoundingClientRect();if(!b.width||getComputedStyle(e).opacity==="0")continue;const l=b.left-pr.left-pw*.3,rt=b.right-pr.left+pw*(window.innerWidth<900?.16:.36),t=b.top-pr.top-pw*.5,bt=b.bottom-pr.top+pw*.5;if(x>l&&x<rt&&y>t&&y<bt)[x,y]=box((l+rt)/2<W/2?rt:l,y)}}catch(e){}
   return {x:Math.round(x/W*1000)/10,y:Math.round(y/H*1000)/10,r:Math.round(Math.max(-16,Math.min(16,(+tilt||0)+vx*8)))}}
+/* Some phones keep the clock and battery in a strip down one side of the screen. The page asks the phone how wide it is; a phone app on that shape that says nothing gets the width of the strip it is known to have. */
+let STW=0,stP=null;const stripW=()=>STW;
+function stripSet(){try{const R=document.documentElement;if(!stP){stP=document.createElement("i");stP.setAttribute("aria-hidden","true");stP.style.cssText="position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)";document.body.appendChild(stP)}
+  const c=getComputedStyle(stP),l=parseFloat(c.paddingLeft)||0;let r=window.__sr!=null?+window.__sr:parseFloat(c.paddingRight)||0;const w=innerWidth,h=innerHeight;if(window.__sr==null&&r<20&&/iPhone/.test(navigator.userAgent)&&apIn()&&w<h&&w>=440&&w<=500&&h/w<1.55)r=84;
+  /* upright: only the top of the page gives way, the rest keeps its width. On its side the whole page does */
+  const up=w<h&&r>l+20;STW=up?Math.round(r):0;R.classList.toggle("strip",up);R.style.setProperty("--sr",(up?r:0)+"px");R.style.setProperty("--pr",(up?16:Math.max(16,r))+"px")}catch(e){}}
 
 /* ---- faces.js ---- */
 /* ---- your icon ---- */
@@ -5500,7 +5522,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="68e59dacd5a5";
+const REL="ed291039e79b";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
