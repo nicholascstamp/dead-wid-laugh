@@ -1407,6 +1407,13 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .pc b{text-shadow:0 1px 2px #000,0 2px 10px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.6)}
 /* on a phone the pile being read covers the names, so only the faces and points stay */
 @media (max-width:899px){body[data-ph=judge]:not(.tv) .rail .msc :is(b,i){opacity:0}}
+/* a phone on its side has no room for a card: a turning phone says it without words */
+#turn{display:none}
+/* the shape test, not orientation: an open keyboard on Android also makes the page wider than tall */
+@media (min-aspect-ratio:3/2) and (max-height:500px) and (pointer:coarse){body:not(.tv) #turn{display:grid;position:fixed;inset:0;z-index:9999;place-items:center;background:radial-gradient(circle at 50% 60%,#8c285c,#2b1042 70%)}}
+#turn svg{width:110px;height:110px;fill:none;stroke:#fed100;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;animation:turnme 2.4s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes turnme{0%,18%{transform:rotate(90deg)}55%,85%{transform:rotate(0)}100%{transform:rotate(90deg);}}
+@media (prefers-reduced-motion:reduce){#turn svg{animation:none}}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(22.6*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -4899,10 +4906,10 @@ function vWon(){const R=S.R,w=R.subs[R.win],a=actor(w.p);
     rest:rest.length?`<div class="list rlist">${rest.map(x=>`<div class="mini">${av(x.p,"sm")}<span>${esc(x.texts.map(t=>rvDisp(t,"Reply")).join(" / "))}<small>${esc(actor(x.p).name)}</small></span></div>`).join("")}</div>`:""})}
   <div class="bar"><button class="btn" id="next">${S.tie||(S.total>0&&S.round+1>=S.total)?"Final scores":"Next round"}</button></div>`}
 function winShow(seat,name){try{ /* sting on the pick, stamp on the drum, then the point flies up to their seat */
-  const g=tableGain(),lol=laughNow()&&SX("laugh",{gain:LAUGH_G*g,t:1.48,rev:0,tag:"laugh"});duck(.22,0,lol?3.5:2.1);SX("stamp",{gain:(REAL.stamp?.95:.55)*g,t:.73,tag:"stamp"});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
+  const g=tableGain(),lol=laughNow()&&SX("laugh",{gain:LAUGH_G*g,t:1.88,rev:0,tag:"laugh"});duck(.22,0,lol?3.9:2.1);SX("stamp",{gain:(REAL.stamp?.95:.55)*g,t:.73,tag:"stamp"});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
   if(dragRM())return;const pt=app.querySelector('.rail [data-seat="'+seat+'"] .pts');const v=pt?+pt.textContent:0;if(pt)pt.textContent=Math.max(0,v-1);
   setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const s=app.querySelector("[data-stamp]"),m=s&&midOf(s);if(m){FX.dust(m[0],m[1]+m[3]*.4,18,m[2]);FX.ring(m[0],m[1],m[2]*.6,"#ffe07a",.55);FX.pop(m[0],m[1]+20,32);if(M&&seat===myPid){const W=window.innerWidth,H=window.innerHeight;setTimeout(()=>{FX.pop(0,H*.8,26,1.2);FX.pop(W,H*.8,26,1.2)},260)}}SCN.beat(1);buzz([22,30,40]);},730);
-  setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const a=app.querySelector("[data-wincard]"),b=app.querySelector('.rail [data-seat="'+seat+'"]'),x=a&&midOf(a),y=b&&midOf(b);const land=()=>{if(document.body.dataset.ph!=="won")return;const p=app.querySelector('.rail [data-seat="'+seat+'"] .pts');if(p)p.textContent=v;const q=app.querySelector('.rail [data-seat="'+seat+'"]');if(q)q.classList.add("scored");SX("point",{gain:.9*g});buzz(12);if(y)FX.sparks(y[0],y[1],18,"#FED100",.6)};if(x&&y)FX.comet([x[0],x[1]-x[3]*.2],[y[0],y[1]],640,land);else land()},1450)}catch(e){}}
+  setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const a=app.querySelector("[data-wincard]"),b=app.querySelector('.rail [data-seat="'+seat+'"]'),x=a&&midOf(a),y=b&&midOf(b);const land=()=>{if(document.body.dataset.ph!=="won")return;const p=app.querySelector('.rail [data-seat="'+seat+'"] .pts');if(p)p.textContent=v;const q=app.querySelector('.rail [data-seat="'+seat+'"]');if(q)q.classList.add("scored");SX("point",{gain:.9*g});buzz(12);if(y)FX.sparks(y[0],y[1],18,"#FED100",.6)};if(x&&y)FX.comet([x[0],x[1]-x[3]*.2],[y[0],y[1]],520,land);else land()},1000)}catch(e){}}
 
 /* ---- the last screen ---- */
 /* nobody stands on the podium with no points while someone else has some */
@@ -5321,7 +5328,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="abb99dd5d4fa";
+const REL="61d240bffc31";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
@@ -5359,6 +5366,7 @@ function a2hMaybe(){clearTimeout(a2T);if(!apHome()){a2hOff();return}if(ROOM||SEA
 function apSplash(){try{if(!apIOS||apIn()||document.querySelector('link[rel="apple-touch-startup-image"]'))return;const im=new Image();im.onload=()=>{try{const r=devicePixelRatio||2,w=Math.min(screen.width,screen.height)*r,h=Math.max(screen.width,screen.height)*r,c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d"),bg=(document.querySelector('meta[name="theme-color"]')||{}).content||"#2b1042",s=w*.34;g.fillStyle=bg;g.fillRect(0,0,w,h);g.save();g.beginPath();g.roundRect(w/2-s/2,h/2-s/2,s,s,s*.225);g.clip();g.drawImage(im,w/2-s/2,h/2-s/2,s,s);g.restore();const l=document.createElement("link");l.rel="apple-touch-startup-image";l.media="(orientation: portrait)";l.href=c.toDataURL("image/jpeg",.86);document.head.appendChild(l)}catch(e){}};im.src="app/icon-512.png"}catch(e){}}
 if(typeof window!=="undefined"&&window.addEventListener&&typeof document!=="undefined")try{
   if(/[?&]u=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete("u");const s=String(q);history.replaceState(null,"",location.pathname+(s?"?"+s:""))}
+  {const t=document.createElement("div");t.id="turn";t.setAttribute("role","img");t.setAttribute("aria-label","Turn your phone upright to play");t.innerHTML='<svg viewBox="0 0 100 100"><rect x="28" y="10" width="44" height="80" rx="9"/><path d="M45 79h10"/></svg>';document.body.appendChild(t)}
   window.addEventListener("click",goFull,true);window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();apEv=e;a2hMaybe()});window.addEventListener("appinstalled",()=>{store.set("wys-a2h",1);a2hOff()});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)relCheck()});window.addEventListener("pageshow",()=>setTimeout(relCheck,60));setTimeout(relCheck,400);setTimeout(apSplash,2500)}catch(e){}
 
