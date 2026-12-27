@@ -4605,6 +4605,17 @@ try{document.addEventListener("visibilitychange",()=>syncLobbyMusic());window.ad
 if(typeof setInterval==="function"&&typeof window!=="undefined"&&!window.__noClock)setInterval(()=>{try{const R=MUS_RUN;if(!R||!R.t0||!AC||document.hidden||reduceMo())return;const b=60/84,p=((AC.currentTime-R.t0)/b+400)%4;if(p>=1.9&&p<2.2&&(R.lb||0)<AC.currentTime-1){R.lb=AC.currentTime;SCN.beat(R.ph==="play"||R.ph==="judge"?.25:.55)}}catch(e){}},90);
 const pick3=n=>Math.floor(Math.random()*n);
 
+/* ---- laugh.js ---- */
+
+/* ---- the laugh: about one round win in eight, never within three rounds of the last one, never on the last round (the big win has its own moment).
+   Worked out from the game's own number, so every phone at the table makes the same call without a word between them. ---- */
+const LAUGH_GAP=3,LAUGH_P=.2,LAUGH_G=.42;/* three rounds off, then one in five: one in eight overall */
+const lrnd=(seed,r)=>{let h=2166136261;for(const c of seed+"/"+r){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return (h>>>0)/4294967296};
+function laughRound(seed,r,total){if(total>0&&r+1>=total)return false;let last=-9;for(let k=0;k<=r;k++)if(k-last>LAUGH_GAP&&lrnd(seed,k)<LAUGH_P)last=k;return last===r}
+let LGH=0;function laughLoad(){if(LGH||typeof fetch!=="function"||typeof window==="undefined")return;const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!C)return;LGH=1;
+  fetch("app/laugh.mp3").then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((y,n)=>{const p=new C(1,1,44100).decodeAudioData(b,y,n);if(p&&p.then)p.then(y,n)})).then(b=>{SFXB.laugh=b}).catch(()=>{LGH=0})}
+function laughNow(){try{const d=M&&M.st;if(d)return laughRound(d.code+":"+d.ep+":"+(d.gm|0),d.r|0,d.t|0);if(!S||S.tie)return false;if(!S.lg)S.lg=1+Math.floor(Math.random()*1e9);return laughRound("one:"+S.lg,S.round|0,S.total|0)}catch(e){return false}}
+
 /* ---- icons.js ---- */
 /* The players: ten things that only mean one place. Full colour, drawn for this game, each one also the name a blank seat plays under. */
 const ICON_NAMES=["Ackee","Scotch Bonnet","Doctor Bird","Rasta Tam","Bag Juice","Bobsled","Domino","Patty","Dutchie","Bun an Cheese"];
@@ -4760,7 +4771,7 @@ function vWon(){const R=S.R,w=R.subs[R.win],a=actor(w.p);
     rest:rest.length?`<div class="list rlist">${rest.map(x=>`<div class="mini">${av(x.p,"sm")}<span>${esc(x.texts.map(t=>rvDisp(t,"Reply")).join(" / "))}<small>${esc(actor(x.p).name)}</small></span></div>`).join("")}</div>`:""})}
   <div class="bar"><button class="btn" id="next">${S.tie||(S.total>0&&S.round+1>=S.total)?"Final scores":"Next round"}</button></div>`}
 function winShow(seat,name){try{ /* sting on the pick, stamp on the drum, then the point flies up to their seat */
-  const g=tableGain();duck(.22,0,2.1);SX("stamp",{gain:.55*g,t:.70,tag:"stamp"});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
+  const g=tableGain(),lol=laughNow()&&SX("laugh",{gain:LAUGH_G*g,t:1.0,rev:0,tag:"laugh"});duck(.22,0,lol?3.0:2.1);SX("stamp",{gain:.55*g,t:.70,tag:"stamp"});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
   if(dragRM())return;const pt=app.querySelector('.rail [data-seat="'+seat+'"] .pts');const v=pt?+pt.textContent:0;if(pt)pt.textContent=Math.max(0,v-1);
   setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const s=app.querySelector("[data-stamp]"),m=s&&midOf(s);if(m){FX.dust(m[0],m[1]+m[3]*.4,18,m[2]);FX.ring(m[0],m[1],m[2]*.6,"#ffe07a",.55);FX.pop(m[0],m[1]+20,32);if(M&&seat===myPid){const W=window.innerWidth,H=window.innerHeight;setTimeout(()=>{FX.pop(0,H*.8,26,1.2);FX.pop(W,H*.8,26,1.2)},260)}}SCN.beat(1);buzz([22,30,40]);},700);
   setTimeout(()=>{if(document.body.dataset.ph!=="won")return;const a=app.querySelector("[data-wincard]"),b=app.querySelector('.rail [data-seat="'+seat+'"]'),x=a&&midOf(a),y=b&&midOf(b);const land=()=>{if(document.body.dataset.ph!=="won")return;const p=app.querySelector('.rail [data-seat="'+seat+'"] .pts');if(p)p.textContent=v;const q=app.querySelector('.rail [data-seat="'+seat+'"]');if(q)q.classList.add("scored");SX("point",{gain:.9*g});buzz(12);if(y)FX.sparks(y[0],y[1],18,"#FED100",.6)};if(x&&y)FX.comet([x[0],x[1]-x[3]*.2],[y[0],y[1]],640,land);else land()},1450)}catch(e){}}
@@ -4939,7 +4950,8 @@ function afterRender(fresh){afterRender0(fresh);try{
   /* everyone is in: one beat of noise before the cards come up */
   if(d&&d.ph==="judge"){const k=mKeyR(d);if(AK!==k){const was=AK;AK=k;if(PN.k===d.ep+":"+d.r+":"+(d.rs|0)&&!dragRM()){const o=document.createElement("div");o.className="allin";o.setAttribute("aria-hidden","true");o.innerHTML="<b>All in</b>";document.body.appendChild(o);setTimeout(()=>o.remove(),1250);SX("allin",{gain:.7*tableGain(),duck:.3,hold:.9});setTimeout(()=>SCN.beat(1),740)}}}
   if(fresh&&scr==="toSel"&&!M){SX("allin",{gain:.7,duck:.3,hold:.9});setTimeout(()=>SCN.beat(1),740)}
-  if(ph!=="won"){hush("win");hush("stamp")}
+  if(ph!=="won"){hush("win");hush("stamp");hush("laugh")}
+  if(ph!=="home")laughLoad();
   if(ph!==PHW.p){PHW.p=ph;PHW.t=Date.now()}
   if(fresh&&ph!=="won"&&ph!=="end"&&ph!=="review")FX.sweep();
   if(fresh&&ph==="judge"){const n=app.querySelectorAll(".jcard").length;for(let i=0;i<Math.min(n,6);i++)SX("deal"+(i%4),{gain:.7,t:(M?.55:.1)+i*.07})}
@@ -5016,7 +5028,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="c76b9be6c6ad";
+const REL="5b7217d42de4";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
