@@ -1368,7 +1368,8 @@ body:not(.gl) #props{display:none}
 @supports (container-type:size){@media (min-width:900px){.handstage .table{container-type:size}.handstage .table>.card:not(.pile){flex:0 0 clamp(120px,calc((100cqh - 8px)*.714),230px)!important;max-width:none}}}
 
 /* final screen: the light rays stay put behind, so only the recap scrolls and the bar stays at the bottom; words sit on their own dark ground, never bare on the sunset */
-body[data-ph=end] .fin{animation:none;transform:none}
+body[data-ph=end] #app .fin{animation:none!important;transform:none!important}
+body.long #app>.top{padding-top:max(14px,env(safe-area-inset-top))!important}
 body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,sans-serif;color:#fff;background:rgba(9,8,14,.86);border-radius:12px;padding:10px 14px 9px;margin:16px 0 12px}
 .sharebtn{background:rgba(9,8,14,.9)}
 .extra .btn.ghost{background:rgba(9,8,14,.9)}
@@ -4981,7 +4982,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="ecd58f35e59e";
+const REL="585b157eac67";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
