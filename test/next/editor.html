@@ -1355,6 +1355,11 @@ body[data-ph=review] #app .stage{flex:none;gap:8px;padding:6px 0}body[data-ph=re
 body[data-ph=review] .rvcardcut{opacity:.5}
 .table>.card>.rved,.hand .card>.rved,.stage>.card>.rved,.jcard>.rved{left:auto!important;right:9px;margin:0!important;transform:none!important;bottom:9px}.wcard .rvrow{left:12px!important;transform:none!important}
 .hand .card .rved .rvl{display:none}.hand .card .rved{min-width:30px;padding:0}.wcard .rvrow{gap:4px;left:8px!important}.wcard .rvrow .rved{font-size:11px;padding:0 7px}.wcard:has(.rvrow) .wav{translate:30px 0}
+/* calm table: the words are the brightest thing; green and gold shout only for a pick or a win */
+.chat,.combo,.reply,.fan .reply{border-width:4px}.table>.card{border-width:4px}
+.hand>.reply:not(.sel),.jstrip .jcard:not(.down),.table>.card.chat,.stage>.card.hero{border-color:#0b6b36}
+.handstage.rdy .hand>.reply:not(.sel){background:radial-gradient(130% 90% at 30% 0%,#ddd3bb,#cfc4a8 70%,#c4b897)}
+.hand>.reply{transition:transform .3s var(--back),border-color .15s,box-shadow .2s}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -4331,16 +4336,16 @@ void main(){
     float N=7.;float pl=floor(px*N+.5),pf=fract(px*N+.5);float hh=h1(vec2(pl,3.7));
     vec2 g=vec2(px*34.+hh*40.,py*2.6+hh*11.);float warp=fb(g*vec2(.35,1.)+hh*9.);
     float gr=fb(vec2(px*70.+warp*3.5,py*3.4+hh*20.));float fine=ns(vec2(px*260.,py*13.+hh*7.));
-    vec3 wood=mix(rgb(44.,20.,15.),rgb(116.,62.,36.),gr*.95+hh*.18);wood*=.80+.34*fine;
+    vec3 wood=mix(rgb(44.,20.,15.),rgb(116.,62.,36.),gr*.62+hh*.12+.10);wood*=.90+.16*fine;float win=clamp(G*1.6,0.,1.);
     wood*=1.-.75*smoothstep(.022,.0,min(pf,1.-pf));wood+=rgb(255.,190.,130.)*.05*smoothstep(.05,.028,pf)*step(.02,pf);
     float worn=smoothstep(.34,.62,fb(vec2(px*9.,py*9.)+4.)+gr*.25);
     vec2 e=vec2(px,(py-.60)*.80);float r=length(e);float an=atan(e.y,e.x);
     float ring=smoothstep(.006,.0,abs(r-.40)-.007)+smoothstep(.005,.0,abs(r-.365)-.0022);
     float rays=smoothstep(.0,.06,r-.125)*smoothstep(.0,.05,.335-r)*smoothstep(.12,.0,abs(fract(an/6.2832*16.)-.5)-.17);
-    wood=mix(wood,rgb(218.,164.,26.),ring*.44*mix(.6,1.,worn));wood=mix(wood,rgb(10.,104.,58.),rays*.40*worn);
+    wood=mix(wood,rgb(218.,164.,26.),ring*mix(.20,.5,win)*mix(.6,1.,worn));wood=mix(wood,rgb(10.,104.,58.),rays*.45*worn*win);
     vec3 key=W.x*rgb(255.,236.,196.)+W.y*rgb(255.,176.,118.)+W.z*mix(rgb(214.,140.,255.),rgb(255.,190.,96.),.45);
     vec2 lp=(uv-vec2(.5,.54))*vec2(ax,1.);float pool=exp(-dot(lp,lp)*3.6);
-    c=wood*key*(.34+1.05*pool*(1.+.35*E+.18*B));
+    c=wood*key*(.26+1.0*pool*(1.+.35*E+.18*B))*mix(.80,1.,win);
     vec3 back=world(vec2((uv.x-.5)*a*.8,.05));c+=back*.24*exp(-d*7.)*(.5+.8*gr);
     c+=W.z*(rgb(254.,190.,30.)*exp(-pow((uv.x-.2-.1*sin(T*.31))*3.4,2.))+rgb(20.,210.,100.)*exp(-pow((uv.x-.8+.1*sin(T*.23))*3.4,2.)))*.085*(1.-d)*(1.+B);
     float lip=smoothstep(.013,.0,yt-uv.y);c=mix(c,key*.62,lip*.55);
