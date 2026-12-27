@@ -1204,7 +1204,7 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
  .hand>.reply{margin-inline:min(0px,calc((min(1330px,100vw - 130px) - 10*var(--hw))/20));font-size:16.5px}
  .hand>.reply:hover{z-index:6;transform:translateY(-22px) scale(1.08)}.hand>.reply.sel{transform:translateY(-34px) scale(1.1)}
  .stage .jud .jstrip{width:100%;margin:0;padding-inline:calc((100% - var(--jw))/2)}
- :root{--jw:min(400px,calc((100dvh - 330px)*.714));--ww:min(330px,calc((100dvh - 420px)*.714))}
+ :root{--jw:min(400px,calc((100dvh - 330px)*.714));--ww:min(330px,calc((100dvh - 476px)*.714))}
  .stage>.card.hero{width:min(340px,calc((100dvh - 400px)*.714));font-size:32px}
  .wonstage .rlist{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));width:min(100%,860px);margin:6px auto 0}
  .stage .wcard .card.win{font-size:26px}
@@ -1235,6 +1235,8 @@ body[data-scr=home] #app{height:100dvh;min-height:470px}
 @media (max-width:389px){.top .homebtn{font-size:0;width:42px;padding:0}.top .homebtn::before{content:"\2039";font-size:24px;line-height:1}.top .pill{padding:9px 10px;font-size:12px}.top{gap:6px}.tright{gap:6px}}
 .mute,.homebtn,.top .pill,.btn.ghost,.mode{-webkit-backdrop-filter:none;backdrop-filter:none}
 @supports not (height:1dvh){:root{--hw:min(38vw,150px);--jw:min(74vw,320px);--ww:min(60vw,250px)}#app{min-height:100vh}body.inround[data-ph=play] #app,body.inround[data-ph=judge] #app,body[data-scr=home] #app{height:auto;min-height:100vh}.stage>.card.hero{width:min(64vw,260px)}.fan .card{width:min(42%,150px)}.fan .chat{margin-left:-75px}}
+body[data-scr=rules] #app>h1{font:400 38px/1 WysSign,Impact,sans-serif;text-shadow:3px 3px 0 var(--green),5px 5px 0 var(--ink);margin:8px 0 16px}
+@media (min-width:900px){body[data-ph=won] .bar,body[data-ph=end] .bar{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);justify-content:center}}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -2693,7 +2695,7 @@ function showHowto(kind){HOWTO_TRIED=true;kind=TOURS[kind]?kind:(tourKind()||"ha
   const place=()=>{try{const el=find(),r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null,vh=window.innerHeight||700;
     if(r&&r.width){const pd=8,below=r.bottom+pd+12,above=r.top-pd-12;o.classList.remove("free");
       ring.style.cssText=`display:block;left:${r.left-pd}px;top:${r.top-pd}px;width:${r.width+2*pd}px;height:${r.height+2*pd}px`;
-      tip.style.cssText=vh-below>=above?`top:${Math.min(below,vh-190)}px`:`bottom:${Math.max(12,vh-above)}px`}
+      tip.style.cssText=vh-below>=above?`top:${Math.min(below,vh-244)}px`:`bottom:${Math.max(12,vh-above)}px`}
     else{o.classList.add("free");ring.style.cssText="display:none";tip.style.cssText="top:50%;transform:translateY(-50%)"}}catch(e){}};
   const paint=()=>{const x=steps[st];tip.innerHTML=`<div class="hstep">${st+1} of ${steps.length}</div><h3>${x.h}</h3><p>${x.t}</p><div class="hbtns"><button class="btn ghost small" data-hskip>Skip</button><button class="btn small" data-hnext>${st<steps.length-1?"Next":"Got it"}</button></div>`;
     const el=find();if(el&&el.scrollIntoView)try{el.scrollIntoView({block:"center",inline:"nearest"})}catch(e){}place()};
