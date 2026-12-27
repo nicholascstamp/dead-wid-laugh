@@ -1417,7 +1417,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .flyer .flyback{inset:-4px;z-index:5;opacity:0;background-color:#0b0d0b;box-shadow:inset 0 0 0 4px #0b0d0b,inset 0 0 0 6px rgba(254,209,0,.85)}
 /* waiting on a phone: the Chat sits low, so the island lies open on the table above it */
 @media (max-width:899px) and (min-height:690px){body[data-ph=play] .stage.waits{justify-content:flex-start}.stage.waits .table.big{margin-top:auto!important;flex:none}.stage.waits .waitl2{margin-bottom:6px}}
-.pgn{display:none}@media (max-width:479px){.top:has(.tvsw) .pgw{display:none}.top:has(.tvsw) .pgn{display:inline}}
+.pgn{display:none}@media (max-width:479px){.top .pgw{display:none}.top .pgn{display:inline}}
 .pc b{text-shadow:0 1px 2px #000,0 2px 10px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.6)}
 /* on a phone the pile being read covers the names, so only the faces and points stay */
 @media (max-width:899px){body[data-ph=judge]:not(.tv) .rail .msc :is(b,i){opacity:0}}
@@ -1440,7 +1440,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .facebtn:focus-visible{outline:3px solid #fff;outline-offset:5px}.fpip{position:absolute;right:-5px;bottom:-5px;width:23px;height:23px;border-radius:50%;background:var(--gold);color:#0b0d0b;display:grid;place-items:center;box-shadow:0 0 0 2.5px #0b0d0b}.fpip svg{width:14px;height:14px}
 .row.seat .fpip{width:18px;height:18px;right:-1px;bottom:-1px}.row.seat .fpip svg{width:11px;height:11px}
 .facesheet{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(6,4,10,.72);animation:fsin .18s both}.facesheet.bye{opacity:0;transition:opacity .2s;pointer-events:none}@keyframes fsin{from{opacity:0}}
-.facegrid{display:grid;grid-template-columns:repeat(5,auto);gap:clamp(14px,4.6vw,26px) clamp(11px,3.6vw,26px);justify-content:center}
+.facegrid{padding:clamp(18px,5.4vw,34px) clamp(15px,4.4vw,34px);border-radius:26px;background:#17101f;box-shadow:0 0 0 2px rgba(255,209,0,.28),0 24px 60px rgba(0,0,0,.6);display:grid;grid-template-columns:repeat(5,auto);gap:clamp(14px,4.6vw,26px) clamp(11px,3.6vw,26px);justify-content:center}
 .facegrid button{position:relative;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;animation:fpop .34s calc(var(--i)*22ms) var(--back) both}@keyframes fpop{from{transform:scale(.3);opacity:0}}
 .facegrid .av.big{width:min(14vw,92px);height:min(14vw,92px);transition:transform .15s,filter .2s,opacity .2s}.facegrid button:active .av{transform:scale(.92)}
 .facegrid .mine .av{box-shadow:0 0 0 3px #0b0d0b,0 0 0 7px var(--gold),0 8px 20px rgba(0,0,0,.5);transform:scale(1.07)}.facegrid .took{cursor:default}.facegrid .took .av{filter:grayscale(1) brightness(.5);opacity:.55}
@@ -5494,7 +5494,7 @@ async function connect(role,code){tvOpen=false;if(role!=="host"&&TVQ.via&&code==
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="05b30a7dee38";
+const REL="1d969882bcc7";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
