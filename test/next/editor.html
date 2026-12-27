@@ -4993,7 +4993,9 @@ function handPan(h){if(h._hp)return;h._hp=1;let id=null,sx=0,sy=0,s0=0,md="",sm=
     if(!md){if(Math.hypot(dx,dy)<8)return;md=Math.abs(dx)>=Math.abs(dy)?"pan":"card";if(md==="pan"){h._pan=1;h.style.scrollSnapType="none";sx=e.clientX-Math.sign(dx)*2;if(ui)ui.hscr=true;if(M&&M.ui)M.ui.hscr=true}}
     if(md==="pan"){h.style.scrollSnapType="none";to(s0-(e.clientX-sx));sm.push([e.timeStamp,e.clientX]);while(sm.length>2&&sm[0][0]<e.timeStamp-110)sm.shift()}},true);
   const up=e=>{if(e.pointerId!==id)return;id=null;if(md!=="pan"){ptrDone();return}const a=sm[0],b=sm[sm.length-1],v=b[0]-a[0]>12&&e.timeStamp-b[0]<90?(b[1]-a[1])/(b[0]-a[0]):0;glide(Math.max(-2.6,Math.min(2.6,v)))};
-  h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)}
+  h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up);const far=e=>{if(!h.isConnected){window.removeEventListener("pointerup",far);window.removeEventListener("pointercancel",far);if(id!==null){id=null;ptrDone()}return}up(e)};window.addEventListener("pointerup",far);window.addEventListener("pointercancel",far);
+  /* a tap in a gap goes to whatever lies under it */
+  h.addEventListener("click",e=>{if(e.target!==h)return;h.style.setProperty("pointer-events","none","important");const u=document.elementFromPoint(e.clientX,e.clientY);h.style.removeProperty("pointer-events");const b=u&&u.closest&&u.closest("button,[data-rved]");if(b&&!h.contains(b))b.click()})}
 /* Mouse: pick it up in any direction. Finger: anything that is more up than across; straight across still browses the hand. */
 const dragStart=(t,dx,dy)=>t==="mouse"?Math.hypot(dx,dy)>8:dy<0?-dy>9&&-dy>Math.abs(dx):dy>12&&dy>Math.abs(dx)*1.2;
 try{document.addEventListener("click",e=>{const c=e.target&&e.target.closest&&e.target.closest(".reply");if(c&&c._nc&&Date.now()-c._nc<90){c._nc=0;e.stopPropagation();e.preventDefault()}},true)}catch(e){}
@@ -5098,7 +5100,7 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="9e73d8577ea0";
+const REL="5b01de2bd112";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
