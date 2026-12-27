@@ -5066,14 +5066,14 @@ function showHowto(){try{const old=document.querySelector(".thov");if(old){old.r
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="9f9cc76c28bb";
+const REL="1c739f119b67";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
 const apHome=()=>!S&&!M&&homeStep==="home"&&document.body.dataset.scr==="home"&&!document.querySelector(".thov,.a2h,input:focus,textarea:focus");
 /* new release: a tiny file says which one is live; an old copy swaps itself out, only from the home screen, never in a game */
 let apT=0;
-function relCheck(){try{if(typeof fetch!=="function"||location.protocol!=="https:"||!apHome()||Date.now()-apT<15000)return;apT=Date.now();
+function relCheck(){try{if(SEAT||typeof fetch!=="function"||location.protocol!=="https:"||!apHome()||Date.now()-apT<15000)return;apT=Date.now();
   fetch("version.json?t="+apT,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const v=j&&typeof j.v==="string"&&/^[a-z0-9]{6,20}$/.test(j.v)?j.v:"";if(!v||v===REL||!apHome())return;
     if(sessionStorage.getItem("wys-upd")===v)return;sessionStorage.setItem("wys-upd",v);const q=new URLSearchParams(location.search);q.set("u",v);location.replace(location.pathname+"?"+q)}).catch(()=>{})}catch(e){}}
 /* the way back in: a phone remembers its last table for three hours, until it leaves on purpose */
