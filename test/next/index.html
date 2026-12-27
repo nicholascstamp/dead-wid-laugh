@@ -1070,7 +1070,7 @@ body.inround[data-ph=play] .stage,body.inround[data-ph=judge] .stage{min-height:
 #app.still .allin1{animation:none}
 @keyframes slamin{0%{transform:rotate(-14deg) scale(2.8);opacity:0}100%{transform:rotate(-5deg)}}
 .allin{position:fixed;inset:0;z-index:65;display:grid;place-items:center;pointer-events:none;animation:allin 1.25s both}
-.allin b{font:400 clamp(84px,27vw,190px)/.85 WysSign,Impact,sans-serif;color:var(--gold);text-shadow:5px 5px 0 var(--green),10px 10px 0 var(--ink);animation:allinb 1.25s both}
+.allin b{white-space:nowrap;font:400 clamp(70px,22vw,190px)/.85 WysSign,Impact,sans-serif;color:var(--gold);text-shadow:5px 5px 0 var(--green),10px 10px 0 var(--ink);animation:allinb 1.25s both}
 @keyframes allin{0%,100%{background:rgba(8,6,12,0)}18%,70%{background:rgba(8,6,12,.5)}}
 @keyframes allinb{0%{transform:rotate(-16deg) scale(3);opacity:0}22%{transform:rotate(-6deg) scale(.95);opacity:1}30%{transform:rotate(-6deg) scale(1)}72%{transform:rotate(-6deg) scale(1.05);opacity:1}100%{transform:rotate(-6deg) scale(.7) translateY(60px);opacity:0}}
 /* the hand */
@@ -1215,6 +1215,10 @@ body[data-ph=won] .bar,body[data-ph=end] .bar{position:sticky;bottom:0;z-index:6
 .fan .dnew{animation:deal .5s 2.5s var(--back) both!important}
 .fan .r1{z-index:1}.fan .dplay{z-index:3}
 .nb{white-space:nowrap}
+body.gl.inround #scene .scrim{background:linear-gradient(rgba(9,8,14,.5),rgba(9,8,14,.34) 13%,rgba(9,8,14,0) 24%),radial-gradient(120% 90% at 50% 42%,rgba(11,13,11,0) 40%,rgba(8,6,12,.55) 100%)!important}
+.rail .msc b{text-shadow:0 0 5px rgba(0,0,0,.9),0 1px 2px #000}
+.lseats{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+body[data-ph=won] .bar,body[data-ph=end] .bar{background:linear-gradient(rgba(9,8,14,0),rgba(9,8,14,.94) 34%)}
 </style>
 <script>
 /* fixed42: one switch for the review tools (pencils, stars, Review the deck,
@@ -1355,7 +1359,7 @@ let tapSw=null;
 
 
 
-const chatHTML = c => esc(rvDisp(c,"Chat")).replace(/___/g,'<span class="blank"></span>');
+const chatHTML = c => esc(rvDisp(c,"Chat")).replace(/___((?:[.,!?;:”’)…]|&quot;|&#39;)*)/g,(m,p)=>p?'<span class="nb"><span class="blank"></span>'+p+'</span>':'<span class="blank"></span>');
 const app = document.getElementById('app');
 let lastScr=null;
 const buzz = ms => {try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)navigator.vibrate?.(ms)}catch(e){}};
@@ -4503,7 +4507,7 @@ function vWon(){const R=S.R,w=R.subs[R.win],a=actor(w.p);
 function winShow(seat,name){try{ /* sting on the pick, stamp on the drum, then the point flies up to their seat */
   const g=tableGain(),n=pick3(3);SX("win"+n,{gain:.95*g,dub:.30,rev:.22});SX("stamp",{gain:.55*g,t:.70});SCN.set({P:0,G:1});SCN.beat(1);setTimeout(()=>SCN.set({G:.25}),1500);
   if(dragRM())return;const pt=app.querySelector('.rail [data-seat="'+seat+'"] .pts');const v=pt?+pt.textContent:0;if(pt)pt.textContent=Math.max(0,v-1);
-  setTimeout(()=>{const s=app.querySelector("[data-stamp]"),m=s&&midOf(s);if(m){FX.dust(m[0],m[1]+m[3]*.4,18,m[2]);FX.ring(m[0],m[1],m[2]*.6,"#ffe07a",.55);FX.pop(m[0],m[1]+20,58)}SCN.beat(1);buzz([22,30,40]);document.body.classList.add("thump");setTimeout(()=>document.body.classList.remove("thump"),420)},700);
+  setTimeout(()=>{const s=app.querySelector("[data-stamp]"),m=s&&midOf(s);if(m){FX.dust(m[0],m[1]+m[3]*.4,18,m[2]);FX.ring(m[0],m[1],m[2]*.6,"#ffe07a",.55);FX.pop(m[0],m[1]+20,58);if(M&&seat===myPid){const W=window.innerWidth,H=window.innerHeight;setTimeout(()=>{FX.pop(0,H*.8,50,1.25);FX.pop(W,H*.8,50,1.25)},260)}}SCN.beat(1);buzz([22,30,40]);document.body.classList.add("thump");setTimeout(()=>document.body.classList.remove("thump"),420)},700);
   setTimeout(()=>{const a=app.querySelector("[data-wincard]"),b=app.querySelector('.rail [data-seat="'+seat+'"]'),x=a&&midOf(a),y=b&&midOf(b);const land=()=>{const p=app.querySelector('.rail [data-seat="'+seat+'"] .pts');if(p)p.textContent=v;const q=app.querySelector('.rail [data-seat="'+seat+'"]');if(q)q.classList.add("scored");SX("point",{gain:.9*g});buzz(12);if(y)FX.sparks(y[0],y[1],18,"#FED100",.6)};if(x&&y)FX.comet([x[0],x[1]-x[3]*.2],[y[0],y[1]],640,land);else land()},1450)}catch(e){}}
 
 /* ---- the last screen ---- */
