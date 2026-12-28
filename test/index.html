@@ -1757,13 +1757,42 @@ function newGame(){
   S.total=setup.roundsInf?0:Math.min(setup.rounds,oneMax());
   startRound();
 }
-/* No repeats (Dec 5): this phone remembers the cards it has dealt (by text) and deals unseen ones first.
-   When fewer than a fifth of a deck is still unseen, it forgets and starts fresh. */
-function seenGet(k){const v=store.get('wys-seen-'+k,[]);return Array.isArray(v)?v:[]}
-function seenAdd(k,t){if(t==null||t===DUPPY||typeof t!=="string")return;const v=seenGet(k);if(v.includes(t))return;v.push(t);if(v.length>1500)v.splice(0,v.length-1500);store.set('wys-seen-'+k,v)}
-function freshFirst(arr,k,key){const seen=new Set(seenGet(k));const old=[],neu=[];arr.forEach(x=>(seen.has(key(x))?old:neu).push(x));
-  if(neu.length<Math.max(6,arr.length*.2)){store.set('wys-seen-'+k,[]);return arr}return old.concat(neu)}
-function draw(n){const out=[];for(let i=0;i<n;i++){if(!S.reply.length){const held=new Set([].concat(out,...(S.players||[]).map(p=>p.hand||[]),...(S.teams||[]).map(t=>t.hand||[])));S.reply=shuffle(pool().reply.filter(c=>!held.has(c)).concat(duppies()))}{const c=S.reply.pop();seenAdd("r",c);out.push(c)}}return out}
+/* Editor playtest coverage: independent Chat/Reply cycles, exact stable card IDs,
+   shared with the table; no early restart or repeated deals among eligible cards.
+   Legacy text history is imported once, never cleared or altered by the editor. */
+const COV_KEY="wys-editor-coverage-v1";
+let covCache=null,covMaps=null;
+const covNorm=t=>String(t||"").replace(/\u00ad/g,"");
+function covMap(k){if(!covMaps){covMaps={};for(const key of ["c","r"]){const ts=HEAT.mixed[key==="c"?"chat":"reply"],ids=rvIds()[key.toUpperCase()];covMaps[key]=new Map(ts.map((t,i)=>[covNorm(t),+ids[i].split("-")[1]]))}}return covMaps[k]}
+const covId=(k,t)=>covMap(k).get(covNorm(t))||0;
+function covEmpty(){return {c:{g:0,s:new Set()},r:{g:0,s:new Set()}}}
+function covLimit(k){return Math.max(...covMap(k).values())}
+function covPack(st){st=st||covState();const out={};for(const k of ["c","r"]){const limit=covLimit(k),n=new Array(Math.ceil(limit/4)).fill(0);for(const id of st[k].s){if(id>=1&&id<=limit)n[(id-1)>>2]|=1<<((id-1)&3)}out[k]=[st[k].g,n.map(v=>v.toString(16)).join("")]}return out}
+function covUnpack(raw){if(!raw||typeof raw!=="object")return null;const st=covEmpty();for(const k of ["c","r"]){const x=raw[k],n=covLimit(k);if(!Array.isArray(x)||!Number.isSafeInteger(x[0])||x[0]<0||x[0]>1000000||typeof x[1]!=="string"||x[1].length!==Math.ceil(n/4)||!/^[0-9a-f]+$/.test(x[1]))return null;st[k].g=x[0];for(const id of covMap(k).values())if(parseInt(x[1][(id-1)>>2],16)&1<<((id-1)&3))st[k].s.add(id)}return st}
+function covState(){if(covCache)return covCache;covCache=covUnpack(store.get(COV_KEY,null));if(covCache)return covCache;covCache=covEmpty();for(const k of ["c","r"]){const legacy=store.get("wys-seen-"+k,[]);if(Array.isArray(legacy))for(const t of legacy){const id=covId(k,t);if(id)covCache[k].s.add(id)}}
+  covSave();return covCache}
+function covSave(){store.set(COV_KEY,covPack(covCache))}
+function covMerge(raw){const other=covUnpack(raw);if(!other)return false;const st=covState();let changed=false;for(const k of ["c","r"]){const a=st[k],b=other[k];if(b.g>a.g){st[k]=b;changed=true}else if(b.g===a.g){for(const id of b.s)if(!a.s.has(id)){a.s.add(id);changed=true}}}if(changed)covSave();return changed}
+function freshFirst(arr,k,key){const seen=covState()[k].s;return arr.filter(x=>seen.has(covId(k,key(x)))).concat(arr.filter(x=>!seen.has(covId(k,key(x)))))}
+function covTake(arr,k,key,eligible,held=[]){
+  const st=covState()[k],blocked=new Set(held),id=x=>covId(k,key(x)),all=eligible.filter(x=>!blocked.has(x)),allowed=new Set(all);
+  const unseen=x=>allowed.has(x)&&id(x)&&!st.s.has(id(x));
+  const find=()=>{for(let i=arr.length-1;i>=0;i--)if(unseen(arr[i]))return i;return -1};
+  let i=find();
+  if(i<0){arr.splice(0,arr.length,...shuffle(all));i=find()}
+  if(i<0){
+    /* All available cards have already been seen. Cards still held are
+       visible to players; they count as seen at the new cycle boundary. */
+    if(!all.length)throw Error("No eligible cards available");
+    st.g++;for(const x of eligible){const n=id(x);if(n)st.s.delete(n)}
+    for(const x of held){const n=id(x);if(n)st.s.add(n)}
+    arr.splice(0,arr.length,...shuffle(all));i=find()
+  }
+  if(i<0)throw Error("Deck coverage cannot deal");
+  const x=arr.splice(i,1)[0];st.s.add(id(x));covSave();return x
+}
+function covLine(raw){const d=covUnpack(raw)||covState();return "Chats "+d.c.s.size+"/"+HEAT.mixed.chat.length+" · Replies "+d.r.s.size+"/"+HEAT.mixed.reply.length+" seen"}
+function draw(n){const out=[];for(let i=0;i<n;i++){const held=[].concat(out,...(S.players||[]).map(p=>p.hand||[]),...(S.teams||[]).map(t=>t.hand||[]));out.push(covTake(S.reply,"r",x=>x,pool().reply,held))}return out}
 /* fixed34: the Everybody-chat table vote is gone (Dot's QA catch on
    fixed33, agreed in #ai-agents Dec 8). The settled core is that the
    Selecta reads the Chat and the Selecta picks, for exactly 1 point,
@@ -1775,8 +1804,7 @@ function draw(n){const out=[];for(let i=0;i<n;i++){if(!S.reply.length){const hel
    vReveal everybody branches never run. The EVERYBODY list stays as
    inert data; no code path consults it any more. */
 function startRound(chat){
-  if(!S.chat.length)S.chat=shuffle(pool().chat);
-  const c = chat||S.chat.pop();if(!chat)seenAdd("c",c);
+  const c = chat||covTake(S.chat,"c",x=>x,pool().chat);
   const R = {chat:c,need:blanks(c)||1,subs:[],order:[],cur:0,everybody:false,pile:pileOrder()};
   if(S.tie){R.order=S.tie.slice();R.selector=-1}
   else {R.selector=S.round%S.players.length;R.order=S.players.map((p,i)=>i).filter(i=>isDuo(S.players.length)||R.everybody||i!==R.selector)}
@@ -3773,11 +3801,11 @@ function mkCode(){const a="abcdefghjkmnpqrstuvwxyz23456789";let s="";for(let i=0
 
 /* ---- host side ---- */
 function hostSave(){store.set('cg-host',H)}
-function hdraw(n){const out=[];for(let i=0;i<n;i++){if(!H.rdeck.length){const held=new Set([].concat(out,...Object.values(H.hands||{})));H.rdeck=freshFirst(shuffle(HIDX[H.heat].r.filter(c=>!held.has(c))),"r",i=>RP[i])}{const c=H.rdeck.pop();seenAdd("r",RP[c]);out.push(c)}}return out}
+function hdraw(n){const out=[];for(let i=0;i<n;i++){const held=[].concat(out,...Object.values(H.hands||{}));out.push(covTake(H.rdeck,"r",i=>RP[i],HIDX[H.heat].r,held))}return out}
 /* fixed34: phones deal the full Chat pool too. The old build quietly
    held the Everybody chats out of phone games; with the table vote
    gone they are ordinary Chats and deal like any other. */
-function hchat(){if(!H.cdeck.length)H.cdeck=freshFirst(shuffle(HIDX[H.heat].c),"c",i=>CH[i]);const c=H.cdeck.pop();seenAdd("c",CH[c]);return c}
+function hchat(){return covTake(H.cdeck,"c",i=>CH[i],HIDX[H.heat].c)}
 function pub0(){
   return {code:H.code,ep:H.epoch,gm:H.gm|0,ver:H.ver,dv:DV,ph:H.phase,r:H.round,t:H.phase==="lobby"?Math.min(H.rounds||10,phoneMax()):(H.total||0),mx:H.phase==="lobby"?phoneMax():0,ti:H.roundsInf?1:0,tn:(H.clockSec||60)*1000,heat:H.heat,host:myPid,call:H.phase==="end"?null:callOK(H.call),
     sel:H.sel||null,duo:!!(DUO_PREVIEW&&H.duo),c:H.chat==null?null:H.chat,q:H.q||null,qn:!!(H.q&&(H.wr||[]).some(x=>x.k==="q"&&x.t===H.q&&x.ns)),n:H.need||1,
@@ -3788,7 +3816,7 @@ function pub0(){
     tc:H.phase==="play"&&H.t0?{s:Math.max(0,H.t0+TURN_MS-Date.now()),x:Object.keys(H.tx||{})}:null,ta:H.phase==="play"||H.phase==="judge"?Object.keys(H.auto||{}).filter(p=>H.auto[p]===H.round):[],
     sb:(H.phase==="judge"||H.phase==="won")?H.order.map(i=>{const s=H.subs[i];return {c:s.cards,o:s.own,ns:!!s.ns}}):[],
     po:H.pile||null,lx:(H.subs||[]).map(s=>s.xy?[s.xy.x,s.xy.y,s.xy.r]:null),jo:(H.phase==="judge"||H.phase==="won")?H.order.slice():null,rs:H.rs||0,
-    w:H.phase==="won"?H.win:null,wp:H.phase==="won"?H.subs[H.order[H.win]].pid:null,rc:H.phase==="end"?hRecap():null,re:rvSharePack()};
+    w:H.phase==="won"?H.win:null,wp:H.phase==="won"?H.subs[H.order[H.win]].pid:null,rc:H.phase==="end"?hRecap():null,re:rvSharePack(),cv:covPack()};
 }
 function send0(){
   if(!H||!M)return;H.ver++;hostSave();
@@ -4063,6 +4091,7 @@ function hostPeers0(ch){
        back to every phone. Idempotent: a set already held in full
        changes nothing, however often presence re-fires. */
     if(pr.rvs&&rvMergeSet(pr.rvs,rvRoomOf(pr.code)))changed=true;
+    if(H.phase==="lobby"&&pr.cv&&covMerge(pr.cv))changed=true;
     const pk=pr.pick;
     if(pk&&pk.ep===H.epoch&&pk.r===H.round&&H.phase==="judge"&&pid===H.sel)hWin(pk.i);
     const tw=pr.tw;
@@ -4104,7 +4133,7 @@ async function connect0(role,code){
      comes back in the state (applyState). The host is the hub and
      needs no upload: its set already rides pub. Scoped to this
      room, like everything else here. */
-  if(role!=="host")rm.presence({rvs:rvSharePack()}).catch(()=>{});
+  if(role!=="host")rm.presence({rvs:rvSharePack(),cv:covPack()}).catch(()=>{});
   if(role==="host"){
     try{H.ver++;const d=pub();applyState(d);await rm.emit("st",d)}catch(e){if(e&&e.code==="not_permitted"){M.err="nohost";render();return}}
     hb=setInterval(()=>{if(M&&M.role==="host"&&H&&M.rm)M.rm.emit("st",pub()).catch(()=>{})},4000);
@@ -4133,6 +4162,7 @@ function applyState0(d){
      rvLiveSync inside the merge). A no-op for the host, whose own
      set is what pub just carried. */
   if(d.re)rvMergeSet(d.re,rvRoomOf(d.code));
+  if(d.cv&&M.role!=="tv"&&M.role!=="host")covMerge(d.cv);
   if(d.tn)TURN_MS=d.tn;
   M.tb=d.ph==="play"&&d.tc?Date.now()+(+d.tc.s||0):0;
   /* fixed22: once a state shows this phone's play in (d.in), the host
@@ -4174,7 +4204,7 @@ function leaveGame0(){flushSave();closeLeave();if(hwT){clearInterval(hwT);hwT=nu
        word. The bye is cleared again in the sign-off below, so a phone that
        rejoins this same game later is not mistaken for leaving twice. */
     if(M.role!=="host"&&M.st&&["write","play","judge","won"].indexOf(M.st.ph)>=0){try{M.rm.presence({bye:{ep:M.st.ep,r:M.st.r}})}catch(e){}}
-    {const rm=M.rm,lob=M.lobby,bye=()=>{rm.presence({code:null,sub:null,pick:null,lk:null,bye:null,rvs:null}).catch(()=>{});if(rm!==lob&&rm.leave)rm.leave().catch(()=>{})};
+    {const rm=M.rm,lob=M.lobby,bye=()=>{rm.presence({code:null,sub:null,pick:null,lk:null,bye:null,rvs:null,cv:null}).catch(()=>{});if(rm!==lob&&rm.leave)rm.leave().catch(()=>{})};
      /* fixed42: the host leaving tells every phone the room is closed (cl),
         so guests see that instead of waiting on a phone that is not coming. */
      if(M.role==="host"&&H){let done=false;const go=()=>{if(!done){done=true;bye()}};try{H.ver++;const d=pub();d.cl=1;rm.emit("st",d).then(go,go)}catch(e){go()}setTimeout(go,1500)}else bye()}}
@@ -5085,7 +5115,7 @@ function vMLobby(d,inGame){const host=M.role==="host",code=String(d.code).toUppe
   ${host?`<div class="panel sets"><div class="setrow"><span>Rounds</span><div class="stepper${d.ti?" off":""}"><button class="chip" data-hround="-1" aria-label="Fewer rounds"${d.ti?" disabled":""}>−</button><b id="hrcount" aria-live="polite">${d.ti?"∞":d.t}</b><button class="chip" data-hround="1" aria-label="More rounds"${d.ti?" disabled":""}>+</button></div><button class="chip tg" data-hrinf aria-pressed="${!!d.ti}">Unlimited</button></div>
   <div class="setrow"><span>Clock</span><div class="stepper${d.tm===false?" off":""}"><button class="chip" data-hcstep="-5" aria-label="Shorter clock"${d.tm===false?" disabled":""}>−</button><b id="hccount" aria-live="polite">${d.tm===false?"off":Math.round((d.tn||60000)/1000)+"s"}</b><button class="chip" data-hcstep="5" aria-label="Longer clock"${d.tm===false?" disabled":""}>+</button></div><button class="chip tg" data-htimer aria-pressed="${d.tm!==false}">${d.tm!==false?"On":"Off"}</button></div>
   ${tvRow(d)}</div>`:`<div class="gsum"><span>${d.ti?"∞":d.t} rounds</span>${d.tm!==false?`<span>${Math.round((d.tn||60000)/1000)}s</span>`:""}</div>`}
-  ${rvBringHTML("mrvbring")}<p class="note" id="minvnote" role="status"></p></div>
+  ${rvBringHTML("mrvbring")}<p class="note" aria-label="Deck coverage">${esc(covLine(d.cv))}</p><p class="note" id="minvnote" role="status"></p></div>
   <div class="bar"><button class="btn ghost small" id="mleave">Leave</button><button class="btn ghost small" id="minvite">Invite</button>${host?`<button class="btn${d.pl.length>=MIN_PLAYERS?" gold":""}" id="hstart" ${d.pl.length<MIN_PLAYERS?"disabled":""}>${d.pl.length<MIN_PLAYERS?`Need ${MIN_PLAYERS-d.pl.length} more`:"Deal"}</button>`:""}</div>`}
 const waitLine=d=>{const w=d.ex.filter(x=>!d.in.includes(x));return `<div class="waitl2" role="status">${w.length?waitDots(d,w):""}${SR(`${d.in.length} of ${d.ex.length} in`)}</div>`};
 function vMPlay(d){halfBack(d);
@@ -5576,7 +5606,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="d5e70e410203";
+const REL="5aa430bcfa7b";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
