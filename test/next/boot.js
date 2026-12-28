@@ -1,6 +1,6 @@
 /* one line to set the test tab up: fetch and eval this file, then await BOOT(sha) */
 window.BOOT=async sha=>{document.title='wb';window.SHA=sha;window.rawOf=(s,p)=>'https://raw.githubusercontent.com/nicholascstamp/dead-wid-laugh/'+s+'/'+p;window.RAW=rawOf(SHA,'test/next/');window.LIVEB=rawOf('7a143c79375e094858a20ebd34968fe5ed624211','test/');window.FOLD=[466,678,{strip:STRIP,css:' '}];window.PROG='';window.OUT=window.OUT||{};window.STRIP=[391,18,446,242];
- for(const f of ['workbench.js','browser_table.js','tv_table.js','audit.js','soak.js'])(0,eval)(await (await fetch(RAW+f)).text());window.JOB={};window.go=(n,f)=>{JOB[n]='run';f().then(r=>JOB[n]=r===undefined?'done':r,e=>JOB[n]='ERR '+e+(e.stack||'').slice(0,300))};
+ for(const f of ['workbench.js','browser_table.js','tv_table.js','audit.js','soak.js','home.js'])(0,eval)(await (await fetch(RAW+f)).text());window.JOB={};window.go=(n,f)=>{JOB[n]='run';f().then(r=>JOB[n]=r===undefined?'done':r,e=>JOB[n]='ERR '+e+(e.stack||'').slice(0,300))};
  window.ALL=async(u,k,sizes)=>{AUD.reset();for(const z of sizes){PROG=k+' '+z.slice(0,2);await AUD.run(u,[z],{sr:z[2]?84:0})}const r=AUD.sum();r.worst=AUD.worst.slice();r.res=AUD.res;OUT[k]=r;return r.checks+' '+r.failed};
  window.SUM=(k=0)=>{const s=AUD.sum();return JSON.stringify([JOB,s.places,s.checks,s.failed,s.cards,...s.bad.slice(k).map(x=>x.slice(0,150))]).replace(/[?&=]/g,'~').slice(0,985)};
  /* one table on people's own phones, stopped at a moment to look at */
