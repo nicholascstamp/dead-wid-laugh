@@ -4847,7 +4847,7 @@ function SYNTH(which){
   const CH=[[57,60,64],[57,62,65],[55,59,62],[57,60,64],[57,60,64],[53,57,60],[55,59,62],[57,60,64]],RT=[33,38,31,33,33,29,31,33];
   const kk=kick(sr,.34,150,49),rr=rim(sr),rs=rim(sr,1250),h1=[hat(sr,.05),hat(sr,.045,8400),hat(sr,.055,7000)],ho=hat(sr,.22,6400),sn=snare(sr);
   const shk=()=>{const o=buf(.07,sr),f=bq("bp",6200,1.2,sr);for(let i=0;i<o.length;i++){const t=i/sr;o[i]=f(rn())*Math.sin(Math.PI*Math.min(1,t/.07))}return o};
-  for(let r=0;r<bars;r++){P(D,kk,T(r,8),.72);P(D,rr,T(r,8),.95);P(D,kk,T(r,0),r%2?.0:.55);if(r%4===2)P(D,kk,T(r,14),.4);if(r%2)P(D,rs,T(r,14),.24);if(r===5)P(D,rs,T(r,3),.22);
+  for(let r=0;r<bars;r++){P(D,kk,T(r,8),.72);P(D,rr,T(r,8),.95);P(D,kk,T(r,0),r%2?.0:.55);if(r%4===2)P(D,kk,T(r,14),.4);if(r%2&&r!==3&&r!==7)P(D,rs,T(r,14),.24);if(r===5)P(D,rs,T(r,3),.22);
     for(let s=0;s<16;s+=2)P(D,h1[(s/2+r)%3],T(r,s),s%4?.40:.24);if(r%2===1)P(D,ho,T(r,15),.13);for(let s=0;s<16;s++)P(D,shk(),T(r,s),s%4===2?.26:.12);
     if(r===7)[10,11,12,13,14,15].forEach((s,i)=>P(D,i%2?sn:rr,T(r,s),.18+.05*i));if(r===3)[13,14,15].forEach((s,i)=>P(D,rs,T(r,s),.22+.06*i));
     const R=RT[r],pat=r%2?[[0,0,.32],[3,7,.2],[6,12,.34],[10,10,.18],[12,7,.36]]:[[2,0,.22],[4,0,.3],[7,3,.18],[8,7,.38],[13,5,.16],[14,3,.2]];pat.forEach(([s,iv,d],i)=>P(B,bass(sr,R+iv,d*1.25,i&&i%2?R+iv-2:0),T(r,s),.8));
@@ -4891,13 +4891,14 @@ function musicPhase(){if(M){const d=M.st;if(M.role==="tv")return d?d.ph==="write
   if(!S||S.screen==="setup"||S.screen==="rules")return "lobby";return S.screen==="reveal"||S.screen==="pick"?"judge":S.screen==="won"?"won":S.screen==="end"?"end":"play"}
 function musicFill(){try{if(M&&M.st&&M.st.ph==="play")return (M.st.in||[]).length/Math.max(1,(M.st.ex||[]).length);if(S&&S.R)return S.R.subs.length/Math.max(1,S.R.order.length)}catch(e){}return 0}
 function mixTo(ph,sec){const R=MUS_RUN;if(!R||!R.g||!AC)return;const m=MIX[ph]||MIX.lobby,n=AC.currentTime,tc=(sec||.9)/3,f=ph==="play"?musicFill():0;
+  if(!sec&&R.ph===ph&&R.fill===f)return;R.fill=f;
   for(const k of "DBKM"){R.g[k].gain.cancelScheduledValues(n);R.g[k].gain.setTargetAtTime(m[k]+(k==="K"?f*.42:k==="D"?f*.2:0),n,tc)}
   MLP.frequency.cancelScheduledValues(n);MLP.frequency.setTargetAtTime(m.lp*(1+f*1.2),n,tc);R.run.gain.cancelScheduledValues(n);R.run.gain.setTargetAtTime(m.v,n,tc);R.ph=ph}
 /* one song at a time: a run that is still fading is cut before the next one starts */
 const DYING=new Set(),killRun=R=>{DYING.delete(R);try{(R.src||[]).forEach(s=>{try{s.stop()}catch(e){}});R.run.disconnect()}catch(e){}};
 function lobbyLoopStart(){if(MUS_RUN)return;const a=ac();if(!a||!STEMS)return;[...DYING].forEach(killRun);try{
   if(!DUCK){DUCK=a.createGain();MLP=a.createBiquadFilter();MLP.type="lowpass";MLP.Q.value=.5;MLP.frequency.value=15000;MLP.connect(DUCK);DUCK.connect(MUSB);MUSB.gain.value=.40}roomBoot(a);
-  const run=a.createGain();run.gain.value=0;run.connect(MLP);const snd=a.createGain();snd.gain.value=a.currentTime<HOLDT?0:1;if(a.currentTime<HOLDT)snd.gain.setValueAtTime(1,HOLDT);const sndR=a.createGain();if(DUBIN)snd.connect(DUBIN);if(RVB)sndR.connect(RVB);const g={},src=[],t=a.currentTime+.06;for(const k of "DBKM"){const s=a.createBufferSource();s.buffer=STEMS.b[k];s.loop=true;s.loopEnd=STEMS.len;g[k]=a.createGain();g[k].gain.value=0;s.connect(g[k]);g[k].connect(run);if(k==="K"||k==="M"){if(DUBIN){const d=a.createGain();d.gain.value=k==="M"?.30:.16;g[k].connect(d);d.connect(snd)}if(RVB){const r=a.createGain();r.gain.value=.10;g[k].connect(r);r.connect(sndR)}}s.start(t);src.push(s)}
+  const run=a.createGain();run.gain.value=0;run.connect(MLP);const snd=a.createGain();snd.gain.value=a.currentTime<HOLDT?0:1;if(a.currentTime<HOLDT)snd.gain.setValueAtTime(1,HOLDT);const sndR=a.createGain();if(DUBIN)snd.connect(DUBIN);if(RVB)sndR.connect(RVB);const g={},src=[],t=a.currentTime+.06;for(const k of "DBKM"){const s=a.createBufferSource();s.buffer=STEMS.b[k];s.loop=true;s.loopEnd=STEMS.len;g[k]=a.createGain();g[k].gain.value=0;s.connect(g[k]);g[k].connect(run);if(k==="M"){if(DUBIN){const d=a.createGain();d.gain.value=.30;g[k].connect(d);d.connect(snd)}if(RVB){const r=a.createGain();r.gain.value=.10;g[k].connect(r);r.connect(sndR)}}s.start(t);src.push(s)}
   MUS_RUN={run,snd,sndR,g,src,t0:t,k:"session"};mixTo(musicPhase()||"lobby",2.4)}catch(e){MUS_RUN=null}}
 function lobbyLoopStop(now){const R=MUS_RUN;if(!R)return;MUS_RUN=null;try{const n=AC.currentTime;R.run.gain.cancelScheduledValues(n);R.run.gain.setTargetAtTime(0,n,now?.02:.22);for(const x of [R.snd,R.sndR])if(x){x.gain.cancelScheduledValues(n);x.gain.setTargetAtTime(0,n,now?.02:.15)}(R.src||[]).forEach(s=>s.stop(n+(now?.1:1.2)));DYING.add(R);setTimeout(()=>killRun(R),1500)}catch(e){}}
 function syncLobbyMusic(){const ph=musicPhase();if(ph&&lobbyMusicOn()&&!muted()&&!(typeof document!=="undefined"&&document.hidden)){if(AC&&!MUS_RUN)lobbyLoopStart();if(MUS_RUN)mixTo(ph)}else lobbyLoopStop()}
@@ -5606,7 +5607,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="5aa430bcfa7b";
+const REL="7bf7e95ee7c0";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
