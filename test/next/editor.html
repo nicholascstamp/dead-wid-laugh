@@ -1472,6 +1472,11 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .strip #props .ppat{right:var(--sr)}.strip #props .pdom{right:calc(var(--sr) + 8px);top:calc(35.4dvh - var(--dw)*.6)}
 .strip .wonstage .burst{box-sizing:border-box;padding-inline:calc(var(--sr) - 16px)}.strip:root{--jw:min(calc(100vw - 2*var(--sr) + 24px),350px,calc((var(--vh) - 272px)*.714))}.strip .hostwait{width:calc(100vw - 2*var(--sr))}
 .strip .whob .snd{display:none}
+/* the front page: the Chat sits on top of the two Replies and all three can be read */
+.fan .chat{z-index:2}.fan .dplay{z-index:3}
+@media (max-width:899px) and (min-height:601px){.fan{--fw:min(41%,164px,calc(.26*var(--vh)*.72))}.fan .card{width:var(--fw);padding:13px 12px 34px}.fan .chat{left:0;right:0;margin-inline:auto}.fan .r1{left:-3%}.fan .r2{right:-3%;padding-left:26px}}
+@media (max-width:899px) and (max-height:600px){.fan .r1{left:1%}.fan .r2{right:1%;padding-left:16px}}
+@media (min-width:900px){body[data-scr=home] .fan .card{width:216px}body[data-scr=home] .fan .chat{margin-left:-108px}body[data-scr=home] .fan .r1{left:-7%}body[data-scr=home] .fan .r2{right:-7%;padding-left:40px}}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(22.6*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -5583,7 +5588,7 @@ const tvAsk=()=>TVON&&!TVQ.via&&typeof window!=="undefined"&&Math.min(window.inn
 function vTVset(){const ask=homeStep==="ask";
   return `<div class="top home"><button class="homebtn" ${ask?"data-tvno":'data-hs="home"'} aria-label="Back to the start">‹ Back</button><span class="tright">${soundBtn()}</span></div>
   ${ask?`<h1 class="sech">Join ${esc(ROOM.toUpperCase())}</h1><div class="modes tvask2"><button class="mode go2" data-hs="many"><svg class="mi" viewBox="0 0 64 44" aria-hidden="true"><g fill="currentColor" stroke="#14131b" stroke-width="2"><rect x="14" y="10" width="17" height="25" rx="3.4" transform="rotate(-16 22 34)"/><rect x="24" y="6" width="17" height="25" rx="3.4"/><rect x="34" y="10" width="17" height="25" rx="3.4" transform="rotate(16 42 34)"/></g></svg><span><b>Play</b></span></button><button class="mode" data-tvroom>${TVBIG}<span><b>TV</b></span></button></div>`
-  :`<div class="tvset"><div class="tvframe"><input type="text" id="tvcode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="The four-letter code on the host’s phone"><i class="tvslots" aria-hidden="true"><b></b><b></b><b></b><b></b></i></div><p class="tvhint"><svg viewBox="0 0 30 44" aria-hidden="true"><rect x="3" y="2" width="24" height="40" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><text x="15" y="26" text-anchor="middle" font-size="8.5" font-weight="900" fill="currentColor">CODE</text></svg><span>Type the code on the host’s phone</span></p>${airHelp()}</div>`}`}
+  :`<div class="tvset"><div class="tvframe"><input type="text" id="tvcode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="The four-letter code on the host’s phone"><i class="tvslots" aria-hidden="true"><b></b><b></b><b></b><b></b></i></div><p class="tvhint"><svg viewBox="0 0 30 44" aria-hidden="true"><rect x="3" y="2" width="24" height="40" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><text x="15" y="25" text-anchor="middle" font-size="6.6" font-weight="900" fill="currentColor">CODE</text></svg><span>Type the code on the host’s phone</span></p>${airHelp()}</div>`}`}
 /* the TV found its game: the host's face and a tick, big, then out of the way */
 function tvPop(cls,html,ms){try{document.querySelectorAll("."+cls).forEach(e=>e.remove());const o=document.createElement("div");o.className=cls;o.innerHTML=html;document.body.appendChild(o);if(ms)setTimeout(()=>o.remove(),ms);return o}catch(e){return null}}
 const TICK3='<svg class="tk3" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#19a35b"/><path d="M13 25l8 8 15-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -5608,7 +5613,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="7530fa45f565";
+const REL="b6be0f7967d0";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
