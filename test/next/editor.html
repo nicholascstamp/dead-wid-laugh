@@ -1477,6 +1477,8 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 @media (max-width:899px) and (min-height:601px){.fan{--fw:min(41%,164px,calc(.26*var(--vh)*.72))}.fan .card{width:var(--fw);padding:13px 12px 34px}.fan .chat{left:0;right:0;margin-inline:auto}.fan .r1{left:-3%}.fan .r2{right:-3%;padding-left:26px}}
 @media (max-width:899px) and (max-height:600px){.fan .r1{left:1%}.fan .r2{right:1%;padding-left:16px}}
 @media (min-width:900px){body[data-scr=home] .fan .card{width:216px}body[data-scr=home] .fan .chat{margin-left:-108px}body[data-scr=home] .fan .r1{left:-7%}body[data-scr=home] .fan .r2{right:-7%;padding-left:40px}}
+/* leaving a private screen: only the pile and the top of the screen slide away */
+.slideghost.priv .stage,.slideghost.priv .bar{visibility:hidden}.slideghost.priv .pile,.slideghost.priv .pile *{visibility:visible}
 
 /* ===== the TV ===== sized off the screen itself, words held inside the safe edge, nothing smaller than a couch can read */
 body.tv{--u:min(1vw,1.7778vh);--jw:calc(22.6*var(--u));--ww:calc(20*var(--u));cursor:none}body.tv:hover{cursor:default}
@@ -5152,7 +5154,7 @@ function vMJudge(d){const chat=(d.q||CH[d.c]),sel=d.sel===myPid,n=d.sb.length,li
     const locked=M.ui.picked!=null,i=Math.max(0,Math.min(n-1,locked?M.ui.picked:(M.ui.rev|0)));flTrack(key,M.ui.fl,d.n,!!M.ui.flBack);
     return `${mTop(prog)}<div class="stage jstage">${judgeHTML({chat,list,i,ko:[],pend:-1,hint:locked?"Locked in.":"",pickBtn:!locked,fl:M.ui.fl,key,mk:key})}${hostSelPicker(d)}<div class="row mini-ctl">${leaveCtl()}</div></div>${jBar({judge:true,i,n,out:false})}`}
   const sr=selRev(d),follow=M.ui.bi==null,i=Math.max(0,Math.min(n-1,follow?sr.i:M.ui.bi)),who=esc(nameOf(d,d.sel));flTrack(key,sr.fl,d.n,!FL_SEEN[key]&&sr.fl.length>1);const all=sr.fl.length>=n;
-  return `${mTop(prog)}<div class="stage jstage"><div class="jwho2">${av(mFace(d,d.sel),"sm")}${all?DOTS:WAVES}${SR(`${who} is ${all?"choosing":"reading"}`)}</div>${judgeHTML({chat,list,i,ko:[],pend:-1,own:k=>isMine(d,k),fl:sr.fl,key,mk:key,hint:all?"All of them are up. Who gets it?":`${sr.fl.length} of ${n} turned over`})}${hostSelPicker(d)}<div class="row mini-ctl">${leaveCtl()}</div></div>${follow?`<div class="jbar0" data-jzone="j" hidden></div>`:jBar({judge:false,i,n,follow,selName:nameOf(d,d.sel)})}`}
+  return `${mTop(prog)}<div class="stage jstage"><div class="jwho2">${av(mFace(d,d.sel),"sm")}${all?DOTS:WAVES}${SR(`${who} is ${all?"choosing":"reading"}`)}</div>${judgeHTML({chat,list,i,ko:[],pend:-1,fl:sr.fl,key,mk:key,hint:all?"All of them are up. Who gets it?":`${sr.fl.length} of ${n} turned over`})}${hostSelPicker(d)}<div class="row mini-ctl">${leaveCtl()}</div></div>${follow?`<div class="jbar0" data-jzone="j" hidden></div>`:jBar({judge:false,i,n,follow,selName:nameOf(d,d.sel)})}`}
 function vMWon(d){const s=d.sb[d.w],chat=(d.q||CH[d.c]),last=d.t>0&&d.r+1>=d.t,au=d.au||[],others=d.sb.map((x,k)=>k).filter(k=>k!==d.w);
   return `${mTop(`${d.t?`Round ${d.r+1} of ${d.t}`:`Round ${d.r+1}`}`)}${mScores(d)}${wonHTML({settled:false,stamp:stampFor(d.r,d.ag),name:nameOf(d,d.wp),face:mFace(d,d.wp),chat,texts:subTexts(s),share:shareBtn({chat,texts:subTexts(s)},"Round winner",!!s.ns||!!d.qn),
     rest:others.length?`<div class="list rlist">${others.map(k=>`<div class="mini">${au[k]?av(mFace(d,au[k]),"sm"):""}<span>${esc(subTexts(d.sb[k]).map(t=>rvDisp(t,"Reply")).join(" / "))}<small>${au[k]?esc(nameOf(d,au[k])):""}</small></span></div>`).join("")}</div>`:""})}
@@ -5332,9 +5334,11 @@ function crownGo(){const r=app.querySelector(".rail"),el=r&&r.querySelector(".is
 function vReview(...a){try{document.body.dataset.ph=document.body.dataset.scr="review";document.body.classList.remove("long");SCN.set({C:0,P:0,G:0})}catch(e){}return vReview0(...a)}
 
 /* The old screen slides away as a copy. Every part of the copy keeps the exact size and place it had, so nothing on it can shrink out from under its words. */
+const PRIVQ=".hand>*,.table>.card:not(.pile),.stage input,.stage textarea,.yours",ghostPriv=()=>!!app.querySelector(".hand,.stage input,.stage textarea,.waits .combo,.yours");
 function ghostOut(){try{const r=app.getBoundingClientRect();if(!r||!r.width)return;const g=document.createElement("div");g.className="slideghost";g.setAttribute("aria-hidden","true");g.setAttribute("inert","");
   const Q=".top,.rbar,.rail,.stage,.table,.table>*,.pcard,.hand,.hand>*,.jud,.jstrip,.jcard,.wcard,.wcard .card,.burst,.bar,.bar>*,.handoff,.hintgap,.clock,.whob,.stage>*,.tv,.tvtop",from=[...app.querySelectorAll(Q)].map(e=>[e.offsetWidth,e.offsetHeight,e.getBoundingClientRect()]);
-  g.innerHTML=app.innerHTML;g.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));const cs=getComputedStyle(app);
+  /* a hand, a chosen Reply or your own locked in play never rides along: those parts are emptied before the copy is shown, only the empty table and the face-down pile slide away */
+  const priv=ghostPriv();g.innerHTML=app.innerHTML;if(priv){g.classList.add("priv");g.querySelectorAll(PRIVQ).forEach(e=>{e.textContent="";for(const a of ["aria-label","title","data-card","data-mcard"])e.removeAttribute(a)});g.querySelectorAll(".sr,[role=status]").forEach(e=>e.remove())}g.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));const cs=getComputedStyle(app);
   g.style.cssText=`left:${r.left.toFixed(1)}px;top:${r.top.toFixed(1)}px;width:${r.width.toFixed(1)}px;height:${r.height.toFixed(1)}px;box-sizing:border-box;padding:${cs.padding};display:${cs.display};flex-direction:${cs.flexDirection};overflow:hidden`;document.body.appendChild(g);
   const to=[...g.querySelectorAll(Q)];to.forEach((e,i)=>{const f=from[i];if(!f||!f[0])return;for(const [k,v] of [["width",f[0]+"px"],["height",f[1]+"px"],["flex","none"],["min-width","0"],["max-width","none"],["min-height","0"],["max-height","none"],["box-sizing","border-box"],["aspect-ratio","auto"],["container-type","normal"],["animation","none"]])e.style.setProperty(k,v,"important")});
   const ss=app.querySelector("[data-strip]"),gs=g.querySelector("[data-strip]");if(ss&&gs)gs.scrollLeft=ss.scrollLeft;const hh=app.querySelector(".hand"),gh=g.querySelector(".hand");if(hh&&gh)gh.scrollLeft=hh.scrollLeft;
@@ -5613,7 +5617,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="b6be0f7967d0";
+const REL="830716b341f7";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
