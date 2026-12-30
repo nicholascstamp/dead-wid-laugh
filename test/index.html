@@ -1463,7 +1463,7 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .mini .rvrow .rved,.wk .rved{width:22px;min-width:22px;height:22px;font-size:11px}
 .rved::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 /* pencils in a row: each one keeps its touch area to itself, or the last one takes every tap meant for the others */
-.rvrow .rved,.wk .rved,.mini .rvrow .rved{position:relative}.rvrow .rved::after,.wk .rved::after{inset:-8px -6px}.card>.rvrow{gap:12px!important}
+.rvrow .rved,.wk .rved,.mini .rvrow .rved{position:relative;left:auto;right:auto;top:auto;bottom:auto}.rvrow .rved::after,.wk .rved::after{inset:-8px -6px}.card>.rvrow{gap:12px!important}
 /* the reader's face never stands on the beer */
 @media (max-width:899px){body:has(.whob) #props .pbeer{opacity:0}#props .pbeer{transition:opacity .4s}}
 @media (max-width:899px) and (max-height:780px){.stage .wcard .card.win{padding:18px 15px 32px}}@media (max-width:899px) and (max-height:600px){.stage .wcard .card.win{padding:13px 12px 26px}}
@@ -5613,7 +5613,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="559404cd482b";
+const REL="053a66880e16";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
