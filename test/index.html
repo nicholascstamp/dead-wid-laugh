@@ -1462,6 +1462,8 @@ body[data-ph=end] #app>h2{align-self:flex-start;font:400 20px/1 WysSign,Impact,s
 .jcard>.rvrow{left:auto!important;right:10px;bottom:8px;transform:none!important}.wcard .rvrow{left:auto!important;right:-13px;top:-13px;bottom:auto;transform:none!important;gap:4px}
 .mini .rvrow .rved,.wk .rved{width:22px;min-width:22px;height:22px;font-size:11px}
 .rved::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+/* pencils in a row: each one keeps its touch area to itself, or the last one takes every tap meant for the others */
+.rvrow .rved,.wk .rved,.mini .rvrow .rved{position:relative}.rvrow .rved::after,.wk .rved::after{inset:-8px -6px}.card>.rvrow{gap:12px!important}
 /* the reader's face never stands on the beer */
 @media (max-width:899px){body:has(.whob) #props .pbeer{opacity:0}#props .pbeer{transition:opacity .4s}}
 @media (max-width:899px) and (max-height:780px){.stage .wcard .card.win{padding:18px 15px 32px}}@media (max-width:899px) and (max-height:600px){.stage .wcard .card.win{padding:13px 12px 26px}}
@@ -1873,7 +1875,11 @@ function rvDraftKey(){return "reviewer:"+String(rvLoad().by||"")}
 function rvDraftAll(){const bag=REVIEW_TOOLS?store.get(rvDraftStorage,{}):{};return bag&&typeof bag==="object"&&!Array.isArray(bag)?bag:{}}
 function rvDraftFor(){const bag=rvDraftAll(),d=bag[rvDraftKey()];return d&&typeof d==="object"&&!Array.isArray(d)?d:{}}
 function rvDraftWrite(id,v){if(!REVIEW_TOOLS||!rvLoad().by||!id)return false;try{const bag=rvDraftAll(),key=rvDraftKey(),d=bag[key]||{};if(v)d[id]=v;else delete d[id];if(Object.keys(d).length)bag[key]=d;else delete bag[key];localStorage.setItem(SEAT+rvDraftStorage,JSON.stringify(bag));return true}catch(e){return false}}
-function rvDraftResume(){const draft=rvDraftFor();return Object.keys(draft).filter(id=>rvCard(id)).sort((a,b)=>(draft[b].at||0)-(draft[a].at||0))[0]||null}
+/* a draft with no new words in it never decides which card opens; one that is only blank is dropped when its card is opened again */
+function rvDraftReal(id,d){const t=String(d&&d.t||"").trim();return !!t&&t!==rvText(id)}
+function rvDraftTidy(id){const d=rvDraftFor()[id];if(d&&!String(d.t||"").trim())rvDraftWrite(id,String(d.n||"").trim()?{t:rvText(id),n:d.n,at:d.at}:null)}
+let rvHandAt=null;
+function rvDraftResume(){const draft=rvDraftFor();return Object.keys(draft).filter(id=>rvCard(id)&&rvDraftReal(id,draft[id])).sort((a,b)=>(draft[b].at||0)-(draft[a].at||0))[0]||null}
 function rvDraftClear(){if(REVIEW_TOOLS)try{localStorage.removeItem(SEAT+rvDraftStorage)}catch(e){}}
 function rvOpenReviewCard(){const draft=rvDraftResume();if(draft){rvCur=draft;rvEdit=true;rvSaved="Draft restored on this device."}else rvShow(rvCur||rvNext())}
 function rvDisp(text,type){if(typeof text!=="string")return text;const id=rvIdOf(text,type);if(!id)return text;const o=rvLive[id];return o==null?text:o}
@@ -2021,9 +2027,9 @@ function rvBtn(text,type){const id=rvIdOf(text,type);return id?rvBtnId(id,type):
 function rvAfford(text,type){if(!REVIEW_TOOLS)return "";const id=rvIdOf(text,type);if(!id)return "";return (rvStarred(text,type)?RVSTAR:"")+rvBtnId(id,type)}
 function rvBadgeAny(texts){if(!REVIEW_TOOLS)return "";for(let i=0;i<texts.length;i++)if(rvStarred(texts[i],"Reply"))return RVSTAR;return ""}
 function rvRow(pairs){const b=pairs.map(p=>rvBtn(p[0],p[1])).join("");return b?`<span class="rvrow">${b}</span>`:""}
-function rvOpenIdx(ix){if(!REVIEW_TOOLS)return;const id=rvReg[ix];if(!id)return;rvCur=id;rvEdit=true;rvFromGame=true;rvHist=false;rvArm=false;rvSaved="";showReview=true;render();rvFocus()}
+function rvOpenIdx(ix){if(!REVIEW_TOOLS)return;const id=rvReg[ix];if(!id)return;{const h=app.querySelector(".hand");rvHandAt=h?{k:phaseKey(),x:h.scrollLeft}:null}rvDraftTidy(id);rvCur=id;rvEdit=true;rvFromGame=true;rvHist=false;rvArm=false;rvSaved="";showReview=true;render();rvFocus()}
 function rvFocus(){try{const t=document.getElementById("rvtext");if(t){t.focus();const n=t.value.length;t.setSelectionRange(n,n)}}catch(e){}}
-function rvToGame(){rvEdit=false;rvHist=false;rvArm=false;rvFromGame=false;showReview=false;render()}
+function rvToGame(){rvEdit=false;rvHist=false;rvArm=false;rvFromGame=false;showReview=false;render();/* back to the same spot in the hand, not the first card */const a=rvHandAt,h=a&&app.querySelector(".hand");rvHandAt=null;if(h&&a.k===phaseKey())h.scrollLeft=a.x}
 function rvTapEv(e){const t=e.target,b=t&&t.closest?t.closest("[data-rved]"):null;if(!b)return;
   /* fixed29: a pencil inside the hand no longer swallows the gesture.
      Before fixed29 this handler stopped pointerdown (and mousedown /
@@ -2139,7 +2145,7 @@ function bindReview(){const on=(sel,f)=>{app.querySelectorAll(sel).forEach(b=>b.
   on("[data-rvprev]",()=>{rvPrev();render()});
   on("[data-rvf]",e=>{const b=e.target.closest?e.target.closest("[data-rvf]"):e.target;const sv=rvCommit();const st=rvLoad();st.f=b.dataset.rvf;rvSave();rvGo(rvList()[0]||null);if(!sv)rvSaved="";render()});
   on("[data-rvsug]",e=>{const i=+e.target.dataset.rvsug,x=(RV_SUG[rvCur]||[])[i];if(!x)return;rvApplyEdit(x.t,"style check suggestion","suggestion");rvSaved="Saved "+rvCur+".";buzz(8);render()});
-  on("[data-rvedit]",()=>{rvEdit=true;rvSaved="";render();rvFocus()});
+  on("[data-rvedit]",()=>{rvDraftTidy(rvCur);rvEdit=true;rvSaved="";render();rvFocus()});
   on("[data-rvcancel]",()=>{rvDraftWrite(rvCur,null);if(rvFromGame){rvToGame();return}rvEdit=false;render()});
   on("[data-rvsave]",()=>{const t=document.getElementById("rvtext"),n=document.getElementById("rvnote"),txt=t?t.value.trim():"";if(!txt)return;const was=rvCur;rvApplyEdit(txt,n?n.value.trim():"","rewrite");buzz(8);if(rvFromGame){rvToGame();return}rvSaved="Saved "+was+".";rvGo(rvAfter(was));render()});
   on("[data-rvcut]",()=>{const r=rvRec(rvCur);r.cut=!r.cut;r.ev.push({k:r.cut?"cut":"uncut",by:rvLoad().by,at:Date.now(),note:""});rvSave();rvLiveSync(rvCur);buzz(8);if(rvFromGame){rvToGame();return}if(r.cut){rvSaved="Cut "+rvCur+".";rvGo(rvAfter(rvCur))}render()});
@@ -5607,7 +5613,7 @@ async function connect(role,code){tvOpen=false;try{sessionStorage.removeItem(SEA
 
 /* ---- app.js ---- */
 /* The app shell: runs like a real app from a home screen icon, always on the newest release, and finds its way back into a game. */
-const REL="7bf7e95ee7c0";
+const REL="559404cd482b";
 const apUA=typeof navigator!=="undefined"&&navigator.userAgent||"",apMM=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const apIOS=/iP(hone|ad|od)/.test(apUA)||(/Macintosh/.test(apUA)&&typeof navigator!=="undefined"&&navigator.maxTouchPoints>1);
 const apIn=()=>apMM("(display-mode: standalone)")||apMM("(display-mode: fullscreen)")||navigator.standalone===true;
